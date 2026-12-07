@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" class="scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>Codex CLI Cheat Sheet — FlameTech</title>
+  <meta name="description" content="OpenAI Codex CLI (v0.116+) is an open-source AI coding agent that reads, edits, and runs code directly in your terminal. See the [official docs](https://develop">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/flametech-light-mode.css">
+  <link rel="stylesheet" href="/flametech-dark-mode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff;--accent-color:#10a37f}
+
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* ── HEADER ── */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:12px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:92%;max-width:1300px;margin:0 auto;padding:0 10px}
+    .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:10px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:600;font-size:13px;transition:color .3s;padding:4px 0;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:20px;cursor:pointer}
+    .light-mode .hamburger{color:#101828}
+
+    /* ── POST HEADER ── */
+    .post-hero{padding:40px 0 30px;text-align:center;position:relative}
+    .post-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(16,163,127,.1),transparent 70%);pointer-events:none}
+    .breadcrumb{font-size:13px;color:rgba(240,240,240,.45);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .breadcrumb a{color:rgba(240,240,240,.45);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--secondary)}
+    .light-mode .breadcrumb,.light-mode .breadcrumb a{color:#888}
+    .post-icon{width:64px;height:64px;border-radius:16px;background:var(--accent-color);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:700;color:#fff;font-family:'Segoe UI',sans-serif}
+    .post-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+    .post-hero h1 span{opacity:.4;font-weight:300;font-size:.65em}
+    .post-intro{max-width:640px;margin:0 auto 20px;font-size:1rem;color:rgba(240,240,240,.65);line-height:1.7}
+    .light-mode .post-intro{color:#526071}
+    .post-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .meta-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(240,240,240,.6)}
+    .light-mode .meta-tag{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.2);color:#526071}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,42,109,.3);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+    .back-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .back-btn{color:#526071;border-color:rgba(95,143,63,.3)}
+
+    /* ── LAYOUT ── */
+    .page-wrap{display:flex;width:92%;max-width:1300px;margin:0 auto;padding:20px 10px 60px;gap:28px}
+    .toc-sidebar{width:220px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+    .toc-sidebar::-webkit-scrollbar{display:none}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(240,240,240,.4);margin-bottom:12px}
+    .light-mode .toc-title{color:#aaa}
+    .toc-list{list-style:none}
+    .toc-list li{margin-bottom:4px}
+    .toc-list a{font-size:13px;color:rgba(240,240,240,.5);text-decoration:none;display:block;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;transition:all .2s;line-height:1.3}
+    .toc-list a:hover{color:var(--secondary);border-left-color:var(--secondary);background:rgba(5,217,232,.05)}
+    .toc-list a.active{color:var(--primary);border-left-color:var(--primary);background:rgba(255,42,109,.07)}
+    .light-mode .toc-list a{color:#888}
+    .light-mode .toc-list a:hover{color:#0f766e}
+    .light-mode .toc-list a.active{color:#5f8f3f}
+    .post-content{flex:1;min-width:0}
+
+    /* ── CHEATSHEET LAYOUT ── */
+    .mdLayout{color:var(--light);display:flex;flex-direction:column;gap:3rem}
+    .light-mode .mdLayout{color:#345}
+    .mdLayout .h2-wrap{border-radius:12px}
+    .mdLayout .h2-wrap > h2{font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(5,217,232,.8);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,42,109,.15)}
+    .light-mode .mdLayout .h2-wrap > h2{color:#0f766e;border-bottom-color:rgba(95,143,63,.2)}
+    .mdLayout .h3-wrap-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .mdLayout .h2-wrap.cols-1 .h3-wrap-list{grid-template-columns:1fr}
+    .mdLayout .h2-wrap.cols-2 .h3-wrap-list{grid-template-columns:repeat(2,1fr)}
+    .mdLayout .h2-wrap.cols-3 .h3-wrap-list{grid-template-columns:repeat(3,1fr)}
+    .mdLayout .h2-wrap.cols-4 .h3-wrap-list{grid-template-columns:repeat(4,1fr)}
+    .mdLayout .h3-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .light-mode .mdLayout .h3-wrap{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mdLayout .h3-wrap > h3{font-size:.85rem;font-weight:700;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);color:rgba(240,240,240,.8);letter-spacing:.03em}
+    .light-mode .mdLayout .h3-wrap > h3{background:#f8f9fa;color:#344;border-bottom-color:rgba(0,0,0,.07)}
+    .mdLayout .section{padding:12px 14px;flex:1}
+    .mdLayout .section p{font-size:.875rem;line-height:1.6;margin-bottom:8px;color:rgba(240,240,240,.75)}
+    .light-mode .mdLayout .section p{color:#456}
+    .mdLayout .section ul,.mdLayout .section ol{margin:4px 0;padding-left:0;list-style:none}
+    .mdLayout .section ul > li{font-size:.85rem;padding:7px 12px 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,240,240,.8)}
+    .mdLayout .section ul > li:last-child{border-bottom:none}
+    .mdLayout .section ul > li::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--secondary);border-radius:50%;opacity:.6}
+    .light-mode .mdLayout .section ul > li{border-bottom-color:rgba(0,0,0,.06);color:#345}
+    .light-mode .mdLayout .section ul > li::before{background:#0f766e}
+    .mdLayout .section table{width:100%;table-layout:fixed;word-wrap:break-word;font-size:.83rem}
+    .mdLayout .section table td,.mdLayout .section table th{padding:7px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mdLayout .section table tr:last-child td{border-bottom:none}
+    .mdLayout .section table thead{display:none}
+    .mdLayout .section table td:first-child{color:var(--secondary);font-family:monospace;font-size:.82rem;white-space:nowrap}
+    .light-mode .mdLayout .section table td{border-bottom-color:rgba(0,0,0,.06)}
+    .light-mode .mdLayout .section table td:first-child{color:#0f766e}
+    .mdLayout .section a{color:var(--secondary);text-decoration:none}
+    .mdLayout .section a:hover{text-decoration:underline}
+    .light-mode .mdLayout .section a{color:#0f766e}
+    kbd{letter-spacing:.05em;padding:2px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:11px;display:inline-block;background:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(0,0,0,.3);color:var(--light);font-family:'Segoe UI',sans-serif;white-space:nowrap}
+    .light-mode kbd{border-color:#ccc;background:#f7f7f7;color:#303835;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+    /* ── CODE BLOCKS ── */
+    .mdLayout pre{background:rgba(0,0,0,.4)!important;border-radius:8px;padding:14px 60px 14px 14px!important;overflow-x:auto;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+    .light-mode .mdLayout pre{background:#f6f8fa!important;border-color:rgba(0,0,0,.1)}
+    .mdLayout pre code{color:#e2e8f0!important;font-size:.82rem!important;line-height:1.55;font-family:'Cascadia Code','Fira Code',monospace;padding:0!important;background:transparent!important}
+    .light-mode .mdLayout pre code{color:#24292e!important}
+    .mdLayout code:not(pre code){color:var(--secondary);background:rgba(5,217,232,.08);padding:1px 6px;border-radius:4px;font-size:.85em;font-family:'Cascadia Code','Fira Code',monospace}
+    .light-mode .mdLayout code:not(pre code){color:#0f766e;background:rgba(15,118,110,.08)}
+    /* copy button */
+    .code-block-wrap{position:relative}
+    .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;transition:all .2s;font-family:inherit}
+    .copy-btn:hover{background:rgba(5,217,232,.2);border-color:var(--secondary);color:var(--secondary)}
+    .copy-btn.copied{color:#4ade80;border-color:#4ade80}
+    .light-mode .copy-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:#666}
+    .light-mode .copy-btn:hover{background:rgba(15,118,110,.1);border-color:#0f766e;color:#0f766e}
+
+    /* ── BLOCKQUOTE ── */
+    .mdLayout blockquote{border-left:3px solid var(--secondary);background:rgba(5,217,232,.05);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0}
+    .mdLayout blockquote p{color:rgba(240,240,240,.7);margin:0}
+    .light-mode .mdLayout blockquote{background:rgba(15,118,110,.06)}
+    .light-mode .mdLayout blockquote p{color:#456}
+
+    /* ── FOOTER ── */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:60px;padding:28px 0 18px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+    .footer-links a{color:rgba(240,240,240,.4);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:11px;color:rgba(240,240,240,.22)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .toc-sidebar{display:none}
+      .mdLayout .h3-wrap-list{grid-template-columns:1fr!important}
+    }
+    @media(max-width:600px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:18px;gap:8px;border-radius:0 0 18px 18px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:block}
+      header{position:relative}
+    }
+  </style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+  <meta name="ft-taskbar" content="{&quot;title&quot;:&quot;Codex CLI&quot;,&quot;badge&quot;:&quot;CC&quot;,&quot;color&quot;:&quot;#10a37f&quot;}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo"><i class="fas fa-laptop-code"></i> FlameTech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html">Cinder</a></li>
+      <li><a href="dev.html">Development</a></li>
+      <li><a href="codejourney.html">CodeJourney</a></li>
+      <li><a href="TT.html">Typing Practice</a></li>
+      <li><a href="/reference.html" class="active">Reference</a></li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="post-hero">
+  <div class="breadcrumb">
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+    <span>›</span>
+    <span>AI</span>
+    <span>›</span>
+    <span>Codex CLI</span>
+  </div>
+  <div class="post-icon">CC</div>
+  <h1>Codex CLI <span>cheatsheet</span></h1>
+  <div class="post-intro"><p>OpenAI Codex CLI (v0.116+) is an open-source AI coding agent that reads, edits, and runs code directly in your terminal. See the <a href="https://developers.openai.com/codex/cli">official docs</a> <em>(developers.openai.com)</em>.</p></div>
+  <div class="post-meta">
+    <span class="meta-tag"><i class="fas fa-folder"></i> AI</span>
+    <span class="meta-tag">CLI</span> <span class="meta-tag">AI</span> <span class="meta-tag">OpenAI</span> <span class="meta-tag">coding-agent</span>
+    <a href="/reference.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <aside class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+  <div class="post-content">
+    <div id="mdLayout" class="mdLayout">
+<div class="h2-wrap" id="getting-started">
+<h2 id="getting-started">Getting Started</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="install-run">Install &amp; Run</h3>
+<div class="section">
+<h4 id="npm-recommended">npm (recommended)</h4>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex
+$<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex@latest<span class="w">   </span><span class="c1"># upgrade</span>
+</code></pre></div>
+
+<h4 id="homebrew-macos">Homebrew (macOS)</h4>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>brew<span class="w"> </span>install<span class="w"> </span>codex
+</code></pre></div>
+
+<h4 id="first-run">First run</h4>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w">                          </span><span class="c1"># launch interactive TUI</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="s2">&quot;Explain this codebase&quot;</span><span class="w">  </span><span class="c1"># with initial prompt</span>
+</code></pre></div>
+
+<p>On first run you'll be prompted to sign in via ChatGPT or an API key.</p>
+<h4 id="shell-completions">Shell completions</h4>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Zsh – add to ~/.zshrc</span>
+$<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>codex<span class="w"> </span>completion<span class="w"> </span>zsh<span class="k">)</span><span class="s2">&quot;</span>
+
+<span class="c1"># Bash – add to ~/.bashrc</span>
+$<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>codex<span class="w"> </span>completion<span class="w"> </span>bash<span class="k">)</span><span class="s2">&quot;</span>
+
+<span class="c1"># Fish</span>
+$<span class="w"> </span>codex<span class="w"> </span>completion<span class="w"> </span>fish<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nb">source</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="platform-support">Platform Support</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td>Stable</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Stable</td>
+</tr>
+<tr>
+<td>Windows (WSL)</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td>Windows (native)</td>
+<td>Experimental</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="authentication">Authentication</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w"> </span>login<span class="w">                </span><span class="c1"># ChatGPT OAuth</span>
+$<span class="w"> </span>codex<span class="w"> </span>login<span class="w"> </span>--device-auth<span class="w">  </span><span class="c1"># device flow</span>
+<span class="c1"># Pipe API key from env</span>
+$<span class="w"> </span>printenv<span class="w"> </span>OPENAI_API_KEY<span class="w"> </span><span class="p">|</span><span class="w"> </span>codex<span class="w"> </span>login<span class="w"> </span>--with-api-key
+$<span class="w"> </span>codex<span class="w"> </span>login<span class="w"> </span>status<span class="w">         </span><span class="c1"># check auth state</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">logout</span><span class="w">               </span><span class="c1"># remove credentials</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="subcommands">
+<h2 id="subcommands">Subcommands</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="command-reference">Command Reference</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Alias</th>
+<th>Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>codex</code></td>
+<td></td>
+<td>Stable</td>
+<td>Launch interactive TUI</td>
+</tr>
+<tr>
+<td><code>codex exec</code></td>
+<td><code>codex e</code></td>
+<td>Stable</td>
+<td>Run non-interactively (scripting)</td>
+</tr>
+<tr>
+<td><code>codex review</code></td>
+<td></td>
+<td>Stable</td>
+<td>Non-interactive code review</td>
+</tr>
+<tr>
+<td><code>codex resume</code></td>
+<td></td>
+<td>Stable</td>
+<td>Resume a previous session</td>
+</tr>
+<tr>
+<td><code>codex fork</code></td>
+<td></td>
+<td>Stable</td>
+<td>Fork a session into new thread</td>
+</tr>
+<tr>
+<td><code>codex apply</code></td>
+<td><code>codex a</code></td>
+<td>Stable</td>
+<td>Apply Cloud task diff locally</td>
+</tr>
+<tr>
+<td><code>codex login</code></td>
+<td></td>
+<td>Stable</td>
+<td>Authenticate Codex</td>
+</tr>
+<tr>
+<td><code>codex logout</code></td>
+<td></td>
+<td>Stable</td>
+<td>Remove stored credentials</td>
+</tr>
+<tr>
+<td><code>codex completion</code></td>
+<td></td>
+<td>Stable</td>
+<td>Generate shell completions</td>
+</tr>
+<tr>
+<td><code>codex features</code></td>
+<td></td>
+<td>Stable</td>
+<td>Manage feature flags</td>
+</tr>
+<tr>
+<td><code>codex app</code></td>
+<td></td>
+<td>Stable</td>
+<td>Launch Codex desktop app</td>
+</tr>
+<tr>
+<td><code>codex mcp</code></td>
+<td></td>
+<td>Experimental</td>
+<td>Manage MCP servers</td>
+</tr>
+<tr>
+<td><code>codex mcp-server</code></td>
+<td></td>
+<td>Experimental</td>
+<td>Run Codex as an MCP server</td>
+</tr>
+<tr>
+<td><code>codex cloud</code></td>
+<td></td>
+<td>Experimental</td>
+<td>Browse and exec Cloud tasks</td>
+</tr>
+<tr>
+<td><code>codex sandbox</code></td>
+<td></td>
+<td>Experimental</td>
+<td>Run cmds inside sandbox</td>
+</tr>
+<tr>
+<td><code>codex debug</code></td>
+<td></td>
+<td>Experimental</td>
+<td>Debugging tools</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="exec-non-interactive">Exec (Non-interactive)</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Basic non-interactive run</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">&quot;Fix the race condition&quot;</span>
+$<span class="w"> </span>codex<span class="w"> </span>e<span class="w"> </span><span class="s2">&quot;Add unit tests for utils&quot;</span>
+
+<span class="c1"># Prompt from stdin</span>
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Explain main.go&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-
+
+<span class="c1"># Prompt-plus-stdin (0.118+): pipe data AND pass a prompt</span>
+$<span class="w"> </span>cat<span class="w"> </span>error.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">&quot;Diagnose this log&quot;</span><span class="w"> </span>-
+
+<span class="c1"># Output options</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--json<span class="w"> </span><span class="s2">&quot;Audit security&quot;</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-o<span class="w"> </span>last.txt<span class="w"> </span><span class="s2">&quot;Summarize&quot;</span>
+
+<span class="c1"># Resume a previous exec session</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>resume<span class="w"> </span>--last<span class="w"> </span><span class="s2">&quot;Fix the bugs&quot;</span>
+$<span class="w"> </span>codex<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>resume<span class="w"> </span>&lt;SESSION_ID&gt;<span class="w"> </span><span class="s2">&quot;Implement&quot;</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="global-options">
+<h2 id="global-options">Global Options</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="all-flags">All Flags</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-m, --model</code></td>
+<td>string</td>
+<td>Model override (e.g. <code>gpt-5.4</code>)</td>
+</tr>
+<tr>
+<td><code>-s, --sandbox</code></td>
+<td>see below</td>
+<td>Sandbox policy</td>
+</tr>
+<tr>
+<td><code>-a, --ask-for-approval</code></td>
+<td>see below</td>
+<td>Approval policy</td>
+</tr>
+<tr>
+<td><code>--full-auto</code></td>
+<td>flag</td>
+<td>workspace-write + on-request</td>
+</tr>
+<tr>
+<td><code>--yolo</code></td>
+<td>flag</td>
+<td>Bypass all approvals/sandbox</td>
+</tr>
+<tr>
+<td><code>-i, --image</code></td>
+<td>path</td>
+<td>Attach image(s) to initial prompt</td>
+</tr>
+<tr>
+<td><code>-c, --config</code></td>
+<td><code>key=val</code></td>
+<td>Override a config value</td>
+</tr>
+<tr>
+<td><code>-C, --cd</code></td>
+<td>path</td>
+<td>Agent working directory</td>
+</tr>
+<tr>
+<td><code>-p, --profile</code></td>
+<td>string</td>
+<td>Config profile name</td>
+</tr>
+<tr>
+<td><code>--search</code></td>
+<td>flag</td>
+<td>Enable live web search</td>
+</tr>
+<tr>
+<td><code>--add-dir</code></td>
+<td>path</td>
+<td>Grant extra directory write access</td>
+</tr>
+<tr>
+<td><code>--oss</code></td>
+<td>flag</td>
+<td>Use local OSS provider</td>
+</tr>
+<tr>
+<td><code>--local-provider</code></td>
+<td>lmstudio/ollama</td>
+<td>Specify OSS provider</td>
+</tr>
+<tr>
+<td><code>--enable</code></td>
+<td>feature</td>
+<td>Enable a feature flag</td>
+</tr>
+<tr>
+<td><code>--disable</code></td>
+<td>feature</td>
+<td>Disable a feature flag</td>
+</tr>
+<tr>
+<td><code>--no-alt-screen</code></td>
+<td>flag</td>
+<td>Inline TUI mode (no alt screen)</td>
+</tr>
+<tr>
+<td><code>--remote</code></td>
+<td>ws://host:port</td>
+<td>Connect to remote app server</td>
+</tr>
+<tr>
+<td><code>--remote-auth-token-env</code></td>
+<td>ENV_VAR</td>
+<td>Bearer token env var for remote WS</td>
+</tr>
+<tr>
+<td><code>-V, --version</code></td>
+<td></td>
+<td>Print version</td>
+</tr>
+<tr>
+<td><code>-h, --help</code></td>
+<td></td>
+<td>Print help</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="usage-examples">Usage Examples</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Specify model</span>
+$<span class="w"> </span>codex<span class="w"> </span>-m<span class="w"> </span>gpt-5.4<span class="w"> </span><span class="s2">&quot;Refactor the auth module&quot;</span>
+
+<span class="c1"># Auto mode (low friction)</span>
+$<span class="w"> </span>codex<span class="w"> </span>--full-auto<span class="w"> </span><span class="s2">&quot;Run tests and fix failures&quot;</span>
+
+<span class="c1"># Attach a screenshot</span>
+$<span class="w"> </span>codex<span class="w"> </span>-i<span class="w"> </span>mockup.png<span class="w"> </span><span class="s2">&quot;Implement this UI&quot;</span>
+
+<span class="c1"># Override config inline</span>
+$<span class="w"> </span>codex<span class="w"> </span>-c<span class="w"> </span><span class="nv">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.4-mini&quot;</span><span class="w"> </span><span class="s2">&quot;Quick scan&quot;</span>
+
+<span class="c1"># Live web search</span>
+$<span class="w"> </span>codex<span class="w"> </span>--search<span class="w"> </span><span class="s2">&quot;Find the latest async syntax&quot;</span>
+
+<span class="c1"># Set working directory</span>
+$<span class="w"> </span>codex<span class="w"> </span>-C<span class="w"> </span>~/projects/api<span class="w"> </span><span class="s2">&quot;Review this codebase&quot;</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="sandbox-approvals">
+<h2 id="sandbox-approvals">Sandbox &amp; Approvals</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="sandbox-modes">Sandbox Modes</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read-only</code></td>
+<td>Inspect only, no edits without approval</td>
+</tr>
+<tr>
+<td><code>workspace-write</code></td>
+<td>Edit workspace + run local commands</td>
+</tr>
+<tr>
+<td><code>danger-full-access</code></td>
+<td>No restrictions (use in hardened envs)</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="approval-policies">Approval Policies</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>untrusted</code></td>
+<td>Ask before all non-trusted commands</td>
+</tr>
+<tr>
+<td><code>on-request</code></td>
+<td>Ask when going beyond sandbox boundary</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>Never ask; all commands run automatically</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="presets">Presets</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Equivalent setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--full-auto</code></td>
+<td><code>workspace-write</code> + <code>on-request</code></td>
+</tr>
+<tr>
+<td><code>--yolo</code></td>
+<td>No sandbox + No approvals</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>/permissions</code> in the TUI to change modes mid-session.</p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="slash-commands">
+<h2 id="slash-commands">Slash Commands</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="session-control">Session Control</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/model</code></td>
+<td>Switch model / reasoning effort</td>
+</tr>
+<tr>
+<td><code>/fast</code></td>
+<td>Toggle GPT-5.4 Fast mode</td>
+</tr>
+<tr>
+<td><code>/permissions</code></td>
+<td>Adjust approval mode</td>
+</tr>
+<tr>
+<td><code>/personality</code></td>
+<td>Set response style</td>
+</tr>
+<tr>
+<td><code>/plan</code></td>
+<td>Enter planning mode</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>Show model, tokens, config</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>Summarize to free context</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Clear chat + start fresh</td>
+</tr>
+<tr>
+<td><code>/new</code></td>
+<td>New chat, keep CLI session</td>
+</tr>
+<tr>
+<td><code>/fork</code></td>
+<td>Fork current conversation</td>
+</tr>
+<tr>
+<td><code>/resume</code></td>
+<td>Resume saved session</td>
+</tr>
+<tr>
+<td><code>/exit</code> / <code>/quit</code></td>
+<td>Exit the CLI</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="review-code">Review &amp; Code</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/review</code></td>
+<td>Launch code reviewer</td>
+</tr>
+<tr>
+<td><code>/diff</code></td>
+<td>Show Git diff</td>
+</tr>
+<tr>
+<td><code>/copy</code></td>
+<td>Copy latest Codex output</td>
+</tr>
+<tr>
+<td><code>/mention</code></td>
+<td>Attach file to conversation</td>
+</tr>
+<tr>
+<td><code>/init</code></td>
+<td>Generate AGENTS.md scaffold</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="tools-debug">Tools &amp; Debug</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/agent</code></td>
+<td>Switch active agent thread</td>
+</tr>
+<tr>
+<td><code>/mcp</code></td>
+<td>List MCP tools</td>
+</tr>
+<tr>
+<td><code>/apps</code></td>
+<td>Browse connector apps</td>
+</tr>
+<tr>
+<td><code>/experimental</code></td>
+<td>Toggle experimental features</td>
+</tr>
+<tr>
+<td><code>/statusline</code></td>
+<td>Configure TUI footer</td>
+</tr>
+<tr>
+<td><code>/ps</code></td>
+<td>Show background terminals</td>
+</tr>
+<tr>
+<td><code>/sandbox-add-read-dir</code></td>
+<td>Add readable dir (Windows)</td>
+</tr>
+<tr>
+<td><code>/feedback</code></td>
+<td>Send logs to maintainers</td>
+</tr>
+<tr>
+<td><code>/plugins</code></td>
+<td>Browse and manage plugins</td>
+</tr>
+<tr>
+<td><code>/title</code></td>
+<td>Set terminal title for session</td>
+</tr>
+<tr>
+<td><code>/debug-config</code></td>
+<td>Print config diagnostics</td>
+</tr>
+<tr>
+<td><code>/logout</code></td>
+<td>Sign out of Codex</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="models">
+<h2 id="models">Models</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="available-models">Available Models</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Speed</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpt-5.4</code></td>
+<td>★★★</td>
+<td>Default – coding + reasoning + workflows</td>
+</tr>
+<tr>
+<td><code>gpt-5.4-mini</code></td>
+<td>★★★★★</td>
+<td>Subagents, light tasks, higher limits</td>
+</tr>
+<tr>
+<td><code>gpt-5.3-codex</code></td>
+<td>★★★★</td>
+<td>Complex software engineering</td>
+</tr>
+<tr>
+<td><code>gpt-5.3-codex-spark</code></td>
+<td>★★★★★</td>
+<td>Near-instant iteration (Pro only)</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="select-a-model">Select a Model</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w"> </span>-m<span class="w"> </span>gpt-5.4<span class="w"> </span><span class="s2">&quot;Your prompt&quot;</span>
+$<span class="w"> </span>codex<span class="w"> </span>-m<span class="w"> </span>gpt-5.4-mini<span class="w"> </span><span class="s2">&quot;Quick task&quot;</span>
+$<span class="w"> </span>codex<span class="w"> </span>--oss<span class="w">    </span><span class="c1"># local Ollama / LM Studio</span>
+<span class="c1"># Mid-session: type /model in the TUI</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="configuration">
+<h2 id="configuration">Configuration</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="configtoml-keys">config.toml Keys</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># ~/.codex/config.toml</span>
+
+<span class="c1"># Model settings</span>
+<span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;gpt-5.4&quot;</span>
+<span class="n">model_provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;openai&quot;</span>
+<span class="n">model_reasoning_effort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span><span class="w">  </span><span class="c1"># low | medium | high</span>
+
+<span class="c1"># Sandbox &amp; approvals</span>
+<span class="n">sandbox_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;workspace-write&quot;</span>
+<span class="n">approval_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;on-request&quot;</span>
+
+<span class="c1"># Web search: cached | live | disabled</span>
+<span class="n">web_search</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;cached&quot;</span>
+
+<span class="c1"># Review model override</span>
+<span class="n">review_model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;gpt-5.4&quot;</span>
+
+<span class="c1"># TUI appearance</span>
+<span class="k">[tui]</span>
+<span class="n">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;dark&quot;</span>
+<span class="n">alternate_screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="c1"># Profile example</span>
+<span class="k">[profile.ci]</span>
+<span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;gpt-5.4-mini&quot;</span>
+<span class="n">approval_policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;never&quot;</span>
+<span class="n">sandbox_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;workspace-write&quot;</span>
+</code></pre></div>
+
+<p>Use <code>-p ci</code> to activate a profile.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="feature-flags">Feature Flags</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w"> </span>features<span class="w"> </span>list
+$<span class="w"> </span>codex<span class="w"> </span>features<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unified_exec
+$<span class="w"> </span>codex<span class="w"> </span>features<span class="w"> </span>disable<span class="w"> </span>shell_snapshot
+
+<span class="c1"># Per-session (not persisted)</span>
+$<span class="w"> </span>codex<span class="w"> </span>--enable<span class="w"> </span>unified_exec
+$<span class="w"> </span>codex<span class="w"> </span>--disable<span class="w"> </span>shell_snapshot
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="config-locations">Config Locations</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.codex/config.toml</code></td>
+<td>Global defaults</td>
+</tr>
+<tr>
+<td><code>~/.codex/AGENTS.md</code></td>
+<td>Personal instructions</td>
+</tr>
+<tr>
+<td><code>~/.agents/skills/</code></td>
+<td>Personal skills</td>
+</tr>
+<tr>
+<td><code>.agents/skills/</code></td>
+<td>Repo-level skills</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Repo instructions</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="customization">
+<h2 id="customization">Customization</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="agentsmd">AGENTS.md</h3>
+<div class="section">
+<p>Persistent repo instructions, checked in alongside code:</p>
+<div class="codehilite"><pre><span></span><code><span class="gu">## Build &amp; test commands</span>
+
+<span class="k">-</span><span class="w"> </span>Install: <span class="sb">`npm install`</span>
+<span class="k">-</span><span class="w"> </span>Test: <span class="sb">`npm test`</span>
+<span class="k">-</span><span class="w"> </span>Lint: <span class="sb">`npm run lint`</span>
+
+<span class="gu">## Conventions</span>
+
+<span class="k">-</span><span class="w"> </span>TypeScript strict mode
+<span class="k">-</span><span class="w"> </span>No PII in logs
+<span class="k">-</span><span class="w"> </span>Auth middleware on all routes
+
+<span class="gu">## Review guidelines</span>
+
+<span class="k">-</span><span class="w"> </span>Flag unhandled promise rejections
+</code></pre></div>
+
+<p>When to add rules:</p>
+<ul>
+<li>Repeated agent mistakes</li>
+<li>Recurring PR review feedback</li>
+<li>Tag <code>@codex add to AGENTS.md</code> in GitHub</li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="skills">Skills</h3>
+<div class="section">
+<p>Reusable workflows packaged as <code>SKILL.md</code>:</p>
+<div class="codehilite"><pre><span></span><code>my-skill/
+  SKILL.md      ← metadata + instructions
+  scripts/      ← optional helper scripts
+  references/   ← optional documentation
+  assets/       ← optional templates
+</code></pre></div>
+
+<p>Example <code>SKILL.md</code>:</p>
+<div class="codehilite"><pre><span></span><code>---
+name: commit
+description: Stage and commit changes
+<span class="gu">  in semantic groups.</span>
+<span class="gu">---</span>
+
+<span class="k">1.</span> Stage files in logical groups.
+<span class="k">2.</span> Group: feat → test → docs → chore
+<span class="k">3.</span> Write concise commit messages.
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="mcp-servers">MCP Servers</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Add a stdio server</span>
+$<span class="w"> </span>codex<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>myserver<span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>my-mcp-server
+
+<span class="c1"># Add an HTTP server</span>
+$<span class="w"> </span>codex<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>myserver<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--url<span class="w"> </span>https://api.example.com/mcp
+
+<span class="c1"># With auth token</span>
+$<span class="w"> </span>codex<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>myserver<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--url<span class="w"> </span>https://api.example.com/mcp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--bearer-token-env-var<span class="w"> </span>MY_TOKEN
+
+<span class="c1"># List / remove</span>
+$<span class="w"> </span>codex<span class="w"> </span>mcp<span class="w"> </span>list
+$<span class="w"> </span>codex<span class="w"> </span>mcp<span class="w"> </span>remove<span class="w"> </span>myserver
+
+<span class="c1"># Run Codex itself as MCP server</span>
+$<span class="w"> </span>codex<span class="w"> </span>mcp-server
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="session-management">
+<h2 id="session-management">Session Management</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="resume-sessions">Resume Sessions</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w"> </span>resume<span class="w">           </span><span class="c1"># session picker</span>
+$<span class="w"> </span>codex<span class="w"> </span>resume<span class="w"> </span>--last<span class="w">    </span><span class="c1"># most recent session</span>
+$<span class="w"> </span>codex<span class="w"> </span>resume<span class="w"> </span>--all<span class="w">     </span><span class="c1"># across all directories</span>
+$<span class="w"> </span>codex<span class="w"> </span>resume<span class="w"> </span>&lt;ID&gt;<span class="w"> </span><span class="s2">&quot;Continue fixing tests&quot;</span>
+</code></pre></div>
+
+<p>Sessions stored at <code>~/.codex/sessions/</code></p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="fork-a-session">Fork a Session</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>codex<span class="w"> </span>fork<span class="w">             </span><span class="c1"># fork from picker</span>
+$<span class="w"> </span>codex<span class="w"> </span>fork<span class="w"> </span>--last<span class="w">      </span><span class="c1"># fork most recent</span>
+$<span class="w"> </span>codex<span class="w"> </span>fork<span class="w"> </span>&lt;SESSION_ID&gt;<span class="w"> </span><span class="s2">&quot;New direction&quot;</span>
+</code></pre></div>
+
+<p>Forking preserves the original transcript while starting a new branch.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="image-inputs">Image Inputs</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Single image</span>
+$<span class="w"> </span>codex<span class="w"> </span>-i<span class="w"> </span>screenshot.png<span class="w"> </span><span class="s2">&quot;Fix this error&quot;</span>
+
+<span class="c1"># Multiple images</span>
+$<span class="w"> </span>codex<span class="w"> </span>--image<span class="w"> </span>img1.png,img2.jpg<span class="w"> </span><span class="s2">&quot;Compare&quot;</span>
+
+<span class="c1"># Or drag images into the TUI composer</span>
+</code></pre></div>
+
+<p>Supported: PNG, JPEG and other common formats.</p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="cloud-github">
+<h2 id="cloud-github">Cloud &amp; GitHub</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="cloud-tasks">Cloud Tasks</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Browse cloud environments</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud
+
+<span class="c1"># Submit a cloud task</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--env<span class="w"> </span>&lt;ENV_ID&gt;<span class="w"> </span><span class="s2">&quot;Fix bug&quot;</span>
+
+<span class="c1"># With multiple attempts (best-of-N)</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--env<span class="w"> </span>&lt;ENV_ID&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attempts<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="s2">&quot;Write failing tests&quot;</span>
+
+<span class="c1"># List recent tasks</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud<span class="w"> </span>list
+
+<span class="c1"># Check task status</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud<span class="w"> </span>status<span class="w"> </span>&lt;TASK_ID&gt;
+
+<span class="c1"># Show diff for a task</span>
+$<span class="w"> </span>codex<span class="w"> </span>cloud<span class="w"> </span>diff<span class="w"> </span>&lt;TASK_ID&gt;
+
+<span class="c1"># Apply diff to local working tree</span>
+$<span class="w"> </span>codex<span class="w"> </span>apply<span class="w"> </span>&lt;TASK_ID&gt;
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="github-integration">GitHub Integration</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="ow">In</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">PR</span><span class="w"> </span><span class="n">comment</span><span class="w"> </span><span class="err">–</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="nl">review</span><span class="p">:</span>
+<span class="nv">@codex</span><span class="w"> </span><span class="n">review</span>
+
+<span class="err">#</span><span class="w"> </span><span class="n">Custom</span><span class="w"> </span><span class="nl">focus</span><span class="p">:</span>
+<span class="nv">@codex</span><span class="w"> </span><span class="n">review</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">security</span><span class="w"> </span><span class="n">regressions</span>
+
+<span class="err">#</span><span class="w"> </span><span class="n">Delegate</span><span class="w"> </span><span class="ow">any</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">PR</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nl">context</span><span class="p">:</span>
+<span class="nv">@codex</span><span class="w"> </span><span class="n">fix</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">CI</span><span class="w"> </span><span class="n">failures</span>
+<span class="nv">@codex</span><span class="w"> </span><span class="k">add</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">endpoint</span>
+</code></pre></div>
+
+<p>Enable in Codex Settings → Code review → your repo. Turn on Automatic reviews to review every new PR.</p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="subagent-workflows">
+<h2 id="subagent-workflows">Subagent Workflows</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="subagents-guide">Subagents Guide</h3>
+<div class="section">
+<p>Offload noisy work to parallel agents to avoid <strong>context pollution</strong> and <strong>context rot</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">codex</span><span class="w"> </span><span class="err">&quot;Review this branch with parallel agents.</span>
+<span class="err">Spawn one for security risks, one for test gaps,</span>
+<span class="err">and one for maintainability. Wait for all three,</span>
+<span class="k">then</span><span class="w"> </span><span class="nv">summarize</span><span class="w"> </span><span class="nv">findings</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">file</span><span class="w"> </span><span class="nv">references</span>.<span class="err">&quot;</span>
+</code></pre></div>
+
+<ul>
+<li>Use for: exploration, tests, triage, log analysis</li>
+<li>Avoid parallel write-heavy work (conflicts)</li>
+<li>Each subagent consumes extra tokens</li>
+</ul>
+<p><strong>Subagent model guide:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Model</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main coordinator</td>
+<td><code>gpt-5.4</code></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Fast exploration</td>
+<td><code>gpt-5.4-mini</code></td>
+<td>low</td>
+</tr>
+<tr>
+<td>Security / logic review</td>
+<td><code>gpt-5.4</code></td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="reasoning-effort">Reasoning Effort</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>high</code></td>
+<td>Complex logic, security audits</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>General tasks (default)</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td>Simple or speed-critical tasks</td>
+</tr>
+</tbody>
+</table>
+<p>Set in <code>config.toml</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">model_reasoning_effort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;medium&quot;</span>
+</code></pre></div>
+
+<p>Or inline: <code>-c model_reasoning_effort="high"</code></p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="also-see">
+<h2 id="also-see">Also See</h2>
+<div class="h3-wrap-list">
+<ul>
+<li><a href="https://developers.openai.com/codex/cli">Official Codex Docs</a> <em>(developers.openai.com)</em></li>
+<li><a href="https://github.com/openai/codex">Codex CLI GitHub</a> <em>(github.com)</em></li>
+<li><a href="https://developers.openai.com/codex/pricing">Codex Pricing</a> <em>(developers.openai.com)</em></li>
+<li><a href="https://developers.openai.com/codex/concepts/customization">Customization Guide</a> <em>(developers.openai.com)</em></li>
+<li><a href="https://developers.openai.com/codex/prompting">Prompting Best Practices</a> <em>(developers.openai.com)</em></li>
+<li><a href="https://developers.openai.com/codex/workflows">Workflows &amp; Examples</a> <em>(developers.openai.com)</em></li>
+</ul>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+  </div>
+  <div class="footer-copy">FlameTech · Cheat sheet data from <a href="https://cheatsheets.zip" target="_blank" style="color:inherit">cheatsheets.zip</a> (MIT)</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+ 
+    const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', function() {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('flametech-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('flametech-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        });
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+// ── HIGHLIGHT.JS ──
+document.querySelectorAll('pre code').forEach(el=>{
+  hljs.highlightElement(el);
+  // wrap for copy button
+  const pre=el.parentElement;
+  const wrap=document.createElement('div');
+  wrap.className='code-block-wrap';
+  pre.parentNode.insertBefore(wrap,pre);
+  wrap.appendChild(pre);
+  const btn=document.createElement('button');
+  btn.className='copy-btn';btn.textContent='Copy';
+  btn.onclick=()=>{navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);});};
+  wrap.appendChild(btn);
+});
+
+// ── TOC ──
+(function(){
+  const h2s=document.querySelectorAll('.h2-wrap > h2');
+  const toc=document.getElementById('tocList');
+  if(!h2s.length)return;
+  h2s.forEach(h=>{
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});});
+    li.appendChild(a);toc.appendChild(li);
+  });
+  const links=toc.querySelectorAll('a');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=[...links].find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -85% 0px'});
+  h2s.forEach(h=>obs.observe(h));
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

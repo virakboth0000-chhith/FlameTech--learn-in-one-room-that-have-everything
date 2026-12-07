@@ -1,0 +1,505 @@
+﻿html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  overflow: hidden;
+  background: #000015;
+}
+
+.app-root,
+.app-shell,
+.legacy-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.legacy-frame {
+  display: block;
+  border: 0;
+  background: #000015;
+}
+
+.missing-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f0f0f0;
+  background: linear-gradient(135deg, #000015, #01012b);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.missing-page h1 {
+  color: #05d9e8;
+}
+
+/* ══════════════════════════════════════════════════════
+   Persistent Mini-Player (ported from the old miniplayer.js)
+   ══════════════════════════════════════════════════════ */
+.ft-miniplayer {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  z-index: 9999;
+  width: min(420px, calc(100vw - 32px));
+  background: rgba(10, 8, 20, 0.82);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  border: 1px solid rgba(255, 42, 109, 0.25);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 60px rgba(255, 42, 109, 0.08);
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.ft-miniplayer.ft-mp-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+.ft-miniplayer::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 1;
+  height: 3px;
+  width: var(--ft-progress, 0%);
+  background: linear-gradient(90deg, #2afbff, #48ffa1);
+  border-radius: 0 0 20px 20px;
+  transition: width 0.5s linear;
+}
+.ft-mp-top { display: flex; align-items: center; gap: 12px; }
+.ft-mp-thumb-wrap { position: relative; flex-shrink: 0; }
+.ft-mp-thumb {
+  width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
+  background: #1a1a2e; display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.ft-mp-vinyl {
+  position: absolute; inset: 0; border-radius: 10px;
+  background: conic-gradient(from 0deg, rgba(42, 255, 173, 0.3) 0%, transparent 30%, rgba(5, 217, 232, 0.3) 60%, transparent 90%);
+  animation: ft-spin 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ft-miniplayer.ft-playing .ft-mp-vinyl { opacity: 1; }
+@keyframes ft-spin { to { transform: rotate(360deg); } }
+
+.ft-mp-info { flex: 1; min-width: 0; }
+.ft-mp-title {
+  font-size: 13.5px; font-weight: 600; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;
+}
+.ft-mp-channel { font-size: 11.5px; color: #a0aec0; }
+
+.ft-mp-badges { display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+.ft-mp-badge {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 20px;
+}
+.ft-mp-badge-playing { background: rgba(29, 185, 84, 0.18); color: #1DB954; border: 1px solid rgba(29, 185, 84, 0.4); }
+.ft-mp-badge-paused { background: rgba(255, 42, 109, 0.12); color: #ff6b9d; border: 1px solid rgba(255, 42, 109, 0.3); }
+.ft-mp-badge-yt { background: rgba(5, 217, 232, 0.1); color: #05d9e8; border: 1px solid rgba(5, 217, 232, 0.25); }
+
+.ft-mp-eq { display: flex; align-items: flex-end; padding-top: 20px; gap: 2px; height: 14px; flex-shrink: 0; }
+.ft-mp-eq span { width: 3px; background: #00a884; border-radius: 1px; animation: ft-eq 0.9s ease-in-out infinite; }
+.ft-miniplayer:not(.ft-playing) .ft-mp-eq span { animation-play-state: paused; }
+@keyframes ft-eq { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+
+.light-mode-shell .ft-mp-eq span { width: 3px; background: #10b981; border-radius: 1px; animation: ft-eq 0.9s ease-in-out infinite; }
+
+.ft-mp-close, .ft-mp-open {
+  position: absolute; background: rgba(255, 255, 255, 0.06); border: none;
+  color: #718096; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s;
+}
+.ft-mp-close { top: 14px; right: 14px; width: 28px; height: 28px; font-size: 13px; }
+.ft-mp-close:hover { background: rgba(255, 42, 109, 0.2); color: #ff2a6d; }
+.ft-mp-open { top: 14px; right: 46px; width: 24px; height: 24px; }
+.ft-mp-open:hover { background: rgba(5, 217, 232, 0.18); color: #05d9e8; }
+
+.ft-mp-seek-row { display: flex; align-items: center; gap: 8px; }
+.ft-mp-time { font-size: 10px; color: #718096; min-width: 30px; font-variant-numeric: tabular-nums; }
+.ft-mp-seek {
+  flex: 1; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12); outline: none; cursor: pointer; position: relative;
+}
+.ft-mp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
+  background: #10b981; box-shadow: 0 0 6px #00a884; cursor: pointer;
+}
+.ft-mp-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ff2a6d; border: none; cursor: pointer; }
+
+.ft-mp-controls { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ft-mp-btn {
+  background: none; border: none; cursor: pointer; color: #a0aec0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 7px; border-radius: 50%; transition: color 0.15s, background 0.15s, transform 0.1s; font-size: 16px;
+}
+.ft-mp-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); transform: scale(1.1); }
+.ft-mp-btn.ft-mp-play {
+  background: #1a1a2e; color: #fff; font-size: 22px;
+  padding: 10px; 
+}
+.light-mode-shell .ft-mp-btn.ft-mp-play {
+  background: #fff;
+}
+.ft-mp-btn.ft-mp-play:hover { background: #10b981; transform: scale(1.12); }
+.ft-mp-btn.ft-mp-active { color: #05d9e8; }
+
+.ft-mp-vol-row { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.ft-mp-vol-icon { font-size: 11px; opacity: 0.6; }
+.ft-mp-vol {
+  flex: 1; -webkit-appearance: none; appearance: none; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12); outline: none; cursor: pointer;
+}
+.ft-mp-vol::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: #05d9e8; cursor: pointer;
+}
+.ft-mp-vol::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #05d9e8; border: none; cursor: pointer; }
+
+/* Light mode overrides */
+.light-mode-shell .ft-miniplayer { background: rgba(255, 255, 255, 0.88); border-color: rgba(255, 42, 109, 0.18); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 42, 109, 0.08) inset; }
+.light-mode-shell .ft-mp-title { color: #1a1a2e; }
+.light-mode-shell .ft-mp-channel { color: #64748b; }
+.light-mode-shell .ft-mp-time { color: #94a3b8; }
+.light-mode-shell .ft-mp-seek { background: rgba(0, 0, 0, 0.1); }
+.light-mode-shell .ft-mp-btn { color: #64748b; }
+.light-mode-shell .ft-mp-btn:hover { color: #1a1a2e; background: rgba(0, 0, 0, 0.06); }
+.light-mode-shell .ft-mp-close { color: #94a3b8; }
+.light-mode-shell .ft-mp-open { color: #94a3b8; }
+.light-mode-shell .ft-mp-vol { background: rgba(0, 0, 0, 0.1); }
+
+@media (max-width: 600px) {
+  .ft-miniplayer { bottom: 14px; }
+}
+
+/* ══════════════════════════════════════════════════════
+   Minimized "mini square" — tapping the close (✕) on the full
+   card collapses to this instead of disappearing outright, so a
+   single accidental tap never loses the player. Tap the square to
+   reopen the playlist; tap its own ✕ to fully close.
+   ══════════════════════════════════════════════════════ */
+.ft-mp-mini {
+  position: fixed;
+  bottom: 28px;
+  left: 24px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 42, 109, 0.3);
+  background: rgba(10, 8, 20, 0.85);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 42, 109, 0.12);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(80px) scale(0.85);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+.ft-mp-mini.ft-mp-mini-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+.ft-mp-mini-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.5);
+  background: #1a1a2e;
+}
+.ft-mp-mini-eq {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  pointer-events: none;
+}
+.ft-mp-mini-eq span {
+  width: 4px;
+  background: #1DB954;
+  border-radius: 2px;
+  animation: ft-eq 0.9s ease-in-out infinite;
+}
+.ft-mp-mini:not(.ft-playing) .ft-mp-mini-eq span { animation-play-state: paused; }
+.ft-mp-mini-eq span:nth-child(1) { height: 8px; }
+.ft-mp-mini-eq span:nth-child(2) { height: 16px; animation-delay: 0.2s; }
+.ft-mp-mini-eq span:nth-child(3) { height: 11px; animation-delay: 0.4s; }
+
+.ft-mp-mini-close {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 42, 109, 0.4);
+  color: #fff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.ft-mp-mini-close:hover { background: #ff2a6d; transform: scale(1.15); }
+
+.light-mode-shell .ft-mp-mini { background: rgba(255, 255, 255, 0.88); border-color: rgba(255, 42, 109, 0.18); }
+.light-mode-shell .ft-mp-mini-close { background: #fff; color: #1a1a2e; border-color: rgba(255, 42, 109, 0.25); }
+
+@media (max-width: 600px) {
+  .ft-mp-mini { bottom: 14px; right: 14px; }
+}
+
+
+/* ══════════════════════════════════════════════════════
+   Persistent FlameTech Taskbar
+   ══════════════════════════════════════════════════════ */
+.ft-taskbar {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 12000;
+  width: min(92vw, 920px);
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.ft-taskbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: rgba(8, 10, 18, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 16px 44px rgba(0,0,0,.42), 0 0 35px rgba(5,217,232,.07);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  pointer-events: auto;
+}
+
+.ft-taskbar-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 190px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: .18s ease;
+  flex: 0 0 auto;
+}
+
+.ft-taskbar-tab:hover {
+  background: rgba(5,217,232,.11);
+  border-color: rgba(5,217,232,.2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.ft-taskbar-tab.is-active {
+  background: rgba(16,185,129,.14);
+  border-color: rgba(16,185,129,.3);
+  color: #6ee7b7;
+}
+
+.ft-taskbar-tab.is-player {
+  border-color: rgba(29,185,84,.24);
+}
+
+.ft-taskbar-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,.07);
+  color: #05d9e8;
+  flex: 0 0 25px;
+}
+
+.ft-taskbar-tab.is-player .ft-taskbar-icon {
+  color: #1DB954;
+}
+
+.ft-taskbar-badge {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+.ft-taskbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  max-width: 115px;
+}
+
+.ft-taskbar-close {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  border-radius: 50%;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ft-taskbar-close:hover,
+.ft-taskbar-close:focus {
+  background: rgba(255,42,109,.2);
+  color: #ff5b91;
+  outline: none;
+}
+
+.ft-taskbar-context {
+  position: fixed;
+  z-index: 13000;
+  min-width: 175px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 12px;
+  background: rgba(11,14,24,.96);
+  box-shadow: 0 18px 45px rgba(0,0,0,.45);
+  backdrop-filter: blur(18px);
+}
+
+.ft-taskbar-context button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e2e8f0;
+  padding: 10px 11px;
+  text-align: left;
+  cursor: pointer;
+  font: 600 12px/1.2 "Segoe UI", Tahoma, sans-serif;
+}
+
+.ft-taskbar-context button:hover {
+  background: rgba(5,217,232,.12);
+  color: #67e8f9;
+}
+
+.light-mode-shell .ft-taskbar-inner {
+  background: rgba(255,255,255,.86);
+  border-color: rgba(15,23,42,.1);
+  box-shadow: 0 16px 44px rgba(15,23,42,.16), 0 0 30px rgba(20,184,166,.06);
+}
+
+.light-mode-shell .ft-taskbar-tab {
+  background: rgba(15,23,42,.035);
+  color: #475569;
+}
+
+.light-mode-shell .ft-taskbar-tab:hover {
+  background: rgba(20,184,166,.09);
+  color: #0f172a;
+}
+
+.light-mode-shell .ft-taskbar-tab.is-active {
+  background: rgba(16,185,129,.1);
+  color: #047857;
+}
+
+.light-mode-shell .ft-taskbar-context {
+  background: rgba(255,255,255,.97);
+  border-color: rgba(15,23,42,.1);
+  box-shadow: 0 18px 45px rgba(15,23,42,.18);
+}
+
+.light-mode-shell .ft-taskbar-context button {
+  color: #334155;
+}
+
+@media (max-width: 600px) {
+  .ft-taskbar {
+    bottom: 7px;
+    width: calc(100vw - 10px);
+    max-width: calc(100vw - 10px);
+  }
+
+  .ft-taskbar-inner {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 15px;
+    padding: 5px;
+  }
+
+  .ft-taskbar-tab {
+    height: 40px;
+    max-width: 145px;
+    padding: 0 8px;
+  }
+
+  .ft-taskbar-label {
+    max-width: 76px;
+    font-size: 11px;
+  }
+
+  .ft-taskbar-context {
+    min-width: 160px;
+  }
+}

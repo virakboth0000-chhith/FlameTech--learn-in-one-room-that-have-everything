@@ -1,0 +1,159 @@
+{
+  "site": "FlameTech",
+  "pages": [
+    {
+      "route": "/",
+      "name": "FlameTech",
+      "group": "Room",
+      "about": "The public landing page introduces FlameTech and links visitors to its learning tools, developer resources, and site information.",
+      "keywords": ["landing page", "site overview", "resources"]
+    },
+    {
+      "route": "/home",
+      "name": "Room",
+      "group": "Room",
+      "about": "A personal learning space with a daily overview, Cinder notes, calendar access, streaks, habit tracking, and session history.",
+      "keywords": ["dashboard", "habits", "streak", "sessions"]
+    },
+    {
+      "route": "/calendar",
+      "name": "Calendar",
+      "group": "Room",
+      "about": "View a calendar, pick a day, and add or review study events and reminders.",
+      "keywords": ["calendar", "events", "study planning"]
+    },
+    {
+      "route": "/progress",
+      "name": "Progress",
+      "group": "Room",
+      "about": "Review recent task activity, skills, upcoming items, and links back to current work.",
+      "keywords": ["progress", "activity", "skills"]
+    },
+    {
+      "route": "/playlist",
+      "name": "Playlist",
+      "group": "Room",
+      "about": "Browse and play music, manage the queue, and control playback.",
+      "keywords": ["music", "playlist", "queue"]
+    },
+    {
+      "route": "/books",
+      "name": "Books",
+      "group": "Room",
+      "about": "Search programming books, save titles to a bookshelf, and read available book content.",
+      "keywords": ["books", "programming", "reading", "bookshelf"]
+    },
+    {
+      "route": "/set-timer",
+      "name": "Focus Timer",
+      "group": "Room",
+      "about": "Plan focus sessions and tasks, run a timer or stopwatch, and review session progress.",
+      "keywords": ["focus timer", "stopwatch", "sessions", "tasks"]
+    },
+    {
+      "route": "/codejourney",
+      "name": "CodeJourney",
+      "group": "Learn",
+      "about": "Follow guided coding trails and lessons, track completed topics, and unlock the next lessons.",
+      "keywords": ["coding lessons", "trails", "HTML", "programming"]
+    },
+    {
+      "route": "/skills",
+      "name": "Roadmaps",
+      "group": "Learn",
+      "about": "Explore developer roadmaps and project ideas with requirements and submission checklists.",
+      "keywords": ["roadmaps", "developer skills", "projects"]
+    },
+    {
+      "route": "/learning-plan",
+      "name": "Learning Plan",
+      "group": "Learn",
+      "about": "Create an interactive learning path and review its overall progress.",
+      "keywords": ["learning plan", "path", "progress"]
+    },
+    {
+      "route": "/cheatsheet",
+      "name": "Cheat Sheets",
+      "group": "Learn",
+      "about": "Browse concise technical references grouped by development topic.",
+      "keywords": ["cheat sheets", "reference", "technical topics"]
+    },
+    {
+      "route": "/development",
+      "name": "Development",
+      "group": "Learn",
+      "about": "Browse resources for web, frontend, backend, full-stack, desktop, mobile, and data development.",
+      "keywords": ["development", "web", "frontend", "backend"]
+    },
+    {
+      "route": "/playground",
+      "name": "Playground",
+      "group": "Practice",
+      "about": "Edit files in a browser-based coding workspace and run projects in a preview.",
+      "keywords": ["code playground", "editor", "run code", "preview"]
+    },
+    {
+      "route": "/snippets",
+      "name": "Snippets",
+      "group": "Practice",
+      "about": "Save, organize, search, and reuse code snippets and notes.",
+      "keywords": ["code snippets", "save code", "notes"]
+    },
+    {
+      "route": "/typing-practice",
+      "name": "Typing Practice",
+      "group": "Practice",
+      "about": "Find typing practice platforms to work on speed and accuracy.",
+      "keywords": ["typing", "practice", "speed", "accuracy"]
+    },
+    {
+      "route": "/ai",
+      "name": "Cinder",
+      "group": "AI",
+      "about": "Chat with Cinder for coding explanations, study help, and other learning questions.",
+      "keywords": ["Cinder", "AI chat", "coding help"]
+    },
+    {
+      "route": "/ai-tool",
+      "name": "AI Directory",
+      "group": "AI",
+      "about": "Browse a directory of AI tools and websites.",
+      "keywords": ["AI tools", "directory", "websites"]
+    },
+    {
+      "route": "/qr-code",
+      "name": "Magic Tree QR",
+      "group": "More",
+      "about": "Create a QR code with the Magic Tree QR tool.",
+      "keywords": ["QR code", "Magic Tree", "generator"]
+    },
+    {
+      "route": "/settings",
+      "name": "Settings",
+      "group": "More",
+      "about": "Manage profile, account, appearance, notifications, privacy, and security settings.",
+      "keywords": ["settings", "profile", "privacy", "appearance"]
+    },
+    {
+      "route": "/backup",
+      "name": "Backup",
+      "group": "More",
+      "about": "Export FlameTech data or restore it from a backup file.",
+      "keywords": ["backup", "restore", "export data"]
+    },
+    {
+      "route": "/about",
+      "name": "About",
+      "group": "More",
+      "about": "Learn about FlameTech, its room resources, creator details, contact options, and FAQs.",
+      "keywords": ["about", "contact", "FAQ"]
+    },
+    {
+      "route": "/login",
+      "name": "Login | Register",
+      "group": "More",
+      "about": "Open the account page to sign in or register for FlameTech.",
+      "keywords": ["login", "register", "account"]
+    }
+  ]
+}

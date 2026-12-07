@@ -1,0 +1,103 @@
+{
+  "_global": {},
+  "_extends": {
+    "bootstrap": "html", "bootstrap4": "html", "bootstrap5": "html",
+    "mysql": "sql", "jQuery": "js", "nodejs": "js", "typescript": "js",
+    "angular": "js", "jsref": "js", "cssref": "CSS", "sass": "CSS",
+    "django": "Python", "datascience": "Python"
+  },
+  "html": {
+    "!": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Document</title>\n</head>\n<body>\n  $0\n</body>\n</html>",
+    "link:css": "<link rel=\"stylesheet\" href=\"style.css\">",
+    "script:src": "<script src=\"script.js\"></script>",
+    "a": "<a href=\"$0\"></a>",
+    "img": "<img src=\"$0\" alt=\"\">",
+    "ul": "<ul>\n  <li>$0</li>\n</ul>",
+    "ol": "<ol>\n  <li>$0</li>\n</ol>",
+    "btn": "<button type=\"button\">$0</button>",
+    "input": "<input type=\"text\" name=\"$0\">",
+    "form": "<form action=\"\" method=\"post\">\n  $0\n</form>",
+    "table": "<table>\n  <tr>\n    <th>$0</th>\n  </tr>\n  <tr>\n    <td></td>\n  </tr>\n</table>",
+    "div": "<div>$0</div>",
+    "nav": "<nav>\n  $0\n</nav>"
+  },
+  "CSS": {
+    "flex": "display: flex;\njustify-content: center;\nalign-items: center;",
+    "grid": "display: grid;\ngrid-template-columns: repeat(3, 1fr);\ngap: 1rem;",
+    "center": "margin: 0 auto;\ntext-align: center;",
+    "mq": "@media (max-width: 768px) {\n  $0\n}",
+    "root": ":root {\n  --primary: $0;\n}",
+    "reset": "* {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n}"
+  },
+  "js": {
+    "log": "console.log($0);",
+    "fn": "function name() {\n  $0\n}",
+    "arrow": "const name = () => {\n  $0\n};",
+    "for": "for (let i = 0; i < 10; i++) {\n  $0\n}",
+    "foreach": "array.forEach((item) => {\n  $0\n});",
+    "if": "if ($0) {\n  \n}",
+    "ifelse": "if ($0) {\n  \n} else {\n  \n}",
+    "try": "try {\n  $0\n} catch (error) {\n  console.error(error);\n}",
+    "qs": "document.querySelector('$0')",
+    "ael": "element.addEventListener('click', () => {\n  $0\n});",
+    "fetch": "fetch('$0')\n  .then((res) => res.json())\n  .then((data) => console.log(data));",
+    "class": "class Name {\n  constructor() {\n    $0\n  }\n}"
+  },
+  "php": {
+    "php": "<?php\n$0\n?>",
+    "echo": "echo \"$0\";",
+    "fn": "function name() {\n  $0\n}",
+    "for": "for ($i = 0; $i < 10; $i++) {\n  $0\n}",
+    "foreach": "foreach ($array as $item) {\n  $0\n}",
+    "if": "if ($0) {\n  \n}",
+    "arr": "$arr = array($0);",
+    "class": "class Name {\n  public function __construct() {\n    $0\n  }\n}"
+  },
+  "Python": {
+    "main": "if __name__ == \"__main__\":\n    $0",
+    "def": "def name():\n    $0",
+    "for": "for i in range(10):\n    $0",
+    "class": "class Name:\n    def __init__(self):\n        $0",
+    "try": "try:\n    $0\nexcept Exception as e:\n    print(e)",
+    "with": "with open('file.txt') as f:\n    $0",
+    "pr": "print($0)"
+  },
+  "Java": {
+    "main": "public static void main(String[] args) {\n    $0\n}",
+    "sout": "System.out.println($0);",
+    "class": "public class Main {\n    $0\n}",
+    "fori": "for (int i = 0; i < 10; i++) {\n    $0\n}",
+    "if": "if ($0) {\n    \n}"
+  },
+  "cpp": {
+    "inc": "#include <iostream>\nusing namespace std;",
+    "main": "int main() {\n    $0\n    return 0;\n}",
+    "cout": "cout << $0 << endl;",
+    "for": "for (int i = 0; i < 10; i++) {\n    $0\n}",
+    "class": "class Name {\npublic:\n    $0\n};"
+  },
+  "c": {
+    "inc": "#include <stdio.h>",
+    "main": "int main() {\n    $0\n    return 0;\n}",
+    "printf": "printf(\"$0\\n\");",
+    "for": "for (int i = 0; i < 10; i++) {\n    $0\n}"
+  },
+  "cs": {
+    "cw": "Console.WriteLine($0);",
+    "main": "static void Main(string[] args)\n{\n    $0\n}",
+    "prop": "public string Name { get; set; }",
+    "for": "for (int i = 0; i < 10; i++)\n{\n    $0\n}"
+  },
+  "sql": {
+    "sel": "SELECT * FROM $0;",
+    "ins": "INSERT INTO table_name (column1, column2)\nVALUES ($0);",
+    "upd": "UPDATE table_name\nSET column1 = $0\nWHERE id = 1;",
+    "del": "DELETE FROM table_name WHERE $0;",
+    "ct": "CREATE TABLE table_name (\n  id INT PRIMARY KEY,\n  $0\n);"
+  },
+  "react": {
+    "rfc": "function Component() {\n  return (\n    <div>$0</div>\n  );\n}\n\nexport default Component;",
+    "us": "const [state, setState] = useState($0);",
+    "ue": "useEffect(() => {\n  $0\n}, []);"
+  }
+}

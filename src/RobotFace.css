@@ -1,0 +1,77 @@
+.ft-robot-face {
+  --ft-bot-eye: currentColor;
+  --ft-bot-shell: #f5fff9;
+  --ft-bot-frame: #163d32;
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.ft-robot-shell { fill: var(--ft-bot-shell); }
+.ft-robot-frame { fill: var(--ft-bot-frame); }
+.ft-robot-screen { fill: #071a17; }
+.ft-robot-eye circle, .ft-robot-eye path, .ft-robot-thinking circle,
+.ft-robot-check, .ft-robot-scan, .ft-robot-mouth { visibility: hidden; }
+.ft-robot-thinking { visibility: hidden; fill: var(--ft-bot-eye); }
+.ft-robot-face[data-state="idle"] .ft-robot-thinking,
+.ft-robot-face[data-state="focus"] .ft-robot-thinking,
+.ft-robot-face[data-state="happy"] .ft-robot-thinking { visibility: visible; }
+.ft-robot-face.rf-loading-off .ft-robot-thinking { visibility: hidden; }
+.ft-robot-face.rf-loading-out .ft-robot-thinking { visibility: visible; }
+.ft-robot-smile, .ft-robot-sparkles { visibility: hidden; }
+.ft-robot-shell,.ft-robot-scan,.ft-robot-sparkles { transform-box: view-box; }
+.ft-robot-thinking circle { transform-box: fill-box; transform-origin: center; }
+.ft-robot-eye-blink { transform-box: fill-box; transform-origin: center; }
+.ft-robot-eye .ft-eye-arc { fill: none; stroke: var(--ft-bot-eye); stroke-width: 2.5; stroke-linecap: round; }
+.ft-robot-eye .ft-eye-dot { fill: var(--ft-bot-eye); }
+.ft-robot-eye .ft-eye-flat { fill: none; stroke: var(--ft-bot-eye); stroke-width: 2.5; stroke-linecap: round; }
+.ft-robot-eye .ft-eye-ring { fill: none; stroke: var(--ft-bot-eye); stroke-width: 2.5; }
+.ft-robot-eye .ft-eye-x { fill: none; stroke: #ff5668; stroke-width: 2.5; stroke-linecap: round; }
+.ft-robot-face[data-state="idle"] .ft-eye-arc,
+.ft-robot-face[data-state="done"] .ft-eye-arc { visibility: visible; }
+.ft-robot-face[data-state="idle"] .ft-robot-eye-blink { animation: ft-bot-blink 4.4s infinite; }
+.ft-robot-face[data-state="thinking"] .ft-eye-dot,
+.ft-robot-face[data-state="focus"] .ft-eye-dot { visibility: visible; }
+.ft-robot-thinking circle { visibility: inherit; fill: var(--ft-bot-eye); }
+.ft-robot-face.rf-loading-off .ft-robot-thinking circle { opacity: 0; filter: none; animation: none; visibility: hidden; }
+.ft-robot-face.rf-loading-on .ft-robot-thinking circle,
+.ft-robot-face.rf-loading-boot .ft-robot-thinking circle { visibility: visible; opacity: 1; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--ft-bot-eye) 50%, transparent)); }
+.ft-robot-face.rf-loading-out .ft-robot-thinking circle { opacity: 0; filter: none; animation: none; transform: scale(.8); transition: opacity 200ms ease, transform 200ms ease; }
+.ft-robot-face.rf-loading-on .ft-robot-thinking circle { animation: ft-bot-dot-wave 1s ease-in-out infinite; }
+.ft-robot-face.rf-loading-boot .ft-robot-thinking circle { animation: ft-bot-dot-pop 300ms cubic-bezier(.2,1.4,.4,1) both var(--dot-pop-delay, 0ms), ft-bot-dot-boot .65s ease-in-out forwards calc(500ms + var(--dot-wave-delay, 0ms)); }
+.ft-robot-face.rf-loading-on .ft-robot-thinking circle:nth-child(2) { animation-delay: .15s; }
+.ft-robot-face.rf-loading-on .ft-robot-thinking circle:nth-child(3) { animation-delay: .3s; }
+.ft-robot-face.rf-loading-boot .ft-robot-thinking circle:nth-child(2) { --dot-pop-delay: 100ms; --dot-wave-delay: 150ms; }
+.ft-robot-face.rf-loading-boot .ft-robot-thinking circle:nth-child(3) { --dot-pop-delay: 200ms; --dot-wave-delay: 300ms; }
+.ft-robot-face[data-state="searching"] .ft-eye-ring { visibility: visible; }
+.ft-robot-face[data-state="searching"] .ft-robot-scan { visibility: visible; stroke: var(--ft-bot-eye); stroke-width: 10; opacity: .45; animation: ft-bot-scan 1.4s ease-in-out infinite alternate; }
+.ft-robot-face[data-state="listening"] .ft-eye-dot { visibility: visible; }
+.ft-robot-face[data-state="listening"] .ft-robot-mouth { visibility: visible; stroke: var(--ft-bot-eye); stroke-width: 2.5; stroke-linecap: round; animation: ft-bot-mouth .45s ease-in-out infinite alternate; }
+.ft-robot-face[data-state="happy"] .ft-eye-arc,
+.ft-robot-face[data-state="celebrating"] .ft-eye-arc { visibility: visible; }
+.ft-robot-face[data-state="happy"] .ft-robot-eye-blink,
+.ft-robot-face[data-state="celebrating"] .ft-robot-eye-blink { animation: ft-bot-blink 4.4s infinite; }
+.ft-robot-face[data-state="happy"] .ft-robot-smile,
+.ft-robot-face[data-state="celebrating"] .ft-robot-smile { visibility: visible; fill: none; stroke: var(--ft-bot-eye); stroke-width: 3; stroke-linecap: round; }
+.ft-robot-face[data-state="celebrating"] .ft-robot-sparkles { visibility: visible; fill: none; stroke: var(--ft-bot-eye); stroke-width: 2.5; stroke-linecap: round; animation: ft-bot-sparkle .8s ease-in-out infinite alternate; }
+.ft-robot-face[data-state="done"] .ft-robot-check { visibility: visible; fill: none; stroke: var(--ft-bot-eye); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: ft-bot-check .6s ease-out both; }
+.ft-robot-face[data-state="error"] .ft-eye-x { visibility: visible; }
+.ft-robot-face[data-state="error"] .ft-robot-shell { animation: ft-bot-jolt .25s linear 3; }
+@keyframes ft-bot-blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+@keyframes ft-bot-hop { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-4%); opacity: 1; } }
+@keyframes ft-bot-dot-wave { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-15%); opacity: 1; } }
+@keyframes ft-bot-dot-pop { 0% { opacity: 0; transform: scale(0); } 65% { opacity: 1; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ft-bot-dot-boot { 0%,100% { transform: translateY(0) scale(1); opacity: .45; } 12%,34%,56% { transform: translateY(-60%) scale(1.3); opacity: 1; } 23%,45%,67% { transform: translateY(0) scale(1); opacity: .7; } }
+@keyframes ft-bot-scan { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+@keyframes ft-bot-mouth { to { transform: scaleX(.5); transform-origin: center; } }
+@keyframes ft-bot-check { from { stroke-dasharray: 30; stroke-dashoffset: 30; } to { stroke-dasharray: 30; stroke-dashoffset: 0; } }
+@keyframes ft-bot-jolt { 25% { transform: translateX(-2%); } 75% { transform: translateX(2%); } }
+@keyframes ft-bot-sparkle { to { opacity: .45; transform: translateY(-2%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ft-robot-face *, .ft-robot-face *::before { animation-duration: 2.5s !important; }
+  .ft-robot-face.rf-loading-on .ft-robot-thinking circle,
+  .ft-robot-face.rf-loading-boot .ft-robot-thinking circle { animation: none !important; opacity: 1; filter: none; transition: opacity 300ms ease; }
+  .ft-robot-face.rf-loading-off .ft-robot-thinking { visibility: hidden; }
+  .ft-robot-face.rf-loading-off .ft-robot-thinking circle { animation: none !important; opacity: 0; transition: opacity 300ms ease; }
+  .ft-robot-face.rf-loading-out .ft-robot-thinking { visibility: visible; }
+  .ft-robot-face.rf-loading-out .ft-robot-thinking circle { opacity: 0; transform: scale(.8); transition: opacity 300ms ease, transform 300ms ease; }
+}

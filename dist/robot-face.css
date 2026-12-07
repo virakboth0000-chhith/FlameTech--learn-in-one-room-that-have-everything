@@ -1,0 +1,99 @@
+/* Shared FlameTech face: preserve the original shell and animate only its screen. */
+.ft-robot-face {
+  width: 100%; height: 100%; display: block; overflow: visible;
+  --rf-shell: #172b3e; --rf-screen: #071722; --rf-eye: #6fffd2; --rf-glow: #34d399;
+}
+.light-mode .ft-robot-face, .st-light .ft-robot-face {
+  --rf-shell: #dce8e6; --rf-screen: #f8fffd; --rf-eye: #087f70; --rf-glow: #10b981;
+}
+.rf-shell { fill: var(--rf-shell); stroke: var(--rf-glow); stroke-width: 3; }
+.rf-screen { fill: var(--rf-screen); stroke: var(--rf-glow); stroke-width: 2; }
+.rf-loading-dots { visibility: hidden; opacity: 0; pointer-events: none; }
+.ft-robot-face[data-expression="idle"] .rf-loading-dots,
+.ft-robot-face[data-expression="focus"] .rf-loading-dots,
+.ft-robot-face[data-expression="happy"] .rf-loading-dots { visibility: visible; opacity: 1; }
+.ft-robot-face.rf-loading-off .rf-loading-dots { visibility: hidden; opacity: 0; }
+.ft-robot-face.rf-loading-out .rf-loading-dots { visibility: visible; opacity: 1; }
+.rf-loading-dot { fill: var(--rf-eye); transform-box: fill-box; transform-origin: center; }
+.ft-robot-face.rf-loading-off .rf-loading-dot { opacity: 0; visibility: hidden; }
+.ft-robot-face.rf-loading-on .rf-loading-dot,
+.ft-robot-face.rf-loading-boot .rf-loading-dot { visibility: visible; opacity: 1; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--rf-eye) 50%, transparent)); }
+.ft-robot-face.rf-loading-out .rf-loading-dot { opacity: 0; transform: scale(.8); filter: none; animation: none; transition: opacity 200ms ease, transform 200ms ease; }
+.ft-robot-face.rf-loading-on .rf-loading-dot { animation: rf-dot-wave 1s ease-in-out infinite; }
+.ft-robot-face.rf-loading-boot .rf-loading-dot { animation: rf-dot-pop 300ms cubic-bezier(.2,1.4,.4,1) both var(--dot-pop-delay, 0ms), rf-dot-boot .65s ease-in-out forwards calc(500ms + var(--dot-wave-delay, 0ms)); }
+.ft-robot-face.rf-loading-on .rf-loading-dot:nth-child(2) { animation-delay: 150ms; }
+.ft-robot-face.rf-loading-on .rf-loading-dot:nth-child(3) { animation-delay: 300ms; }
+.ft-robot-face.rf-loading-boot .rf-loading-dot:nth-child(2) { --dot-pop-delay: 100ms; --dot-wave-delay: 150ms; }
+.ft-robot-face.rf-loading-boot .rf-loading-dot:nth-child(3) { --dot-pop-delay: 200ms; --dot-wave-delay: 300ms; }
+.ft-robot-face.rf-loading-off .rf-loading-dot,
+.ft-robot-face.rf-loading-on .rf-loading-dot { transition: opacity 300ms ease; }
+.rf-face-content { opacity: 0; transition: opacity 120ms ease; }
+.ft-robot-face.is-transitioning .rf-face-content { opacity: 0 !important; }
+.ft-robot-face[data-expression="idle"] .rf-content-idle,
+.ft-robot-face[data-expression="focus"] .rf-content-focus,
+.ft-robot-face[data-expression="paused"] .rf-content-paused,
+.ft-robot-face[data-expression="happy"] .rf-content-happy,
+.ft-robot-face[data-expression="thinking"] .rf-content-thinking,
+.ft-robot-face[data-expression="concerned"] .rf-content-concerned,
+.ft-robot-face[data-expression="proud"] .rf-content-proud,
+.ft-robot-face[data-expression="warning"] .rf-content-warning,
+.ft-robot-face[data-expression="flat"] .rf-content-flat,
+.ft-robot-face[data-expression="coffee"] .rf-content-coffee,
+.ft-robot-face[data-expression="tick"] .rf-content-tick { opacity: 1; }
+.rf-pixel-eye, .rf-flat-eye, .rf-cup-pixels, .rf-question, .rf-thought, .rf-sleep-z { fill: var(--rf-eye); }
+.rf-blink-eye { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 2px var(--rf-glow)); }
+.ft-robot-face[data-expression="focus"].rf-blinking .rf-blink-eye,
+.ft-robot-face[data-expression="idle"].rf-blinking .rf-blink-eye { animation: rf-close-blink var(--rf-blink-duration, 180ms) ease-in-out both; }
+.rf-flat-eye { fill: none; stroke: var(--rf-eye); stroke-width: 4; stroke-linecap: round; }
+.rf-content-flat .rf-flat-eye { animation: rf-lazy-blink 5s ease-in-out infinite; }
+.rf-content-flat .right { animation-delay: .04s; }
+.rf-sleep-z, .rf-thought { font: 700 9px ui-monospace, monospace; }
+.rf-sleep-z { opacity: .45; animation: rf-z-float 5s ease-in-out infinite; }
+.rf-steam { fill: none; stroke: var(--rf-eye); stroke-width: 2.1; stroke-linecap: square; stroke-dasharray: 2 1.5; opacity: 0; animation: rf-steam-rise 1.8s ease-out infinite; }
+.steam-two { animation-delay: .55s; }
+.steam-three { animation-delay: 1.1s; }
+.rf-question { font: 700 17px ui-monospace, monospace; animation: rf-question-bob 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.rf-tick-pixel { fill: var(--rf-eye); }
+.rf-tick-mark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ft-robot-face[data-expression="tick"] .rf-screen { animation: rf-tick-ring .3s ease-out .35s both; }
+.ft-robot-face[data-expression="tick"] .rf-tick-mark { opacity: 1; animation: rf-tick-pop .3s cubic-bezier(.2, 1.6, .4, 1) .35s both; }
+.ft-robot-face[data-expression="tick"] .rf-tick-pixel { opacity: 0; animation: rf-tick-draw 60ms steps(1, end) var(--tick-delay) both; }
+.ft-robot-face[data-expression="tick"][data-tick-hold="true"] .rf-screen,
+.ft-robot-face[data-expression="tick"][data-tick-hold="true"] .rf-tick-mark,
+.ft-robot-face[data-expression="tick"][data-tick-hold="true"] .rf-tick-pixel { animation: none; }
+.ft-robot-face[data-expression="tick"][data-tick-hold="true"] .rf-tick-mark,
+.ft-robot-face[data-expression="tick"][data-tick-hold="true"] .rf-tick-pixel { opacity: 1; }
+.ft-robot-face[data-expression="happy"] .rf-pixel-eye { animation: rf-happy .65s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.ft-robot-face[data-expression="warning"] .rf-pixel-eye { fill: #fbbf24; }
+@keyframes rf-lazy-blink { 0%, 94%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.55); } }
+@keyframes rf-steam-rise { 0% { opacity: 0; transform: translateY(3px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes rf-question-bob { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2px); } }
+@keyframes rf-z-float { 0%, 76%, 100% { opacity: 0; transform: translateY(2px); } 82%, 95% { opacity: .45; transform: translateY(-3px); } }
+@keyframes rf-happy { to { transform: scaleY(.78) translateY(-1px); } }
+@keyframes rf-dot-wave { 0%, 100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-1.5px); } }
+@keyframes rf-dot-pop { 0% { opacity: 0; transform: scale(0); } 65% { opacity: 1; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rf-dot-boot { 0%, 100% { transform: translateY(0) scale(1); opacity: .45; } 12%, 34%, 56% { transform: translateY(-3px) scale(1.3); opacity: 1; } 23%, 45%, 67% { transform: translateY(0) scale(1); opacity: .7; } }
+@keyframes rf-close-blink {
+  0%, 100% { transform: scaleX(1) scaleY(1); filter: drop-shadow(0 0 2px var(--rf-glow)); }
+  44.444%, 55.556% { transform: scaleX(1.25) scaleY(.08); filter: drop-shadow(0 0 1px var(--rf-glow)); }
+}
+@keyframes rf-tick-draw { to { opacity: 1; } }
+@keyframes rf-tick-pop { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes rf-tick-ring { 0%, 100% { stroke: var(--rf-glow); stroke-width: 2; } 40% { stroke: #8fffe0; stroke-width: 4; filter: drop-shadow(0 0 5px var(--rf-eye)); } }
+@media (prefers-reduced-motion: reduce) {
+  .rf-content-flat .rf-flat-eye, .rf-sleep-z, .rf-steam, .rf-question,
+  .ft-robot-face[data-expression="happy"] .rf-pixel-eye,
+  .ft-robot-face.rf-blinking .rf-blink-eye,
+  .ft-robot-face[data-expression="tick"] .rf-screen,
+  .ft-robot-face[data-expression="tick"] .rf-tick-mark,
+  .ft-robot-face[data-expression="tick"] .rf-tick-pixel { animation: none !important; }
+  .rf-sleep-z, .rf-steam { opacity: 0; }
+  .ft-robot-face.rf-loading-on .rf-loading-dot,
+  .ft-robot-face.rf-loading-boot .rf-loading-dot { animation: none !important; filter: none; visibility: visible; opacity: 1; transition: opacity 300ms ease; }
+  .ft-robot-face.rf-loading-off .rf-loading-dots { visibility: hidden; }
+  .ft-robot-face.rf-loading-off .rf-loading-dot { visibility: hidden; opacity: 0; transition: opacity 300ms ease; }
+  .ft-robot-face.rf-loading-out .rf-loading-dots { visibility: visible; }
+  .ft-robot-face.rf-loading-out .rf-loading-dot { opacity: 0; transform: none; transition: opacity 300ms ease; }
+  .ft-robot-face[data-expression="tick"] .rf-tick-mark,
+  .ft-robot-face[data-expression="tick"] .rf-tick-pixel { opacity: 1; }
+}

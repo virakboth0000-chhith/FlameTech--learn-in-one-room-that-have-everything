@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ft.png" type="image/x-icon">
+    <title>FlameTech | Progress Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #01012b;
+            --darker: #000015;
+            --light: #f0f0f0;
+            --accent: #d1f7ff;
+            --primary-dark: #d1004a;
+            --bg-secondary: rgba(0, 0, 20, 0.8);
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #aaa;
+            --text-accent: var(--accent);
+            --border-primary: rgba(255, 42, 109, 0.3);
+            --border-secondary: rgba(255, 42, 109, 0.2);
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+            --shadow-secondary: rgba(255, 42, 109, 0.5);
+            --editor-bg: rgba(0, 0, 0, 0.38);
+            --editor-fg: #e6edf3;
+            --gutter-fg: rgba(255, 255, 255, 0.28);
+            --console-bg: rgba(0, 0, 0, 0.45);
+        }
+
+        .light-mode {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #f0f0f0;
+            --darker: #ffffff;
+            --light: #01012b;
+            --accent: #d1f7ff;
+            --bg-secondary: rgba(255, 255, 255, 0.8);
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --bg-card-hover: rgba(0, 0, 0, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #555;
+            --shadow-primary: rgba(0, 0, 0, 0.1);
+            --shadow-secondary: rgba(255, 42, 109, 0.3);
+            --editor-bg: rgba(255, 255, 255, 0.92);
+            --editor-fg: #172033;
+            --gutter-fg: rgba(0, 0, 0, 0.32);
+            --console-bg: rgba(255, 255, 255, 0.92);
+        }
+
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .backhome {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-secondary);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .panel h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .panel h2 i {
+            color: var(--secondary);
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .tile {
+            background: var(--bg-card);
+            border: 1px solid var(--border-secondary);
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+
+        .tile .lbl {
+            color: var(--text-secondary);
+            font-size: .85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tile .val {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 6px 0 2px;
+        }
+
+        .tile .sub {
+            color: var(--text-secondary);
+            font-size: .82rem;
+        }
+
+        .btn {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: .92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .2s, border-color .2s;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn.danger {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .btn:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 99px;
+            background: rgba(128, 128, 128, .25);
+            overflow: hidden;
+        }
+
+        .bar>i {
+            display: block;
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translate(-50%, 10px);
+            background: var(--darker);
+            color: var(--text-primary);
+            border: 1px solid var(--border-primary);
+            padding: 10px 18px;
+            border-radius: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 2000;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .muted {
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: .85rem;
+            padding: 6px 0 70px;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            header h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .chart {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            align-items: end;
+            height: 190px;
+            padding-top: 10px;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            gap: 6px;
+        }
+
+        .col .b {
+            width: 100%;
+            max-width: 44px;
+            border-radius: 8px 8px 3px 3px;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+            min-height: 3px;
+        }
+
+        .col .b.empty {
+            background: rgba(128, 128, 128, .3);
+        }
+
+        .col .p {
+            font-size: .76rem;
+            color: var(--text-secondary);
+        }
+
+        .col .d {
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        .col.today .d {
+            color: var(--secondary);
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 44px;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+
+        .skill-row span:last-child {
+            text-align: right;
+            color: var(--text-secondary);
+            font-size: .85rem;
+        }
+
+        .ev {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-secondary);
+        }
+
+        .ev:last-child {
+            border-bottom: 0;
+        }
+
+        .ev .dt {
+            min-width: 56px;
+            text-align: center;
+            background: var(--bg-card-hover);
+            border-radius: 10px;
+            padding: 4px 6px;
+            font-size: .78rem;
+            line-height: 1.25;
+        }
+
+        .ev .dt b {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .empty {
+            color: var(--text-secondary);
+            padding: 8px 0;
+        }
+
+        @media (max-width: 860px) {
+            .cols {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-row {
+                grid-template-columns: 90px 1fr 40px;
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(255, 42, 109, 0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--secondary);
+            transform: scale(1.08);
+        }
+
+        .light-mode .theme-toggle {
+            background: rgba(255, 255, 255, 0.9);
+            color: #374151;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .light-mode .theme-toggle:hover {
+            background: #f6cf45;
+            color: white;
+        }
+
+        .container { max-width: 1440px; gap: 20px; }
+        .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+        .dashboard-grid > *, .dashboard-side > * { min-width: 0; }
+        .panel, .tile { box-shadow: 0 12px 30px var(--shadow-primary); }
+        .panel { padding: clamp(16px, 2vw, 24px); }
+        .panel h2 { color: var(--text-secondary); font-size: .98rem; letter-spacing: .02em; }
+        .panel h2 i { color: var(--secondary); }
+        .tiles { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; min-width: 0; }
+        .tile { padding: 16px; }
+        .tile .lbl { min-height: 2.4em; align-items: flex-start; color: var(--text-secondary); }
+        .tile .val { overflow-wrap: anywhere; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; }
+        .focus-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; border-color: var(--border-primary); background: var(--bg-secondary); }
+        .focus-now .focus-copy { min-width: 0; }
+        .focus-now .focus-kicker { color: var(--text-secondary); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .focus-now h2 { margin: 4px 0; color: var(--text-primary); font-size: 1.1rem; }
+        .focus-now .focus-clock { color: var(--secondary); font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+        .focus-now .focus-description { overflow-wrap: anywhere; color: var(--text-secondary); }
+        .focus-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        .dashboard-side { display: grid; gap: 18px; min-width: 0; }
+        .focus-chart-wrap { width: 100%; min-width: 0; }
+        .focus-chart { display: block; width: 100%; height: auto; overflow: visible; }
+        .focus-chart .grid-line { stroke: var(--border-secondary); stroke-width: 1; }
+        .focus-chart text { fill: var(--text-secondary); font-family: inherit; font-size: 11px; }
+        .focus-chart .day-label { fill: var(--text-primary); font-size: 12px; }
+        .focus-chart .day-label.today { fill: var(--secondary); font-weight: 700; }
+        .focus-chart .focus-bar { fill: var(--primary); opacity: .76; }
+        .focus-chart .focus-bar.today { fill: var(--secondary); opacity: 1; }
+        .focus-chart .focus-bar.future { opacity: .2; }
+        .chart-caption { margin-top: 8px; color: var(--text-secondary); font-size: .82rem; }
+        .task-chart { grid-template-columns: repeat(7, minmax(0, 1fr)); height: 150px; gap: 8px; }
+        .task-chart .col { min-width: 0; }
+        .task-chart .col .b { background: linear-gradient(180deg, var(--secondary), var(--primary)); }
+        .task-chart .col .b.empty { background: var(--bg-card-hover); }
+        .session-list { list-style: none; }
+        .session-item { display: grid; grid-template-columns: 10px minmax(56px, auto) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border-secondary); }
+        .session-item:last-child { border-bottom: 0; }
+        .session-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+        .session-dot.partial { background: var(--primary); }
+        .session-time, .session-duration { color: var(--text-secondary); font-size: .82rem; font-variant-numeric: tabular-nums; }
+        .session-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .empty { display: grid; justify-items: start; gap: 12px; color: var(--text-secondary); padding: 8px 0; }
+        .ev { min-width: 0; }
+        .ev > span { overflow-wrap: anywhere; }
+        .btn.primary { box-shadow: 0 8px 18px var(--shadow-secondary); }
+
+        @media (min-width: 640px) {
+            body { padding: 24px; }
+            .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .dashboard-wide, .dashboard-side { grid-column: span 2; }
+            .dashboard-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+        }
+
+        @media (min-width: 1025px) {
+            .dashboard-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .dashboard-wide { grid-column: span 12; }
+            .dashboard-main { grid-column: span 8; }
+            .dashboard-side { grid-column: span 4; grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 639px) {
+            body { padding: 14px; }
+            .container { gap: 16px; }
+            .focus-now { grid-template-columns: minmax(0, 1fr); }
+            .focus-actions { justify-content: flex-start; }
+            .session-item { grid-template-columns: 8px minmax(48px, auto) minmax(0, 1fr); gap: 8px; }
+            .session-duration { grid-column: 2 / -1; margin-top: -6px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="flametech-light-mode.css">
+    <link rel="stylesheet" href="flametech-dark-mode.css">
+
+    <style id="flametech-global-theme-position">
+        /* FlameTech: keep the light/dark control at the far right of every header. */
+        header>nav,
+        header>.container>nav {
+            display: flex !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+
+        header .ft-theme-host {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            margin-left: auto !important;
+            flex: 0 0 auto !important;
+            order: 9999 !important;
+        }
+
+        header .ft-theme-host .theme-toggle {
+            position: static !important;
+            inset: auto !important;
+            transform: none !important;
+            width: 42px !important;
+            height: 42px !important;
+            min-width: 42px !important;
+            min-height: 42px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 42px !important;
+            cursor: pointer !important;
+            z-index: 1100 !important;
+        }
+
+        @media (max-width: 768px) {
+            header .ft-theme-host .theme-toggle {
+                width: 38px !important;
+                height: 38px !important;
+                min-width: 38px !important;
+                min-height: 38px !important;
+                flex-basis: 38px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><i
+            class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="h.html" class="backhome" id="backhome"><i class="fas fa-home"></i> Back to Room</a>
+
+        <header>
+            <h1>FlameTech | Progress Dashboard</h1>
+            <p class="subtitle">Everything you are learning in one place: skills, today's focus, tasks and what is
+                coming up. It reads your data from this browser, nothing leaves your device.</p>
+        </header>
+        <main class="dashboard-grid" aria-label="Progress dashboard">
+            <section class="panel focus-now dashboard-wide" id="focusNow">
+                <div class="focus-copy" id="focusCopy"></div>
+                <div class="focus-actions" id="focusActions"></div>
+            </section>
+            <section class="tiles dashboard-wide" aria-label="Summary">
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-stopwatch"></i> Focus today</div>
+                    <div class="val" id="tFocus">0m</div>
+                    <div class="sub" id="tFocusSub">0 sessions</div>
+                </div>
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-circle-check"></i> Sessions today</div>
+                    <div class="val" id="tSessions">0 sessions</div>
+                    <div class="sub" id="tSessionsSub">completed today</div>
+                </div>
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-fire"></i> Streak</div>
+                    <div class="val" id="tStreak">0 days</div>
+                    <div class="sub">consecutive days</div>
+                </div>
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-list-check"></i> Tasks today</div>
+                    <div class="val" id="tTasks">0/0</div>
+                    <div class="sub" id="tTasksSub">No tasks yet</div>
+                </div>
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-route"></i> Skills roadmap</div>
+                    <div class="val" id="tSkills">0%</div>
+                    <div class="sub" id="tSkillsSub">No skills yet</div>
+                </div>
+                <div class="tile">
+                    <div class="lbl"><i class="fas fa-code"></i> Code saved</div>
+                    <div class="val" id="tCode">0 / 0</div>
+                    <div class="sub" id="tCodeSub">snippets &middot; playground files</div>
+                </div>
+            </section>
+            <section class="panel dashboard-main" aria-label="Focus for the current week">
+                <h2><i class="fas fa-chart-column"></i> Focus, last 7 days</h2>
+                <div id="focusChart"></div>
+                <p class="chart-caption" id="focusWeekTotal"></p>
+            </section>
+            <aside class="dashboard-side" aria-label="Coming up and skills">
+                <section class="panel">
+                    <h2><i class="fas fa-calendar-days"></i> Coming up</h2>
+                    <div id="events"></div>
+                </section>
+                <section class="panel">
+                    <h2><i class="fas fa-seedling"></i> Skills</h2>
+                    <div id="skills"></div>
+                    <p style="margin-top:10px"><a class="btn" href="skills.html"><i class="fas fa-pen"></i> Open Skills Roadmap</a></p>
+                </section>
+            </aside>
+            <section class="panel dashboard-main">
+                <h2><i class="fas fa-chart-column"></i> Task progress, last 7 days</h2>
+                <div class="chart task-chart" id="chart" role="img" aria-label="Task completion for each of the last 7 days"></div>
+                <p class="chart-caption">Percent of your BlitzIt tasks completed each day.</p>
+            </section>
+            <section class="panel dashboard-main">
+                <h2><i class="fas fa-clock"></i> Today's sessions</h2>
+                <div id="todaySessions"></div>
+            </section>
+        </main>
+        <section class="panel">
+            <h2><i class="fas fa-bolt"></i> Jump back in</h2>
+            <div class="links">
+                <a class="btn primary" href="/set-timer"><i class="fas fa-stopwatch"></i> Start a session</a>
+                <a class="btn" href="playground.html"><i class="fas fa-flask"></i> Code Playground</a>
+                <a class="btn" href="codejourney.html"><i class="fas fa-route"></i> CodeJourney</a>
+                <a class="btn" href="TT.html"><i class="fas fa-keyboard"></i> Typing practice</a>
+                <a class="btn" href="AI.html"><i class="fas fa-robot"></i> Ask Cinder</a>
+            </div>
+        </section>
+        <footer>Want a safety copy of all this data? Use <a href="backup.html">Backup &amp; Restore</a>.</footer>
+
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        (function () {
+            'use strict';
+
+            var PLAN_KEY = 'flametech-timer-state';
+            var HISTORY_KEY = 'flametech-session-history';
+            var LAST_PLAN_KEY = 'flametech-last-plan';
+            var DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            var themeToggle = document.getElementById('themeToggle');
+            var body = document.body;
+            var timerChannel = null;
+            var timerTick = null;
+
+            function lsGet(key) { try { return localStorage.getItem(key); } catch (error) { return null; } }
+            function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* Theme remains usable in memory. */ } }
+            function read(key, fallback) {
+                try {
+                    var value = JSON.parse(lsGet(key));
+                    return value == null ? fallback : value;
+                } catch (error) { return fallback; }
+            }
+            function setIcon() {
+                themeToggle.innerHTML = body.classList.contains('light-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+            if (lsGet('flametech-theme') === 'light') body.classList.add('light-mode');
+            setIcon();
+            themeToggle.addEventListener('click', function () {
+                body.classList.toggle('light-mode');
+                lsSet('flametech-theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+                setIcon();
+            });
+
+            function esc(value) {
+                return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+                });
+            }
+            function pad(value) { return String(value).padStart(2, '0'); }
+            function dkey(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
+            function dateFromKey(key) {
+                var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+                return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+            }
+            function addDays(date, amount) {
+                var result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+                result.setDate(result.getDate() + amount);
+                return result;
+            }
+            function fmtMin(minutes) {
+                var value = Math.max(0, Math.floor(Number(minutes) || 0));
+                return value >= 60 ? Math.floor(value / 60) + 'h ' + pad(value % 60) + 'm' : value + 'm';
+            }
+            function getTimerState() {
+                var state = read(PLAN_KEY, null);
+                return state && Array.isArray(state.sessions) && state.run && typeof state.run === 'object' ? state : null;
+            }
+            function getSessionHistory() {
+                var history = read(HISTORY_KEY, []);
+                return Array.isArray(history) ? history : [];
+            }
+            function getLastPlan() {
+                var plan = read(LAST_PLAN_KEY, null);
+                return plan && Array.isArray(plan.sessions) ? plan : null;
+            }
+            function itemMinutes(task) {
+                var minutes = Number(task && task.minutes);
+                return Number.isFinite(minutes) && minutes > 0 ? minutes : 0;
+            }
+            function completionTime(task) {
+                var match = String(task && task.completionId || '').match(/:(\d+)$/);
+                var timestamp = match ? Number(match[1]) : 0;
+                return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : 0;
+            }
+            function sessionTitle(state, session, index) {
+                if (session && session.title) return session.title;
+                var previousPlan = getLastPlan();
+                if (previousPlan && previousPlan.date === state.planDate && previousPlan.sessions[index]) {
+                    return previousPlan.sessions[index].title || 'Focus session';
+                }
+                return 'Focus session';
+            }
+
+            function getDaySessions(dayKey) {
+                var byId = Object.create(null);
+                var history = getSessionHistory();
+                history.forEach(function (row, index) {
+                    if (!row || row.date !== dayKey) return;
+                    var title = String(row.sessionTitle || 'Focus session');
+                    var id = row.sessionId || 'legacy:' + row.date + ':' + title + ':' + index;
+                    var session = byId[id];
+                    if (!session) {
+                        session = byId[id] = {
+                            id: id, title: title, tasks: [], plannedTasks: Number(row.plannedTasks) || 0,
+                            complete: row.completed !== false, lastCompletion: 0
+                        };
+                    }
+                    session.plannedTasks = Math.max(session.plannedTasks, Number(row.plannedTasks) || 0);
+                    if (row.completed === false) session.complete = false;
+                    (Array.isArray(row.tasks) ? row.tasks : []).forEach(function (task) {
+                        if (!task || !itemMinutes(task)) return;
+                        if (task.completionId && session.tasks.some(function (item) { return item.completionId === task.completionId; })) return;
+                        session.tasks.push({
+                            title: String(task.title || 'Focus task'),
+                            minutes: itemMinutes(task),
+                            completionId: task.completionId || '',
+                            completedAt: task.completedAt || ''
+                        });
+                        session.lastCompletion = Math.max(session.lastCompletion, completionTime(task));
+                    });
+                });
+
+                var state = getTimerState();
+                if (state && state.planDate === dayKey) {
+                    (state.sessions || []).forEach(function (planned, sessionIndex) {
+                        var id = String(planned && planned.id || 'plan:' + sessionIndex);
+                        var existing = byId[id];
+                        var hasHistorySession = !!existing;
+                        var doneTasks = (Array.isArray(planned && planned.tasks) ? planned.tasks : []).filter(function (task) {
+                            return task && task.status === 'done';
+                        });
+                        var hasSameLegacyTitle = Object.keys(byId).some(function (key) {
+                            return key.indexOf('legacy:') === 0 && byId[key].title === planned.title;
+                        });
+                        if (!existing && hasSameLegacyTitle) return;
+                        if (!existing) {
+                            existing = byId[id] = {
+                                id: id, title: String(planned.title || 'Focus session'), tasks: [],
+                                plannedTasks: Array.isArray(planned.tasks) ? planned.tasks.length : 0,
+                                complete: false, lastCompletion: 0
+                            };
+                        }
+                        var plannedCount = Array.isArray(planned.tasks) ? planned.tasks.length : 0;
+                        var completedCount = Math.max(existing.tasks.length, doneTasks.length);
+                        existing.plannedTasks = plannedCount;
+                        if (!hasHistorySession) {
+                            doneTasks.forEach(function (task) {
+                                if (task.completionId && existing.tasks.some(function (item) { return item.completionId === task.completionId; })) return;
+                                existing.tasks.push({
+                                    title: String(task.title || 'Focus task'),
+                                    minutes: itemMinutes(task),
+                                    completionId: task.completionId || '',
+                                    completedAt: task.completedAt || ''
+                                });
+                                existing.lastCompletion = Math.max(existing.lastCompletion, completionTime(task));
+                            });
+                        }
+                        existing.complete = plannedCount > 0 && completedCount >= plannedCount;
+                    });
+                }
+
+                return Object.keys(byId).map(function (id) {
+                    var session = byId[id];
+                    session.minutes = session.tasks.reduce(function (sum, task) { return sum + task.minutes; }, 0);
+                    session.status = session.complete ? 'completed' : 'partial';
+                    return session;
+                }).filter(function (session) { return session.tasks.length > 0 && session.minutes > 0; });
+            }
+
+            function getTodaySessions() {
+                return getDaySessions(dkey(new Date()));
+            }
+            function getTodayFocusMinutes() {
+                return getTodaySessions().reduce(function (sum, session) { return sum + session.minutes; }, 0);
+            }
+            function getWeekFocus(weekStart) {
+                var todayKey = dkey(new Date());
+                return DAY_NAMES.map(function (dayName, index) {
+                    var date = addDays(weekStart, index);
+                    var key = dkey(date);
+                    var sessions = getDaySessions(key);
+                    return {
+                        date: date, day: dayName, minutes: sessions.reduce(function (sum, session) { return sum + session.minutes; }, 0),
+                        sessions: sessions.filter(function (session) { return session.status === 'completed'; }).length,
+                        today: key === todayKey, future: key > todayKey
+                    };
+                });
+            }
+            function hasCompletedSession(dayKey) {
+                return getDaySessions(dayKey).some(function (session) { return session.status === 'completed'; });
+            }
+            function getStreak() {
+                var today = new Date();
+                var cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                if (!hasCompletedSession(dkey(cursor))) cursor = addDays(cursor, -1);
+                var streak = 0;
+                while (hasCompletedSession(dkey(cursor))) {
+                    streak++;
+                    cursor = addDays(cursor, -1);
+                }
+                return streak;
+            }
+            function getRunningTimer() {
+                var state = getTimerState();
+                var run = state && state.run;
+                if (!run || !run.running || run.paused || run.awaitingNext) return null;
+                var endTimestamp = Number(run.endTimestamp);
+                var sessionIndex = Number(run.sessionIndex);
+                if (!Number.isFinite(endTimestamp) || !Number.isInteger(sessionIndex)) return null;
+                return {
+                    state: state,
+                    session: state.sessions[sessionIndex] || null,
+                    sessionIndex: sessionIndex,
+                    remainingMs: Math.max(0, endTimestamp - Date.now())
+                };
+            }
+
+            function renderFocusNow() {
+                var copy = document.getElementById('focusCopy');
+                var actions = document.getElementById('focusActions');
+                var running = getRunningTimer();
+                var state = getTimerState();
+                var run = state && state.run;
+                if (running) {
+                    var session = running.session;
+                    copy.innerHTML = '<div class="focus-kicker">Focus now</div><div class="focus-clock" id="runningClock" role="timer" aria-live="off" aria-label="Time remaining"></div>' +
+                        '<h2>' + esc(sessionTitle(state, session, running.sessionIndex)) + '</h2><p class="focus-description">Session ' + (running.sessionIndex + 1) + ' of ' + state.sessions.length + '</p>';
+                    actions.innerHTML = '<a class="btn primary" href="/set-timer"><i class="fas fa-arrow-up-right-from-square"></i> Open timer</a>';
+                    updateRunningClock();
+                    startTimerTick();
+                    return;
+                }
+                stopTimerTick();
+                if (run && run.awaitingNext) {
+                    var readyIndex = Number(run.sessionIndex) || 0;
+                    var readySession = state.sessions[readyIndex];
+                    for (var i = readyIndex; i < state.sessions.length; i++) {
+                        if ((state.sessions[i].tasks || []).some(function (task) { return task.status !== 'done'; })) {
+                            readyIndex = i;
+                            readySession = state.sessions[i];
+                            break;
+                        }
+                    }
+                    copy.innerHTML = '<div class="focus-kicker">Focus now</div><h2>Ready for session ' + (readyIndex + 1) + '</h2>' +
+                        '<p class="focus-description">' + esc(readySession ? sessionTitle(state, readySession, readyIndex) : 'Continue your focus plan when you are ready.') + '</p>';
+                } else {
+                    copy.innerHTML = '<div class="focus-kicker">Focus now</div><h2>No session running</h2><p class="focus-description">Start a timer to track your next completed focus session.</p>';
+                }
+                actions.innerHTML = '<a class="btn primary" href="/set-timer"><i class="fas fa-play"></i> Start a session</a>';
+            }
+
+            function clockText(milliseconds) {
+                var seconds = Math.ceil(Math.max(0, milliseconds) / 1000);
+                return pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+            }
+            function updateRunningClock() {
+                var clock = document.getElementById('runningClock');
+                if (!clock) return;
+                var running = getRunningTimer();
+                if (!running) return;
+                clock.textContent = clockText(running.remainingMs);
+            }
+            function stopTimerTick() {
+                if (timerTick !== null) window.clearInterval(timerTick);
+                timerTick = null;
+            }
+            function startTimerTick() {
+                stopTimerTick();
+                if (document.hidden || !getRunningTimer()) return;
+                timerTick = window.setInterval(updateRunningClock, 1000);
+            }
+
+            function renderSummary() {
+                var todaySessions = getTodaySessions();
+                var completedSessions = todaySessions.filter(function (session) { return session.status === 'completed'; }).length;
+                document.getElementById('tFocus').textContent = fmtMin(getTodayFocusMinutes());
+                document.getElementById('tFocusSub').textContent = completedSessions + ' session' + (completedSessions === 1 ? '' : 's');
+                document.getElementById('tSessions').textContent = completedSessions + ' session' + (completedSessions === 1 ? '' : 's');
+                document.getElementById('tSessionsSub').textContent = 'completed today';
+                var streak = getStreak();
+                document.getElementById('tStreak').textContent = streak + ' day' + (streak === 1 ? '' : 's');
+
+                var tasks = read('flametechBlitzItTasks', []);
+                if (!Array.isArray(tasks)) tasks = [];
+                var completedTasks = tasks.filter(function (task) { return task && task.completed; }).length;
+                document.getElementById('tTasks').textContent = completedTasks + '/' + tasks.length;
+                document.getElementById('tTasksSub').textContent = tasks.length ? Math.round(completedTasks * 100 / tasks.length) + '% done' : 'No tasks yet';
+
+                var skills = read('flametech-skills', []);
+                if (!Array.isArray(skills)) skills = [];
+                var totalSteps = 0, doneSteps = 0, finishedSkills = 0;
+                skills.forEach(function (skill) {
+                    var steps = Array.isArray(skill.steps) ? skill.steps : [];
+                    var done = steps.filter(function (step) { return step && step.done; }).length;
+                    totalSteps += steps.length;
+                    doneSteps += done;
+                    if (steps.length && done === steps.length) finishedSkills++;
+                });
+                document.getElementById('tSkills').textContent = (totalSteps ? Math.round(doneSteps * 100 / totalSteps) : 0) + '%';
+                document.getElementById('tSkillsSub').textContent = skills.length ? finishedSkills + ' of ' + skills.length + ' skills complete' : 'Add skills in the roadmap';
+                document.getElementById('skills').innerHTML = skills.length ? skills.map(function (skill) {
+                    var steps = Array.isArray(skill.steps) ? skill.steps : [];
+                    var done = steps.filter(function (step) { return step && step.done; }).length;
+                    var percent = steps.length ? Math.round(done * 100 / steps.length) : 0;
+                    return '<div class="skill-row"><span>' + esc(skill.name) + '</span><div class="bar"><i style="width:' + percent + '%"></i></div><span>' + percent + '%</span></div>';
+                }).join('') : '<div class="empty"><p>No skills yet. Use the button below to add some.</p></div>';
+
+                var snippets = read('flametech-snippets', []);
+                var playground = read('flametech-playground-v2', null);
+                var snippetCount = Array.isArray(snippets) ? snippets.length : 0;
+                var fileCount = playground && Array.isArray(playground.files) ? playground.files.length : 0;
+                document.getElementById('tCode').textContent = snippetCount + ' / ' + fileCount;
+            }
+
+            function niceStep(maximum) {
+                if (maximum <= 0) return 1;
+                var raw = maximum / 4;
+                var power = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+                var fraction = raw / power;
+                return Math.max(1, (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10) * power);
+            }
+            function renderFocusChart() {
+                var today = new Date();
+                var mondayOffset = (today.getDay() + 6) % 7;
+                var weekStart = addDays(today, -mondayOffset);
+                var week = getWeekFocus(weekStart);
+                var maximum = Math.max.apply(null, week.filter(function (day) { return !day.future; }).map(function (day) { return day.minutes; }).concat([0]));
+                var step = niceStep(maximum);
+                var axisMax = Math.max(step, Math.ceil(maximum / step) * step);
+                var plot = { left: 42, right: 690, top: 20, bottom: 184 };
+                var plotHeight = plot.bottom - plot.top;
+                var barWidth = 38;
+                var positions = week.map(function (day, index) { return plot.left + 18 + index * ((plot.right - plot.left - 36) / 6); });
+                var svg = '<svg class="focus-chart" viewBox="0 0 720 222" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Focus minutes Monday through Sunday">';
+                for (var tick = 0; tick <= axisMax; tick += step) {
+                    var y = plot.bottom - tick / axisMax * plotHeight;
+                    svg += '<line class="grid-line" x1="' + plot.left + '" y1="' + y + '" x2="' + plot.right + '" y2="' + y + '"></line>' +
+                        '<text x="' + (plot.left - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + Math.round(tick) + '</text>';
+                }
+                week.forEach(function (day, index) {
+                    var x = positions[index];
+                    var height = day.minutes ? Math.max(3, day.minutes / axisMax * plotHeight) : 3;
+                    var y = plot.bottom - height;
+                    var label = day.day + ': ' + fmtMin(day.minutes) + ', ' + day.sessions + ' session' + (day.sessions === 1 ? '' : 's');
+                    svg += '<g><title>' + esc(label) + '</title><rect class="focus-bar' + (day.today ? ' today' : '') + (day.future ? ' future' : '') + '" x="' + (x - barWidth / 2) + '" y="' + y + '" width="' + barWidth + '" height="' + height + '" rx="5"></rect>' +
+                        '<text class="day-label' + (day.today ? ' today' : '') + '" x="' + x + '" y="207" text-anchor="middle">' + day.day + '</text></g>';
+                });
+                svg += '</svg>';
+                document.getElementById('focusChart').innerHTML = svg;
+                var total = week.reduce(function (sum, day) { return sum + day.minutes; }, 0);
+                document.getElementById('focusWeekTotal').textContent = 'Total this week: ' + fmtMin(total);
+            }
+
+            function renderTodaySessions() {
+                var sessions = getTodaySessions().sort(function (a, b) { return b.lastCompletion - a.lastCompletion; });
+                var container = document.getElementById('todaySessions');
+                if (!sessions.length) {
+                    container.innerHTML = '<div class="empty"><p>No sessions yet today</p><a class="btn primary" href="/set-timer"><i class="fas fa-play"></i> Start one</a></div>';
+                    return;
+                }
+                container.innerHTML = '<ul class="session-list">' + sessions.map(function (session) {
+                    var time = session.lastCompletion ? new Date(session.lastCompletion).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Today';
+                    return '<li class="session-item"><span class="session-dot' + (session.status === 'partial' ? ' partial' : '') + '" aria-label="' + esc(session.status) + '"></span>' +
+                        '<time class="session-time">' + esc(time) + '</time><span class="session-label" title="' + esc(session.title) + '">' + esc(session.title) + '</span>' +
+                        '<span class="session-duration">' + fmtMin(session.minutes) + ' · ' + esc(session.status) + '</span></li>';
+                }).join('') + '</ul>';
+            }
+
+            function renderTaskChart() {
+                var today = new Date();
+                var tasks = read('flametechBlitzItTasks', []);
+                if (!Array.isArray(tasks)) tasks = [];
+                var completed = tasks.filter(function (task) { return task && task.completed; }).length;
+                var history = read('flametechDailyProgressHistory', {});
+                var taskHistory = read('flametechTaskHistory', {});
+                var html = '';
+                for (var offset = 6; offset >= 0; offset--) {
+                    var date = addDays(today, -offset);
+                    var key = dkey(date);
+                    var value = null;
+                    if (offset === 0 && tasks.length) value = Math.round(completed * 100 / tasks.length);
+                    else if (history[key] && typeof history[key].task === 'number') value = history[key].task;
+                    else if (taskHistory[key] && taskHistory[key].length) {
+                        value = Math.round(taskHistory[key].filter(function (task) { return task && task.completed; }).length * 100 / taskHistory[key].length);
+                    }
+                    html += '<div class="col' + (offset === 0 ? ' today' : '') + '"><span class="p">' + (value == null ? '-' : value + '%') +
+                        '</span><div class="b' + (value ? '' : ' empty') + '" style="height:' + (value ? Math.max(4, value * 1.2) : 3) +
+                        'px"></div><span class="d">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()] + '</span></div>';
+                }
+                document.getElementById('chart').innerHTML = html;
+            }
+
+            function localFromKey(key) {
+                var parts = String(key || '').split('-').map(Number);
+                if (parts.length !== 3 || parts.some(function (part) { return !Number.isFinite(part); })) return null;
+                for (var offset = -1; offset <= 1; offset++) {
+                    var candidate = new Date(parts[0], parts[1] - 1, parts[2] + offset);
+                    if (candidate.toISOString().slice(0, 10) === key) return candidate;
+                }
+                return new Date(parts[0], parts[1] - 1, parts[2]);
+            }
+            function renderComingUp() {
+                var events = read('flametech-calendar-events', {});
+                var upcoming = [];
+                var today = new Date();
+                var start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                Object.keys(events && typeof events === 'object' ? events : {}).forEach(function (key) {
+                    var date = localFromKey(key);
+                    if (!date || date < start || !Array.isArray(events[key])) return;
+                    events[key].forEach(function (title) { upcoming.push({ date: date, title: title }); });
+                });
+                upcoming.sort(function (a, b) { return a.date - b.date; });
+                var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                document.getElementById('events').innerHTML = upcoming.length ? upcoming.slice(0, 6).map(function (event) {
+                    return '<div class="ev"><div class="dt">' + months[event.date.getMonth()] + '<b>' + event.date.getDate() + '</b></div><span>' + esc(event.title) + '</span></div>';
+                }).join('') : '<div class="empty"><p>Nothing planned.</p><a class="btn" href="calendar.html"><i class="fas fa-calendar-plus"></i> Open Calendar</a></div>';
+            }
+
+            function render() {
+                renderFocusNow();
+                renderSummary();
+                renderFocusChart();
+                renderTodaySessions();
+                renderTaskChart();
+                renderComingUp();
+            }
+            function onTimerUpdate() { render(); }
+            window.addEventListener('storage', render);
+            window.addEventListener('flametech-timer-change', onTimerUpdate);
+            window.addEventListener('flametech-timer-state-change', onTimerUpdate);
+            window.addEventListener('flametech-session-history-change', onTimerUpdate);
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stopTimerTick();
+                else render();
+            });
+            try {
+                if (typeof BroadcastChannel !== 'undefined') {
+                    timerChannel = new BroadcastChannel('flametech-timer');
+                    timerChannel.addEventListener('message', onTimerUpdate);
+                }
+            } catch (error) {
+                timerChannel = null;
+            }
+            render();
+
+        }());
+    </script>
+
+
+    <script id="flametech-global-theme-position-script">
+        (function () {
+            function placeFlameTechThemeToggle() {
+                var toggle = document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+                if (!toggle) return;
+                var header = toggle.closest('header') || document.querySelector('header');
+                if (!header) return;
+                var nav = header.querySelector('nav');
+                if (!nav) return;
+                var host = header.querySelector('.ft-theme-host');
+                if (!host) { host = document.createElement('div'); host.className = 'ft-theme-host'; host.setAttribute('aria-label', 'Theme controls'); }
+                if (toggle.parentElement !== host) host.appendChild(toggle);
+                if (host.parentElement !== nav) nav.appendChild(host);
+                toggle.classList.add('ft-global-theme-toggle');
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeFlameTechThemeToggle, { once: true });
+            else placeFlameTechThemeToggle();
+        })();
+    </script>
+    <script src="/ft-taskbar-add.js" defer></script>
+</body>
+
+</html>

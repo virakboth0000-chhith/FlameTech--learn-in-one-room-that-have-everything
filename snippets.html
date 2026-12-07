@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ft.png" type="image/x-icon">
+    <title>FlameTech | Snippet Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #01012b;
+            --darker: #000015;
+            --light: #f0f0f0;
+            --accent: #d1f7ff;
+            --primary-dark: #d1004a;
+            --bg-secondary: rgba(0, 0, 20, 0.8);
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #aaa;
+            --text-accent: var(--accent);
+            --border-primary: rgba(255, 42, 109, 0.3);
+            --border-secondary: rgba(255, 42, 109, 0.2);
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+            --shadow-secondary: rgba(255, 42, 109, 0.5);
+            --editor-bg: rgba(0, 0, 0, 0.38);
+            --editor-fg: #e6edf3;
+        }
+
+        .light-mode {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #f0f0f0;
+            --darker: #ffffff;
+            --light: #01012b;
+            --accent: #d1f7ff;
+            --bg-secondary: rgba(255, 255, 255, 0.8);
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --bg-card-hover: rgba(0, 0, 0, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #555;
+            --shadow-primary: rgba(0, 0, 0, 0.1);
+            --shadow-secondary: rgba(255, 42, 109, 0.3);
+            --editor-bg: rgba(255, 255, 255, 0.92);
+            --editor-fg: #172033;
+        }
+
+        [hidden] { display: none !important; }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .top-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        .top-links a { text-decoration: none; color: var(--secondary); font-weight: 600; }
+
+        header { text-align: center; }
+        header h1 { color: var(--secondary); font-size: 2.2rem; margin-bottom: 8px; font-weight: 700; }
+        .subtitle { color: var(--text-secondary); font-size: 1.02rem; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+
+        .tool-btn, .toolbar select {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .tool-btn:hover, .toolbar select:hover { background: var(--bg-card-hover); border-color: var(--primary); }
+        .tool-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+        .tool-btn.primary:hover { background: var(--primary-dark); }
+        .tool-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+        .tool-btn.disabled { opacity: 0.45; pointer-events: none; }
+        .tool-btn:focus-visible, .snip-item:focus-visible, .tag-chip:focus-visible, select:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-secondary);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .search-box { flex: 1 1 240px; position: relative; min-width: 180px; }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); pointer-events: none; }
+        .search-box input { width: 100%; padding: 9px 12px 9px 34px; border-radius: 10px; border: 1px solid var(--border-secondary); font-size: 0.92rem; }
+        .toolbar .spacer { flex: 1 1 auto; }
+
+        .tag-row { display: flex; flex-wrap: wrap; gap: 8px; min-height: 0; }
+        .tag-chip {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .tag-chip:hover { border-color: var(--secondary); color: var(--text-primary); }
+        .tag-chip.active { background: var(--secondary); border-color: var(--secondary); color: #00212b; font-weight: 600; }
+
+        .layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .panel-title { padding: 11px 14px; font-weight: 600; font-size: 0.92rem; color: var(--secondary); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-secondary); }
+
+        .list { max-height: 640px; overflow-y: auto; }
+        .snip-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            border-bottom: 1px solid var(--border-secondary);
+            padding: 12px 14px;
+            cursor: pointer;
+        }
+        .snip-item:hover { background: var(--bg-card-hover); }
+        .snip-item.active { background: var(--bg-card-hover); box-shadow: inset 3px 0 0 var(--primary); }
+        .snip-top { display: flex; align-items: center; gap: 8px; }
+        .snip-title { font-weight: 600; font-size: 0.95rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .snip-star { color: #f6b800; font-size: 0.85rem; }
+        .lang-badge {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+            padding: 2px 7px; border-radius: 6px; background: var(--secondary); color: #00212b;
+        }
+        .snip-meta { margin-top: 5px; font-size: 0.78rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 6px; }
+        .snip-tag { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 999px; padding: 1px 8px; }
+        .list-empty { padding: 26px 16px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+        .list-empty .tool-btn { margin-top: 12px; }
+
+        .editor-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 200px; min-width: 0; }
+        .field label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+        .field input[type="text"], .field select, .field textarea {
+            padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-secondary); font-size: 0.92rem; width: 100%;
+        }
+        .field textarea.code {
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace !important;
+            font-size: 13.5px; line-height: 1.55; min-height: 260px; resize: vertical; white-space: pre; tab-size: 2;
+            background: var(--editor-bg) !important; color: var(--editor-fg) !important;
+        }
+        .field textarea.notes { min-height: 110px; resize: vertical; line-height: 1.5; }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .actions .spacer { flex: 1 1 auto; }
+        .star-btn.on { color: #f6b800; border-color: #f6b800; }
+        .meta-line { font-size: 0.78rem; color: var(--text-secondary); }
+        .editor-empty { padding: 60px 20px; text-align: center; color: var(--text-secondary); line-height: 1.7; }
+        .editor-empty i { font-size: 2.4rem; color: var(--secondary); margin-bottom: 12px; display: block; }
+
+        .toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 999px;
+            font-size: 0.88rem; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 3000;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        footer { text-align: center; color: var(--text-secondary); font-size: 0.85rem; padding: 6px 0 70px; }
+
+        .theme-toggle {
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+            background: var(--dark); color: var(--light); border: none; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(255, 42, 109, 0.5); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--secondary); transform: scale(1.08); }
+        .light-mode .theme-toggle { background: rgba(255, 255, 255, 0.9); color: #374151; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .light-mode .theme-toggle:hover { background: #f6cf45; color: white; }
+
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            .list { max-height: 320px; }
+            header h1 { font-size: 1.7rem; }
+        }
+        @media (max-width: 520px) {
+            body { padding: 12px; }
+            .tool-btn span.label { display: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="flametech-light-mode.css">
+    <link rel="stylesheet" href="flametech-dark-mode.css">
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+
+        <div class="top-links">
+            <a href="h.html" id="backhome"><i class="fas fa-home"></i> Back to Room</a>
+            <a href="playground.html"><i class="fas fa-code"></i> Code Playground</a>
+        </div>
+
+        <header>
+            <h1>FlameTech | Snippet Library</h1>
+            <p class="subtitle">Save the solutions you worked hard for, tag them, and find them again in seconds. Everything stays in this browser, so use Export now and then to keep a backup.</p>
+        </header>
+
+        <div class="toolbar" role="toolbar" aria-label="Library controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search" placeholder="Search title, tags, code or notes…" aria-label="Search snippets">
+            </div>
+            <select id="langFilter" aria-label="Filter by language"></select>
+            <select id="sortBy" aria-label="Sort snippets">
+                <option value="updated">Recently edited</option>
+                <option value="created">Newest first</option>
+                <option value="title">Title A–Z</option>
+                <option value="favorites">Favorites first</option>
+            </select>
+            <span class="spacer"></span>
+            <button class="tool-btn" id="exportBtn" title="Download all snippets as a JSON backup"><i class="fas fa-file-export"></i><span class="label">Export</span></button>
+            <button class="tool-btn" id="importBtn" title="Load snippets from a JSON backup"><i class="fas fa-file-import"></i><span class="label">Import</span></button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+            <button class="tool-btn primary" id="newBtn"><i class="fas fa-plus"></i><span class="label">New snippet</span></button>
+        </div>
+
+        <div class="tag-row" id="tagRow" aria-label="Filter by tag"></div>
+
+        <div class="layout">
+            <section class="panel" aria-label="Snippet list">
+                <div class="panel-title"><span><i class="fas fa-bookmark"></i> Snippets</span><span id="count">0</span></div>
+                <div class="list" id="list"></div>
+            </section>
+
+            <section class="panel" aria-label="Snippet editor" id="editorPanel">
+                <div class="editor-empty" id="editorEmpty">
+                    <i class="fas fa-lightbulb"></i>
+                    Pick a snippet on the left, or create a new one.<br>
+                    Good things to save: a query that finally worked, a bug fix, a pattern you keep forgetting.
+                </div>
+                <div class="editor-body" id="editorBody" hidden>
+                    <div class="row">
+                        <div class="field" style="flex: 3 1 260px;">
+                            <label for="fTitle">Title</label>
+                            <input type="text" id="fTitle" maxlength="100" placeholder="e.g. SQL: LEFT JOIN with COUNT">
+                        </div>
+                        <div class="field">
+                            <label for="fLang">Language</label>
+                            <select id="fLang"></select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="fTags">Tags (comma separated)</label>
+                        <input type="text" id="fTags" maxlength="160" placeholder="e.g. database, join, exam">
+                    </div>
+                    <div class="field">
+                        <label for="fCode">Code</label>
+                        <textarea class="code" id="fCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="Paste or type your code here (optional for plain notes)"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="fNotes">Notes: what it does and when to use it</label>
+                        <textarea class="notes" id="fNotes" placeholder="Write it like you are explaining it to future you."></textarea>
+                    </div>
+                    <div class="actions">
+                        <button class="tool-btn star-btn" id="starBtn" type="button"><i class="fas fa-star"></i><span class="label">Favorite</span></button>
+                        <button class="tool-btn" id="copyBtn" type="button"><i class="fas fa-copy"></i><span class="label">Copy code</span></button>
+                        <a class="tool-btn" id="playBtn" href="playground.html"><i class="fas fa-play"></i><span class="label">Open in Playground</span></a>
+                        <span class="spacer"></span>
+                        <span class="meta-line" id="metaLine"></span>
+                        <button class="tool-btn danger" id="deleteBtn" type="button"><i class="fas fa-trash"></i><span class="label">Delete</span></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Changes save automatically. &copy; 2025 FlameTech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // ---------- theme (shared key with every other FlameTech page) ----------
+        var themeToggle = document.getElementById('themeToggle');
+        var body = document.body;
+        if ((localStorage.getItem('flametech-theme') || 'dark') === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        themeToggle.addEventListener('click', function () {
+            body.classList.toggle('light-mode');
+            var light = body.classList.contains('light-mode');
+            localStorage.setItem('flametech-theme', light ? 'light' : 'dark');
+            themeToggle.innerHTML = light ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // ---------- constants ----------
+        var KEY = 'flametech-snippets';
+        var KEY_INCOMING = 'flametech-playground-incoming';
+        var LANGS = [
+            ['html', 'HTML'], ['css', 'CSS'], ['javascript', 'JavaScript'], ['typescript', 'TypeScript'],
+            ['python', 'Python'], ['java', 'Java'], ['cpp', 'C++'], ['sql', 'SQL'],
+            ['bash', 'Bash'], ['json', 'JSON'], ['text', 'Notes / other']
+        ];
+        var LANG_NAME = {};
+        LANGS.forEach(function (l) { LANG_NAME[l[0]] = l[1]; });
+        var WEB_LANGS = { html: true, css: true, javascript: true };
+
+        var STARTERS = [
+            {
+                title: 'SQL: LEFT JOIN with COUNT', language: 'sql', tags: ['database', 'join'],
+                code: 'SELECT c.name, COUNT(o.id) AS total_orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_orders DESC;',
+                notes: 'LEFT JOIN keeps customers that have no orders (their count is 0). An INNER JOIN would drop them.'
+            },
+            {
+                title: 'JS: debounce a function', language: 'javascript', tags: ['javascript', 'performance'],
+                code: 'function debounce(fn, delay = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nconst onSearch = debounce((text) => console.log("search:", text), 400);',
+                notes: 'Use for search boxes and window resize. The function only runs after the user stops for the delay.'
+            },
+            {
+                title: 'C++: loop over a vector', language: 'cpp', tags: ['cpp', 'basics'],
+                code: '#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {3, 1, 4, 1, 5};\n    for (int n : nums) {\n        cout << n << " ";\n    }\n    return 0;\n}',
+                notes: 'Range-based for loop (C++11). Use `const int& n` if you do not want to copy each element.'
+            }
+        ];
+
+        // ---------- state ----------
+        var snippets = [];
+        var selectedId = null;
+        var filters = { text: '', lang: '', tag: '', sort: 'updated' };
+        var saveTimer = null;
+
+        function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+        function load() {
+            try {
+                var parsed = JSON.parse(localStorage.getItem(KEY) || '[]');
+                snippets = Array.isArray(parsed) ? parsed.filter(function (s) { return s && typeof s === 'object' && s.id; }).map(normalize) : [];
+            } catch (e) { snippets = []; }
+        }
+
+        function normalize(s) {
+            var now = Date.now();
+            return {
+                id: String(s.id),
+                title: typeof s.title === 'string' ? s.title : 'Untitled snippet',
+                language: LANG_NAME[s.language] ? s.language : 'text',
+                tags: Array.isArray(s.tags) ? s.tags.map(function (t) { return String(t).trim().toLowerCase(); }).filter(Boolean).slice(0, 12) : [],
+                code: typeof s.code === 'string' ? s.code : '',
+                notes: typeof s.notes === 'string' ? s.notes : '',
+                favorite: !!s.favorite,
+                createdAt: Number(s.createdAt) || now,
+                updatedAt: Number(s.updatedAt) || now
+            };
+        }
+
+        function persistNow() {
+            try { localStorage.setItem(KEY, JSON.stringify(snippets)); return true; }
+            catch (e) { toast('Could not save, browser storage is full or blocked'); return false; }
+        }
+
+        function schedulePersist() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(persistNow, 300);
+        }
+
+        function toast(message) {
+            var t = document.getElementById('toast');
+            t.textContent = message;
+            t.classList.add('show');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+        }
+
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function getSelected() {
+            for (var i = 0; i < snippets.length; i++) if (snippets[i].id === selectedId) return snippets[i];
+            return null;
+        }
+
+        // ---------- filtering and sorting ----------
+        function visibleSnippets() {
+            var q = filters.text.trim().toLowerCase();
+            var list = snippets.filter(function (s) {
+                if (filters.lang && s.language !== filters.lang) return false;
+                if (filters.tag && s.tags.indexOf(filters.tag) === -1) return false;
+                if (!q) return true;
+                var hay = (s.title + ' ' + s.tags.join(' ') + ' ' + s.code + ' ' + s.notes).toLowerCase();
+                return hay.indexOf(q) !== -1;
+            });
+            list.sort(function (a, b) {
+                if (filters.sort === 'title') return a.title.localeCompare(b.title);
+                if (filters.sort === 'created') return b.createdAt - a.createdAt;
+                if (filters.sort === 'favorites') {
+                    if (a.favorite !== b.favorite) return a.favorite ? -1 : 1;
+                    return b.updatedAt - a.updatedAt;
+                }
+                return b.updatedAt - a.updatedAt;
+            });
+            return list;
+        }
+
+        // ---------- rendering ----------
+        function renderFilters() {
+            var langSel = document.getElementById('langFilter');
+            var used = {};
+            snippets.forEach(function (s) { used[s.language] = true; });
+            var keep = filters.lang;
+            langSel.innerHTML = '';
+            var all = el('option', '', 'All languages'); all.value = '';
+            langSel.appendChild(all);
+            LANGS.forEach(function (l) {
+                if (!used[l[0]]) return;
+                var o = el('option', '', l[1]); o.value = l[0]; langSel.appendChild(o);
+            });
+            if (keep && !used[keep]) { filters.lang = ''; keep = ''; }
+            langSel.value = keep;
+
+            var counts = {};
+            snippets.forEach(function (s) { s.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+            var names = Object.keys(counts).sort();
+            if (filters.tag && !counts[filters.tag]) filters.tag = '';
+            var row = document.getElementById('tagRow');
+            row.innerHTML = '';
+            if (!names.length) return;
+            var allChip = el('button', 'tag-chip' + (filters.tag ? '' : ' active'), 'All tags');
+            allChip.type = 'button';
+            allChip.addEventListener('click', function () { filters.tag = ''; render(); });
+            row.appendChild(allChip);
+            names.forEach(function (t) {
+                var chip = el('button', 'tag-chip' + (filters.tag === t ? ' active' : ''), t + ' (' + counts[t] + ')');
+                chip.type = 'button';
+                chip.addEventListener('click', function () { filters.tag = filters.tag === t ? '' : t; render(); });
+                row.appendChild(chip);
+            });
+        }
+
+        function renderList() {
+            var listEl = document.getElementById('list');
+            var items = visibleSnippets();
+            document.getElementById('count').textContent = items.length + (items.length === snippets.length ? '' : ' of ' + snippets.length);
+            listEl.innerHTML = '';
+
+            if (!snippets.length) {
+                var empty = el('div', 'list-empty');
+                empty.appendChild(el('div', '', 'Your library is empty.'));
+                empty.appendChild(el('div', '', 'Create your first snippet, or load 3 examples to see how it works.'));
+                var starter = el('button', 'tool-btn', 'Add 3 starter snippets');
+                starter.type = 'button';
+                starter.addEventListener('click', addStarters);
+                empty.appendChild(starter);
+                listEl.appendChild(empty);
+                return;
+            }
+            if (!items.length) {
+                listEl.appendChild(el('div', 'list-empty', 'No snippets match your search or filters.'));
+                return;
+            }
+
+            items.forEach(function (s) {
+                var btn = el('button', 'snip-item' + (s.id === selectedId ? ' active' : ''));
+                btn.type = 'button';
+                var top = el('div', 'snip-top');
+                top.appendChild(el('span', 'snip-title', s.title || 'Untitled snippet'));
+                if (s.favorite) { var star = el('i', 'fas fa-star snip-star'); star.setAttribute('aria-label', 'Favorite'); top.appendChild(star); }
+                top.appendChild(el('span', 'lang-badge', LANG_NAME[s.language]));
+                btn.appendChild(top);
+                if (s.tags.length) {
+                    var meta = el('div', 'snip-meta');
+                    s.tags.slice(0, 4).forEach(function (t) { meta.appendChild(el('span', 'snip-tag', t)); });
+                    btn.appendChild(meta);
+                }
+                btn.addEventListener('click', function () { selectSnippet(s.id, true); });
+                listEl.appendChild(btn);
+            });
+        }
+
+        function fmtDate(ms) {
+            try { return new Date(ms).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); }
+            catch (e) { return new Date(ms).toString(); }
+        }
+
+        function renderEditor() {
+            var s = getSelected();
+            document.getElementById('editorEmpty').hidden = !!s;
+            document.getElementById('editorBody').hidden = !s;
+            if (!s) return;
+            document.getElementById('fTitle').value = s.title;
+            document.getElementById('fLang').value = s.language;
+            document.getElementById('fTags').value = s.tags.join(', ');
+            document.getElementById('fCode').value = s.code;
+            document.getElementById('fNotes').value = s.notes;
+            updateStar(s);
+            updatePlayBtn(s);
+            updateMeta(s);
+        }
+
+        function updateStar(s) {
+            var b = document.getElementById('starBtn');
+            b.classList.toggle('on', s.favorite);
+            b.querySelector('.label').textContent = s.favorite ? 'Favorited' : 'Favorite';
+        }
+        function updatePlayBtn(s) {
+            document.getElementById('playBtn').classList.toggle('disabled', !WEB_LANGS[s.language]);
+        }
+        function updateMeta(s) {
+            document.getElementById('metaLine').textContent = 'Edited ' + fmtDate(s.updatedAt);
+        }
+
+        function render() { renderFilters(); renderList(); renderEditor(); }
+
+        // ---------- actions ----------
+        function selectSnippet(id, scroll) {
+            selectedId = id;
+            render();
+            if (scroll && window.innerWidth <= 900) {
+                document.getElementById('editorPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function createSnippet(partial) {
+            var now = Date.now();
+            var s = normalize(Object.assign({ id: uid(), title: 'Untitled snippet', language: 'javascript', createdAt: now, updatedAt: now }, partial || {}));
+            snippets.unshift(s);
+            return s;
+        }
+
+        function addStarters() {
+            STARTERS.forEach(function (st) { createSnippet(st); });
+            persistNow();
+            selectedId = snippets[0].id;
+            render();
+            toast('Added 3 starter snippets. Delete them any time.');
+        }
+
+        function touch(s) {
+            s.updatedAt = Date.now();
+            updateMeta(s);
+            schedulePersist();
+        }
+
+        function bindField(id, apply, rerenderList) {
+            var node = document.getElementById(id);
+            node.addEventListener('input', function () {
+                var s = getSelected();
+                if (!s) return;
+                apply(s, node.value);
+                touch(s);
+                if (rerenderList) { renderFilters(); renderList(); }
+            });
+        }
+
+        bindField('fTitle', function (s, v) { s.title = v; }, true);
+        bindField('fCode', function (s, v) { s.code = v; }, false);
+        bindField('fNotes', function (s, v) { s.notes = v; }, false);
+        bindField('fTags', function (s, v) {
+            s.tags = v.split(',').map(function (t) { return t.trim().toLowerCase(); }).filter(Boolean).slice(0, 12);
+        }, true);
+
+        document.getElementById('fLang').addEventListener('change', function (e) {
+            var s = getSelected();
+            if (!s) return;
+            s.language = e.target.value;
+            touch(s);
+            updatePlayBtn(s);
+            renderFilters(); renderList();
+        });
+
+        document.getElementById('fCode').addEventListener('keydown', function (e) {
+            var ta = e.target;
+            if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                var start = ta.selectionStart, end = ta.selectionEnd;
+                ta.value = ta.value.slice(0, start) + '  ' + ta.value.slice(end);
+                ta.selectionStart = ta.selectionEnd = start + 2;
+                ta.dispatchEvent(new Event('input'));
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                clearTimeout(saveTimer);
+                if (persistNow()) toast('Saved');
+            }
+        });
+
+        document.getElementById('starBtn').addEventListener('click', function () {
+            var s = getSelected();
+            if (!s) return;
+            s.favorite = !s.favorite;
+            touch(s);
+            updateStar(s);
+            renderList();
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function () {
+            var s = getSelected();
+            if (!s) return;
+            var text = s.code || '';
+            function done() { toast('Code copied'); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, fallback);
+            } else { fallback(); }
+            function fallback() {
+                var ta = document.getElementById('fCode');
+                ta.focus(); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) { toast('Select the code and press Ctrl/Cmd + C'); }
+            }
+        });
+
+        // The shell turns this link into an in-app navigation, so the music keeps playing.
+        document.getElementById('playBtn').addEventListener('click', function (e) {
+            var s = getSelected();
+            if (!s || !WEB_LANGS[s.language]) { e.preventDefault(); return; }
+            try {
+                localStorage.setItem(KEY_INCOMING, JSON.stringify({ title: s.title, language: s.language, code: s.code }));
+            } catch (err) { e.preventDefault(); toast('Could not open the Playground, browser storage is blocked'); }
+        });
+
+        document.getElementById('deleteBtn').addEventListener('click', function () {
+            var s = getSelected();
+            if (!s) return;
+            if (!window.confirm('Delete "' + (s.title || 'Untitled snippet') + '"? This cannot be undone.')) return;
+            snippets = snippets.filter(function (x) { return x.id !== s.id; });
+            selectedId = null;
+            clearTimeout(saveTimer);
+            persistNow();
+            render();
+            toast('Snippet deleted');
+        });
+
+        document.getElementById('newBtn').addEventListener('click', function () {
+            var s = createSnippet({ language: filters.lang || 'javascript', tags: filters.tag ? [filters.tag] : [] });
+            persistNow();
+            selectedId = s.id;
+            render();
+            var t = document.getElementById('fTitle');
+            t.focus(); t.select();
+            if (window.innerWidth <= 900) document.getElementById('editorPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // ---------- filters ----------
+        document.getElementById('search').addEventListener('input', function (e) { filters.text = e.target.value; renderList(); });
+        document.getElementById('langFilter').addEventListener('change', function (e) { filters.lang = e.target.value; renderList(); });
+        document.getElementById('sortBy').addEventListener('change', function (e) { filters.sort = e.target.value; renderList(); });
+
+        // ---------- export / import ----------
+        document.getElementById('exportBtn').addEventListener('click', function () {
+            if (!snippets.length) { toast('Nothing to export yet'); return; }
+            var payload = JSON.stringify({ app: 'flametech-snippets', version: 1, exportedAt: new Date().toISOString(), snippets: snippets }, null, 2);
+            var blob = new Blob([payload], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'flametech-snippets.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            toast('Exported ' + snippets.length + ' snippets');
+        });
+
+        document.getElementById('importBtn').addEventListener('click', function () { document.getElementById('importFile').click(); });
+        document.getElementById('importFile').addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+                try {
+                    var data = JSON.parse(String(reader.result));
+                    var incoming = Array.isArray(data) ? data : data && Array.isArray(data.snippets) ? data.snippets : null;
+                    if (!incoming) throw new Error('bad format');
+                    var known = {};
+                    snippets.forEach(function (s) { known[s.id] = true; });
+                    var added = 0;
+                    incoming.forEach(function (raw) {
+                        if (!raw || typeof raw !== 'object') return;
+                        var s = normalize(Object.assign({}, raw, { id: raw.id || uid() }));
+                        if (known[s.id]) return;
+                        known[s.id] = true;
+                        snippets.push(s);
+                        added++;
+                    });
+                    persistNow();
+                    render();
+                    toast(added ? 'Imported ' + added + ' new snippets' : 'Nothing new to import');
+                } catch (err) {
+                    toast('That file is not a FlameTech snippet backup');
+                }
+            };
+            reader.onerror = function () { toast('Could not read that file'); };
+            reader.readAsText(file);
+        });
+
+        // ---------- start up ----------
+        (function buildLangSelect() {
+            var sel = document.getElementById('fLang');
+            LANGS.forEach(function (l) { var o = el('option', '', l[1]); o.value = l[0]; sel.appendChild(o); });
+        }());
+
+        load();
+        if (snippets.length) selectedId = visibleSnippets()[0].id;
+        render();
+
+        // keep this page in sync if the Playground saved something in another frame
+        window.addEventListener('storage', function (e) {
+            if (e.key === KEY) { load(); render(); }
+        });
+    }());
+    </script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

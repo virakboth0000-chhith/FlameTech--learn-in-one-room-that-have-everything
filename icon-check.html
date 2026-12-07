@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="flametech-scrollbar.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeJourney icon check</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #111827;
+      color: #e5e7eb;
+      font: 14px/1.4 system-ui, sans-serif
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: #9ca3af
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px
+    }
+
+    .column-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr 92px;
+      gap: 0;
+      margin: 0 0 8px;
+      color: #9ca3af;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr 92px;
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .sample {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px
+    }
+
+    .dark {
+      background: #0b1220;
+      color: #e5e7eb
+    }
+
+    .light {
+      background: #fff;
+      color: #1f2937
+    }
+
+    .badge {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--accent, #6366f1);
+      color: #fff;
+      font: 800 10px/1 ui-monospace, monospace
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      object-fit: contain
+    }
+
+    .needs-light-tile {
+      background: #e8eef5;
+      border-radius: 10px;
+      padding: 5px
+    }
+
+    .light .needs-light-tile {
+      background: transparent
+    }
+
+    .original {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #263244;
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 700
+    }
+
+    @media(max-width:460px) {
+      body {
+        padding: 12px
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- DEV ONLY, remove before release -->
+  <h1>CodeJourney language icon contrast check</h1>
+  <p>Each entry shows its logo or fallback badge on dark and light backgrounds, plus whether the original colors are
+    retained.</p>
+  <div class="column-labels"><span>Dark background</span><span>Light background</span><span>Original color?</span></div>
+  <div id="grid" class="grid"></div>
+  <script>
+    const entries = [
+      ['HTML', 'HTML', 'html5-original'], ['CSS', 'CSS', 'css3-original'], ['JavaScript', 'JS', 'javascript-original'], ['XML', '</>', null], ['Python', 'PY', 'python-original'], ['Java', 'JV', 'java-original'], ['C', 'C', 'c-original'], ['C++', 'C++', 'cplusplus-original'], ['C#', 'C#', 'csharp-original'], ['PHP', 'PHP', 'php-original'], ['R', 'R', 'r-original'], ['Kotlin', 'KT', 'kotlin-original'], ['Go', 'GO', 'go-original'],
+      ['jQuery', 'JQ', 'jquery-original'], ['React', 'RE', 'react-original'], ['Angular', 'NG', 'angular-original'], ['Bootstrap 5', 'B5', 'bootstrap-original'], ['Bootstrap 4', 'B4', 'bootstrap-original'], ['Bootstrap 3', 'B3', 'bootstrap-original'], ['Sass', 'SA', 'sass-original'], ['Node.js', 'NJ', 'nodejs-original'], ['Django', 'DJ', 'django'], ['TypeScript', 'TS', 'typescript-original'],
+      ['SQL', 'SQL', null], ['MySQL', 'MY', 'mysql-original'], ['MongoDB', 'MG', 'mongodb-original'], ['Data Science', 'DS', null], ['Statistics', 'ST', null], ['AI', 'AI', null], ['Cyber Security', 'CY', null],
+      ['JavaScript Reference', 'JS', 'javascript-original'], ['CSS Reference', 'CSS', 'css3-original'], ['Colors', 'CO', null], ['Character Sets', 'CH', null], ['Browser Stats', 'BR', null], ['Excel', 'EX', null], ['Google Sheets', 'GS', 'googlesheets'], ['Graphics', 'GR', null], ['AppML', 'AM', null], ['AWS', 'AWS', 'amazonwebservices-original'], ['ASP', 'ASP', null], ['Git', 'GI', 'git-original']
+    ];
+    const grid = document.getElementById('grid');
+    for (const [name, code, src] of entries) {
+      const pair = document.createElement('div'); pair.className = 'pair';
+      for (const theme of ['dark', 'light']) {
+        const sample = document.createElement('div'); sample.className = `sample ${theme}`;
+        const mark = src ? document.createElement('img') : document.createElement('span');
+        if (src) { mark.className = `logo${['django', 'amazonwebservices-original'].includes(src) ? ' needs-light-tile' : ''}`; mark.src = `icons/lang/${src}.svg`; mark.width = 36; mark.height = 36; mark.loading = 'lazy'; mark.decoding = 'async'; mark.alt = ''; mark.setAttribute('aria-hidden', 'true'); mark.onerror = () => { mark.replaceWith(makeBadge(code)); }; }
+        else { mark.className = 'badge'; mark.textContent = code; }
+        sample.append(mark, document.createTextNode(name)); pair.append(sample);
+      }
+      const original = document.createElement('div'); original.className = 'original'; original.textContent = src ? 'Yes' : 'No'; pair.append(original);
+      grid.append(pair);
+    }
+    function makeBadge(code) { const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = code; return badge; }
+  </script>
+</body>
+
+</html>

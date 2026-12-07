@@ -1,0 +1,151 @@
+.lesson-page {
+  padding-bottom: 90px;
+}
+
+.lesson-crumb {
+  padding: 26px 28px 0;
+}
+
+.lesson-crumb-link {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lesson-crumb-link:hover { color: var(--path); }
+
+.lesson-article {
+  max-width: 720px;
+  padding-top: 22px;
+}
+
+.lesson-title {
+  font-size: 34px;
+  font-weight: 600;
+  margin: 0 0 22px;
+  line-height: 1.15;
+}
+
+.lesson-content { color: var(--text); }
+
+.lesson-h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 34px 0 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.lesson-content .lesson-h2:first-child {
+  border-top: none;
+  margin-top: 0;
+}
+
+.lesson-h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--path);
+  margin: 20px 0 8px;
+}
+
+.lesson-p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #dfe8e0;
+  margin: 0 0 14px;
+}
+
+.lesson-list {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: #dfe8e0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.lesson-code {
+  background: #0f1c17;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #cde8d3;
+  margin: 0 0 18px;
+  white-space: pre;
+}
+
+.lesson-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 18px;
+}
+
+.lesson-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+
+.lesson-table td {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  color: var(--text-muted);
+}
+
+.lesson-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #1a1206;
+}
+
+.btn-accent:hover { filter: brightness(1.08); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover { border-color: var(--path); color: var(--text); }
+
+.lesson-done-banner {
+  color: var(--moss);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.lesson-nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  cursor: pointer;
+  max-width: 48%;
+  text-align: left;
+}
+
+.lesson-nav-btn:hover { color: var(--path); }

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>SSH Cheat Sheet — FlameTech</title>
+  <meta name="description" content="This quick reference cheat sheet provides various for using SSH.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/flametech-light-mode.css">
+  <link rel="stylesheet" href="/flametech-dark-mode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff;--accent-color:#60a5fa}
+
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* ── HEADER ── */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:12px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:92%;max-width:1300px;margin:0 auto;padding:0 10px}
+    .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:10px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:600;font-size:13px;transition:color .3s;padding:4px 0;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:20px;cursor:pointer}
+    .light-mode .hamburger{color:#101828}
+
+    /* ── POST HEADER ── */
+    .post-hero{padding:40px 0 30px;text-align:center;position:relative}
+    .post-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(96,165,250,.1),transparent 70%);pointer-events:none}
+    .breadcrumb{font-size:13px;color:rgba(240,240,240,.45);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .breadcrumb a{color:rgba(240,240,240,.45);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--secondary)}
+    .light-mode .breadcrumb,.light-mode .breadcrumb a{color:#888}
+    .post-icon{width:64px;height:64px;border-radius:16px;background:var(--accent-color);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:700;color:#fff;font-family:'Segoe UI',sans-serif}
+    .post-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+    .post-hero h1 span{opacity:.4;font-weight:300;font-size:.65em}
+    .post-intro{max-width:640px;margin:0 auto 20px;font-size:1rem;color:rgba(240,240,240,.65);line-height:1.7}
+    .light-mode .post-intro{color:#526071}
+    .post-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .meta-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(240,240,240,.6)}
+    .light-mode .meta-tag{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.2);color:#526071}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,42,109,.3);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+    .back-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .back-btn{color:#526071;border-color:rgba(95,143,63,.3)}
+
+    /* ── LAYOUT ── */
+    .page-wrap{display:flex;width:92%;max-width:1300px;margin:0 auto;padding:20px 10px 60px;gap:28px}
+    .toc-sidebar{width:220px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+    .toc-sidebar::-webkit-scrollbar{display:none}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(240,240,240,.4);margin-bottom:12px}
+    .light-mode .toc-title{color:#aaa}
+    .toc-list{list-style:none}
+    .toc-list li{margin-bottom:4px}
+    .toc-list a{font-size:13px;color:rgba(240,240,240,.5);text-decoration:none;display:block;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;transition:all .2s;line-height:1.3}
+    .toc-list a:hover{color:var(--secondary);border-left-color:var(--secondary);background:rgba(5,217,232,.05)}
+    .toc-list a.active{color:var(--primary);border-left-color:var(--primary);background:rgba(255,42,109,.07)}
+    .light-mode .toc-list a{color:#888}
+    .light-mode .toc-list a:hover{color:#0f766e}
+    .light-mode .toc-list a.active{color:#5f8f3f}
+    .post-content{flex:1;min-width:0}
+
+    /* ── CHEATSHEET LAYOUT ── */
+    .mdLayout{color:var(--light);display:flex;flex-direction:column;gap:3rem}
+    .light-mode .mdLayout{color:#345}
+    .mdLayout .h2-wrap{border-radius:12px}
+    .mdLayout .h2-wrap > h2{font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(5,217,232,.8);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,42,109,.15)}
+    .light-mode .mdLayout .h2-wrap > h2{color:#0f766e;border-bottom-color:rgba(95,143,63,.2)}
+    .mdLayout .h3-wrap-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .mdLayout .h2-wrap.cols-1 .h3-wrap-list{grid-template-columns:1fr}
+    .mdLayout .h2-wrap.cols-2 .h3-wrap-list{grid-template-columns:repeat(2,1fr)}
+    .mdLayout .h2-wrap.cols-3 .h3-wrap-list{grid-template-columns:repeat(3,1fr)}
+    .mdLayout .h2-wrap.cols-4 .h3-wrap-list{grid-template-columns:repeat(4,1fr)}
+    .mdLayout .h3-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .light-mode .mdLayout .h3-wrap{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mdLayout .h3-wrap > h3{font-size:.85rem;font-weight:700;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);color:rgba(240,240,240,.8);letter-spacing:.03em}
+    .light-mode .mdLayout .h3-wrap > h3{background:#f8f9fa;color:#344;border-bottom-color:rgba(0,0,0,.07)}
+    .mdLayout .section{padding:12px 14px;flex:1}
+    .mdLayout .section p{font-size:.875rem;line-height:1.6;margin-bottom:8px;color:rgba(240,240,240,.75)}
+    .light-mode .mdLayout .section p{color:#456}
+    .mdLayout .section ul,.mdLayout .section ol{margin:4px 0;padding-left:0;list-style:none}
+    .mdLayout .section ul > li{font-size:.85rem;padding:7px 12px 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,240,240,.8)}
+    .mdLayout .section ul > li:last-child{border-bottom:none}
+    .mdLayout .section ul > li::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--secondary);border-radius:50%;opacity:.6}
+    .light-mode .mdLayout .section ul > li{border-bottom-color:rgba(0,0,0,.06);color:#345}
+    .light-mode .mdLayout .section ul > li::before{background:#0f766e}
+    .mdLayout .section table{width:100%;table-layout:fixed;word-wrap:break-word;font-size:.83rem}
+    .mdLayout .section table td,.mdLayout .section table th{padding:7px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mdLayout .section table tr:last-child td{border-bottom:none}
+    .mdLayout .section table thead{display:none}
+    .mdLayout .section table td:first-child{color:var(--secondary);font-family:monospace;font-size:.82rem;white-space:nowrap}
+    .light-mode .mdLayout .section table td{border-bottom-color:rgba(0,0,0,.06)}
+    .light-mode .mdLayout .section table td:first-child{color:#0f766e}
+    .mdLayout .section a{color:var(--secondary);text-decoration:none}
+    .mdLayout .section a:hover{text-decoration:underline}
+    .light-mode .mdLayout .section a{color:#0f766e}
+    kbd{letter-spacing:.05em;padding:2px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:11px;display:inline-block;background:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(0,0,0,.3);color:var(--light);font-family:'Segoe UI',sans-serif;white-space:nowrap}
+    .light-mode kbd{border-color:#ccc;background:#f7f7f7;color:#303835;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+    /* ── CODE BLOCKS ── */
+    .mdLayout pre{background:rgba(0,0,0,.4)!important;border-radius:8px;padding:14px 60px 14px 14px!important;overflow-x:auto;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+    .light-mode .mdLayout pre{background:#f6f8fa!important;border-color:rgba(0,0,0,.1)}
+    .mdLayout pre code{color:#e2e8f0!important;font-size:.82rem!important;line-height:1.55;font-family:'Cascadia Code','Fira Code',monospace;padding:0!important;background:transparent!important}
+    .light-mode .mdLayout pre code{color:#24292e!important}
+    .mdLayout code:not(pre code){color:var(--secondary);background:rgba(5,217,232,.08);padding:1px 6px;border-radius:4px;font-size:.85em;font-family:'Cascadia Code','Fira Code',monospace}
+    .light-mode .mdLayout code:not(pre code){color:#0f766e;background:rgba(15,118,110,.08)}
+    /* copy button */
+    .code-block-wrap{position:relative}
+    .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;transition:all .2s;font-family:inherit}
+    .copy-btn:hover{background:rgba(5,217,232,.2);border-color:var(--secondary);color:var(--secondary)}
+    .copy-btn.copied{color:#4ade80;border-color:#4ade80}
+    .light-mode .copy-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:#666}
+    .light-mode .copy-btn:hover{background:rgba(15,118,110,.1);border-color:#0f766e;color:#0f766e}
+
+    /* ── BLOCKQUOTE ── */
+    .mdLayout blockquote{border-left:3px solid var(--secondary);background:rgba(5,217,232,.05);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0}
+    .mdLayout blockquote p{color:rgba(240,240,240,.7);margin:0}
+    .light-mode .mdLayout blockquote{background:rgba(15,118,110,.06)}
+    .light-mode .mdLayout blockquote p{color:#456}
+
+    /* ── FOOTER ── */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:60px;padding:28px 0 18px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+    .footer-links a{color:rgba(240,240,240,.4);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:11px;color:rgba(240,240,240,.22)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .toc-sidebar{display:none}
+      .mdLayout .h3-wrap-list{grid-template-columns:1fr!important}
+    }
+    @media(max-width:600px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:18px;gap:8px;border-radius:0 0 18px 18px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:block}
+      header{position:relative}
+    }
+  </style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+  <meta name="ft-taskbar" content="{&quot;title&quot;:&quot;SSH&quot;,&quot;badge&quot;:&quot;SS&quot;,&quot;color&quot;:&quot;#60a5fa&quot;}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo"><i class="fas fa-laptop-code"></i> FlameTech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html">Cinder</a></li>
+      <li><a href="dev.html">Development</a></li>
+      <li><a href="codejourney.html">CodeJourney</a></li>
+      <li><a href="TT.html">Typing Practice</a></li>
+      <li><a href="/reference.html" class="active">Reference</a></li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="post-hero">
+  <div class="breadcrumb">
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+    <span>›</span>
+    <span>Linux Command</span>
+    <span>›</span>
+    <span>SSH</span>
+  </div>
+  <div class="post-icon">SS</div>
+  <h1>SSH <span>cheatsheet</span></h1>
+  <div class="post-intro"><p>This quick reference cheat sheet provides various for using SSH.</p></div>
+  <div class="post-meta">
+    <span class="meta-tag"><i class="fas fa-folder"></i> Linux Command</span>
+    <span class="meta-tag">protocol</span> <span class="meta-tag">remote</span> <span class="meta-tag">network</span> <span class="meta-tag">22</span>
+    <a href="/reference.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <aside class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+  <div class="post-content">
+    <div id="mdLayout" class="mdLayout">
+<div class="h2-wrap" id="getting-started">
+<h2 id="getting-started">Getting Started</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="connecting">Connecting</h3>
+<div class="section">
+<p>Connect to a server (default port 22)</p>
+<p>```shell script
+$ ssh root@192.168.1.5</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Connect</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">specific</span><span class="w"> </span><span class="n">port</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="n">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="n">root</span><span class="mf">@192.168.1.5</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="mi">6222</span>
+</code></pre></div>
+
+<p>Connect via pem file (0400 permissions)</p>
+<p>```shell script
+$ ssh -i /path/file.pem root@192.168.1.5</p>
+<div class="codehilite"><pre><span></span><code><span class="nl">See</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">SSH</span><span class="w"> </span><span class="n">Permissions</span><span class="p">](</span><span class="o">/</span><span class="n">chmod</span><span class="err">#</span><span class="n">ssh</span><span class="o">-</span><span class="n">permissions</span><span class="p">)</span>
+
+<span class="cp">### Executing</span>
+
+<span class="n">Executes</span><span class="w"> </span><span class="n">remote</span><span class="w"> </span><span class="n">command</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="n">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="n">root</span><span class="mf">@192.168.1.5</span><span class="w"> </span><span class="err">&#39;</span><span class="n">ls</span><span class="w"> </span><span class="o">-</span><span class="n">l</span><span class="err">&#39;</span>
+</code></pre></div>
+
+<p>Invoke a local script</p>
+<p>```shell script
+$ ssh root@192.168.1.5 bash &lt; script.sh</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Compresses</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">downloads</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">server</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span><span class="w"> </span>
+<span class="n">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="n">root</span><span class="mf">@192.168.1.5</span><span class="w"> </span><span class="s">&quot;tar cvzf - ~/source&quot;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">output</span><span class="p">.</span><span class="n">tgz</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="scp">SCP</h3>
+<div class="section">
+<p>Copies from remote to local</p>
+<p>```shell script
+$ scp user@server:/dir/file.ext dest/</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Copies</span><span class="w"> </span><span class="ow">between</span><span class="w"> </span><span class="n">two</span><span class="w"> </span><span class="n">servers</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="err">$</span><span class="w"> </span><span class="n">scp</span><span class="w"> </span><span class="k">user</span><span class="nv">@server</span><span class="err">:</span><span class="o">/</span><span class="k">file</span><span class="w"> </span><span class="k">user</span><span class="nv">@server</span><span class="err">:</span><span class="o">/</span><span class="n">dir</span>
+</code></pre></div>
+
+<p>Copies from local to remote</p>
+<p>```shell script
+$ scp dest/file.ext user@server:/dir</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Copies</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">whole</span><span class="w"> </span><span class="n">folder</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="err">$</span><span class="w"> </span><span class="n">scp</span><span class="w"> </span><span class="o">-</span><span class="n">r</span><span class="w"> </span><span class="k">user</span><span class="nv">@server</span><span class="err">:</span><span class="o">/</span><span class="n">dir</span><span class="w"> </span><span class="n">dest</span><span class="o">/</span>
+</code></pre></div>
+
+<p>Copies all files from a folder</p>
+<p>```shell script
+$ scp user@server:/dir/* dest/</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Copies</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="n">folder</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">current</span><span class="w"> </span><span class="n">folder</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="err">$</span><span class="w"> </span><span class="n">scp</span><span class="w"> </span><span class="k">user</span><span class="nv">@server</span><span class="err">:</span><span class="o">/</span><span class="n">dir</span><span class="cm">/* .</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="config-location">Config location</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>File Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/ssh/ssh_config</code></td>
+<td>System-wide config</td>
+</tr>
+<tr>
+<td><code>~/.ssh/config</code></td>
+<td>User-specific config</td>
+</tr>
+<tr>
+<td><code>~/.ssh/id_</code></td>
+<td>Private key</td>
+</tr>
+<tr>
+<td><code>~/.ssh/id_.pub</code></td>
+<td>Public key</td>
+</tr>
+<tr>
+<td><code>~/.ssh/known_hosts</code></td>
+<td>Known Servers</td>
+</tr>
+<tr>
+<td><code>~/.ssh/authorized_keys</code></td>
+<td>Authorized login key</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="scp-options">SCP Options</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scp <code>-r</code></td>
+<td><yel>R</yel>ecursively copy entire directories</td>
+</tr>
+<tr>
+<td>scp <code>-C</code></td>
+<td><yel>C</yel>ompresses data</td>
+</tr>
+<tr>
+<td>scp <code>-v</code></td>
+<td>Prints <yel>v</yel>erbose info</td>
+</tr>
+<tr>
+<td>scp <code>-P</code> 8080</td>
+<td>Uses a specific <yel>P</yel>ort</td>
+</tr>
+<tr>
+<td>scp <code>-B</code></td>
+<td><yel>B</yel>atch mode <em>(Prevents password)</em></td>
+</tr>
+<tr>
+<td>scp <code>-p</code></td>
+<td><yel>P</yel>reserves times and modes</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="config-sample">Config sample</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="n">Host</span><span class="w"> </span><span class="n">server1</span>
+<span class="w">    </span><span class="n">HostName</span><span class="w"> </span><span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">5</span>
+<span class="w">    </span><span class="n">User</span><span class="w"> </span><span class="n">root</span>
+<span class="w">    </span><span class="n">Port</span><span class="w"> </span><span class="n">22</span>
+<span class="w">    </span><span class="n">IdentityFile</span><span class="w"> </span><span class="err">~/</span><span class="p">.</span><span class="n">ssh</span><span class="err">/</span><span class="n">server1</span><span class="p">.</span><span class="n">key</span>
+</code></pre></div>
+
+<p>Launch by alias</p>
+<p>```shell script
+$ ssh server1</p>
+<div class="codehilite"><pre><span></span><code><span class="nl">See</span><span class="p">:</span><span class="w"> </span><span class="n">Full</span><span class="w"> </span><span class="p">[</span><span class="n">Config</span><span class="w"> </span><span class="n">Options</span><span class="p">](</span><span class="n">https</span><span class="o">:</span><span class="c1">//linux.die.net/man/5/ssh_config)</span>
+
+<span class="cp">### ProxyJump</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="n">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">J</span><span class="w"> </span><span class="n">proxy_host1</span><span class="w"> </span><span class="n">remote_host2</span>
+</code></pre></div>
+
+<p>```shell script 
+$ ssh -J user@proxy_host1 user@remote_host2</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Multiple</span><span class="w"> </span><span class="n">jumps</span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span><span class="w"> </span>
+<span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">J</span><span class="w"> </span><span class="k">user</span><span class="nv">@proxy_host1</span><span class="err">:</span><span class="n">port1</span><span class="p">,</span><span class="k">user</span><span class="nv">@proxy_host2</span><span class="err">:</span><span class="n">port2</span><span class="w"> </span><span class="k">user</span><span class="nv">@remote_host3</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="ssh-copy-id">ssh-copy-id</h3>
+<div class="section">
+<p>```shell script 
+$ ssh-copy-id user@server</p>
+<div class="codehilite"><pre><span></span><code>Copy to alias server
+
+```shell script 
+$ ssh-copy-id server1
+</code></pre></div>
+
+<p>Copy specific key</p>
+<p>```shell script 
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub user@server</p>
+<div class="codehilite"><pre><span></span><code><span class="err">##</span><span class="w"> </span><span class="n">SSH</span><span class="w"> </span><span class="n">keygen</span><span class="w"> </span>
+
+<span class="err">###</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span><span class="w"> </span>
+
+<span class="err">```</span><span class="n">shell</span><span class="w"> </span><span class="n">script</span>
+<span class="err">$</span><span class="w"> </span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span><span class="w"> </span><span class="o">-</span><span class="n">t</span><span class="w"> </span><span class="n">rsa</span><span class="w"> </span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="n">C</span><span class="w"> </span><span class="ss">&quot;your@mail.com&quot;</span>
+</code></pre></div>
+
+<hr />
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><code>-t</code></td>
+<td><a href="#key-type">Type</a> of key</td>
+</tr>
+<tr>
+<td></td>
+<td><code>-b</code></td>
+<td>The number of bits in the key</td>
+</tr>
+<tr>
+<td></td>
+<td><code>-C</code></td>
+<td>Provides a new comment</td>
+</tr>
+</tbody>
+</table>
+<p>Generate an RSA 4096 bit key with email as a comment, or use <a href="https://sshkeygenerator.com/">SSH Key Generator</a> online</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="generate">Generate</h3>
+<div class="section">
+<p>Generate a key interactively</p>
+<p>```shell script
+$ ssh-keygen</p>
+<div class="codehilite"><pre><span></span><code>Specify filename
+
+```shell script
+$ ssh-keygen -f ~/.ssh/filename
+</code></pre></div>
+
+<p>Generate public key from private key</p>
+<p>```shell script
+$ ssh-keygen -y -f private.key &gt; public.pub</p>
+<div class="codehilite"><pre><span></span><code>Change comment
+
+```shell script
+$ ssh-keygen -c -f ~/.ssh/id_rsa
+</code></pre></div>
+
+<p>Change private key passphrase</p>
+<p>```shell script
+$ ssh-keygen -p -f ~/.ssh/id_rsa</p>
+<div class="codehilite"><pre><span></span><code><span class="err">###</span><span class="w"> </span><span class="nx">Key</span><span class="w"> </span><span class="k">type</span>
+
+<span class="o">-</span><span class="w"> </span><span class="nx">rsa</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">ed25519</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">dsa</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">ecdsa</span>
+
+<span class="err">###</span><span class="w"> </span><span class="nx">known_hosts</span><span class="w"> </span>
+
+<span class="nx">Search</span><span class="w"> </span><span class="nx">from</span><span class="w"> </span><span class="nx">known_hosts</span>
+
+<span class="err">```</span><span class="nx">shell</span><span class="w"> </span><span class="nx">script</span>
+<span class="err">$</span><span class="w"> </span><span class="nx">ssh</span><span class="o">-</span><span class="nx">keygen</span><span class="w"> </span><span class="o">-</span><span class="nx">F</span><span class="w"> </span><span class="p">&lt;</span><span class="nx">ip</span><span class="o">/</span><span class="nx">hostname</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>Remove from known_hosts</p>
+<p>```shell script
+$ ssh-keygen -R <ip/hostname></p>
+<div class="codehilite"><pre><span></span><code><span class="s s-Atom">###</span> <span class="nv">Key</span> <span class="s s-Atom">format</span>
+
+<span class="o">-</span> <span class="nv">PEM</span>
+<span class="o">-</span> <span class="nv">PKCS8</span>
+
+<span class="s s-Atom">##</span> <span class="nv">SSH</span> <span class="nv">Tunneling</span>
+
+<span class="s s-Atom">###</span> <span class="nv">SSH</span> <span class="nv">Tunnel</span> <span class="nv">Options</span> 
+
+<span class="p">|</span> <span class="nv">Option</span> <span class="p">|</span> <span class="nv">Description</span>                                            <span class="p">|</span>
+<span class="p">|</span> <span class="s s-Atom">------</span> <span class="p">|</span> <span class="o">:-</span><span class="s s-Atom">----------------------------------------------------</span> <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="nv">L</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Local</span> <span class="s s-Atom">port</span> <span class="s s-Atom">forwarding</span>                                  <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="nv">R</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Remote</span> <span class="s s-Atom">port</span> <span class="s s-Atom">forwarding</span>                                 <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="nv">D</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Dynamic</span> <span class="s s-Atom">port</span> <span class="s s-Atom">forwarding</span>                                <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="s s-Atom">f</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Run</span> <span class="s s-Atom">in</span> <span class="s s-Atom">background</span>                                      <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="nv">N</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Do</span> <span class="o">not</span> <span class="s s-Atom">execute</span> <span class="s s-Atom">a</span> <span class="s s-Atom">remote</span> <span class="s s-Atom">command</span>                        <span class="p">|</span>
+<span class="p">|</span> <span class="err">`</span><span class="o">-</span><span class="s s-Atom">g</span><span class="err">`</span>   <span class="p">|</span> <span class="nv">Allow</span> <span class="s s-Atom">remote</span> <span class="s s-Atom">hosts</span> <span class="s s-Atom">to</span> <span class="s s-Atom">connect</span> <span class="s s-Atom">to</span> <span class="s s-Atom">local</span> <span class="s s-Atom">forwarded</span> <span class="s s-Atom">ports</span> <span class="p">|</span>
+
+
+
+<span class="s s-Atom">more</span> <span class="s s-Atom">details</span> <span class="s s-Atom">on</span> <span class="s s-Atom">flag</span> <span class="s s-Atom">above</span> <span class="s s-Atom">with</span> <span class="err">`</span><span class="s s-Atom">man</span> <span class="s s-Atom">ssh</span><span class="err">`</span>
+
+<span class="s s-Atom">###</span> <span class="nv">Local</span> <span class="nv">Port</span> <span class="nv">Forwarding</span> 
+
+<span class="err">```</span><span class="s s-Atom">bash</span>
+<span class="s s-Atom">#</span> <span class="nv">Forward</span> <span class="s s-Atom">a</span> <span class="s s-Atom">local</span> <span class="s s-Atom">port</span> <span class="s s-Atom">to</span> <span class="s s-Atom">a</span> <span class="s s-Atom">remote</span> <span class="s s-Atom">server</span>
+<span class="s s-Atom">ssh</span> <span class="o">-</span><span class="nv">L</span> <span class="s s-Atom">local_port</span><span class="o">:</span><span class="s s-Atom">remote_host</span><span class="o">:</span><span class="s s-Atom">remote_port</span> <span class="nb">user</span><span class="s s-Atom">@ssh_server</span>
+
+<span class="s s-Atom">#</span> <span class="nv">Example</span><span class="o">:</span> <span class="nv">Forward</span> <span class="s s-Atom">local</span> <span class="s s-Atom">port</span> <span class="mi">8080</span> <span class="s s-Atom">to</span> <span class="s s-Atom">remote</span> <span class="s s-Atom">port</span> <span class="mi">80</span> <span class="s s-Atom">on</span> <span class="s s-Atom">example</span><span class="p">.</span><span class="s s-Atom">com</span>
+<span class="s s-Atom">ssh</span> <span class="o">-</span><span class="nv">L</span> <span class="mi">8080</span><span class="o">:</span><span class="s s-Atom">example</span><span class="p">.</span><span class="s s-Atom">com</span><span class="p">:</span><span class="mi">80</span> <span class="nb">user</span><span class="s s-Atom">@ssh_server</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="dynamic-port-forwarding">Dynamic Port Forwarding</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Create a SOCKS proxy on a local port</span>
+ssh<span class="w"> </span>-D<span class="w"> </span>local_port<span class="w"> </span>user@ssh_server
+
+<span class="c1"># Create a SOCKS proxy on local port 1080 in the background</span>
+ssh<span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span>-D<span class="w"> </span><span class="m">1080</span><span class="w"> </span>user@ssh_server
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="background-tunnel">Background Tunnel</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Create a local port forwarding tunnel in the background</span>
+ssh<span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span>local_port:remote_host:remote_port<span class="w"> </span>user@ssh_server
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="multiple-tunnels">Multiple Tunnels</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># Create multiple tunnels in a single SSH command</span>
+ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:example.com:80<span class="w"> </span>-L<span class="w"> </span><span class="m">3306</span>:db.example.com:3306<span class="w"> </span>user@ssh_server
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="combining-options">Combining Options</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1"># In background, no command, allow remote host, local port forward, identity_file</span>
+ssh<span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span>-g<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:example.com:80<span class="w"> </span>-i<span class="w"> </span>~/.ssh/custom_key<span class="w"> </span>user@ssh_server
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="also-see">
+<h2 id="also-see">Also see</h2>
+<div class="h3-wrap-list">
+<ul>
+<li><a href="https://www.cyberciti.biz/faq/create-ssh-config-file-on-linux-unix/">OpenSSH Config File Examples</a> <em>(cyberciti.biz)</em></li>
+<li><a href="https://linux.die.net/man/5/ssh_config">ssh_config</a> <em>(linux.die.net)</em></li>
+<li><a href="https://man7.org/linux/man-pages/man1/ssh.1.html">man-ssh</a></li>
+</ul>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+  </div>
+  <div class="footer-copy">FlameTech · Cheat sheet data from <a href="https://cheatsheets.zip" target="_blank" style="color:inherit">cheatsheets.zip</a> (MIT)</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+ 
+    const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', function() {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('flametech-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('flametech-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        });
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+// ── HIGHLIGHT.JS ──
+document.querySelectorAll('pre code').forEach(el=>{
+  hljs.highlightElement(el);
+  // wrap for copy button
+  const pre=el.parentElement;
+  const wrap=document.createElement('div');
+  wrap.className='code-block-wrap';
+  pre.parentNode.insertBefore(wrap,pre);
+  wrap.appendChild(pre);
+  const btn=document.createElement('button');
+  btn.className='copy-btn';btn.textContent='Copy';
+  btn.onclick=()=>{navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);});};
+  wrap.appendChild(btn);
+});
+
+// ── TOC ──
+(function(){
+  const h2s=document.querySelectorAll('.h2-wrap > h2');
+  const toc=document.getElementById('tocList');
+  if(!h2s.length)return;
+  h2s.forEach(h=>{
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});});
+    li.appendChild(a);toc.appendChild(li);
+  });
+  const links=toc.querySelectorAll('a');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=[...links].find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -85% 0px'});
+  h2s.forEach(h=>obs.observe(h));
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

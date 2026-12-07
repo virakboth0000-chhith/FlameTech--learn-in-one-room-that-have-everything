@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeJourney language icon check</title>
+    <style>
+      body { margin: 0; padding: 24px; font: 14px system-ui, sans-serif; background: #e7e7e7; color: #222; }
+      h1 { margin: 0 0 18px; font-size: 22px; }
+      #icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 10px; }
+      .sample { min-height: 90px; display: flex; align-items: center; gap: 12px; padding: 12px; }
+      .sample.dark { background: #14211c; color: #f4efe3; }
+      .sample.light { background: #fff; color: #202020; }
+      .lang-icon-fallback { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 10px; background: #f2994a; color: #fff; font: 800 10px/1 ui-monospace, monospace; }
+      .lang-icon-wrap { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+      .lang-icon { display: block; object-fit: contain; }
+      .needs-light-tile { background: #fff; border-radius: 8px; padding: 5px; }
+      .needs-dark-tile { background: #17231d; border-radius: 8px; padding: 5px; }
+      @media (max-width: 500px) { body { padding: 12px; } #icons { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <!-- DEV ONLY, remove before release -->
+    <h1>Language icon contrast check</h1>
+    <div id="icons"></div>
+    <script type="module" src="/src/iconCheck.jsx"></script>
+  </body>
+</html>

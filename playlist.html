@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ft.png" type="image/x-icon">
+    <title>FlameTech | Playlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="flametech-light-mode.css">
+    <link rel="stylesheet" href="flametech-dark-mode.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        :root {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #01012b;
+            --darker: #000015;
+            --light: #f0f0f0;
+            --accent: #d1f7ff;
+            --bg-primary: linear-gradient(135deg, var(--darker), var(--dark));
+            --bg-secondary: rgba(0, 0, 20, 0.8);
+            --bg-sidebar: rgba(1,1,43,0.98);
+            --text-primary: var(--light);
+            --text-secondary: #aaa;
+            --border-primary: rgba(255, 42, 109, 0.3);
+            --border-secondary: rgba(255, 42, 109, 0.2);
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #ffffff;
+            --darker: #f8fafc;
+            --light: #1a1a2e;
+            --accent: #334155;
+            --bg-primary: linear-gradient(135deg, #ffffff, #f0f2f5);
+            --bg-secondary: rgba(255, 255, 255, 0.95);
+            --bg-sidebar: rgba(255,255,255,0.97);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --border-primary: rgba(255, 42, 109, 0.25);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--border-primary);
+            border-radius: 30px;
+        }
+        .container { width: 120%; max-width: 1500px; margin: 0 auto; padding: 0 15px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 28px; font-weight: 700; color: #ff2a6d; text-decoration: none; z-index: 1001; }
+        .logo i { color: #05dbea; animation: pulse 2s infinite; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { text-decoration: none; color: var(--text-primary); font-weight: 500; font-size: 16px; transition: all 0.3s ease; position: relative; padding: 5px 0; }
+        .nav-links a:hover { color: var(--secondary); }
+        .search-box { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 30px; padding: 8px 15px; }
+        .search-box input { background: transparent; border: none; color: var(--text-primary); padding: 5px 10px; outline: none; width: 200px; }
+        .search-box button { background: transparent; border: none; color: var(--secondary); cursor: pointer; }
+        .light-mode header { background: rgba(255,255,255,0.95); border-bottom: 2px solid rgba(214,215,219,0.8); }
+        .light-mode .search-box { background: rgba(255,255,255,0.9); border: 1px solid rgba(209,213,219,0.8); }
+
+        /* ── Theme Toggle ── */
+        .theme-toggle {
+            position: fixed; bottom: 12px; right: 50px; z-index: 1000;
+            background: var(--dark); color: var(--light); border: none; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.3rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--secondary); transform: scale(1.08); }
+        .light-mode .theme-toggle { background: rgba(255,255,255,0.9); color: #374151; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed; top: 0; left: -270px; width: 270px; height: 100vh;
+            background: var(--bg-sidebar); color: var(--text-primary);
+            box-shadow: 2px 0 20px var(--shadow-primary); z-index: 2001;
+            transition: left 0.3s cubic-bezier(.77,0,.18,1); display: flex; flex-direction: column;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar-header { display: flex; align-items: center; padding: 25px 20px 15px 20px; border-bottom: 1px solid var(--border-secondary); position: relative; }
+        .profile-pic img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--secondary); margin-right: 10px; }
+        .profile-info h4 { margin: 0 0 5px 6px; font-size: 1.1rem; color: var(--text-primary); font-weight: 600; }
+        .profile-info p { margin: 0 6px; font-size: 0.75rem; color: var(--text-secondary); }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--secondary); font-size: 1.3rem; cursor: pointer; transition: color 0.2s; }
+        .close-btn:hover { color: var(--primary); }
+        .sidebar-menu { list-style: none; padding: 25px 0 0 0; margin: 0; flex: 1; }
+        .sidebar-menu li { margin-bottom: 10px; }
+        .sidebar-menu a { display: flex; align-items: center; padding: 12px 30px; color: var(--text-primary); text-decoration: none; font-size: 1.05rem; transition: background 0.2s, color 0.2s; border-radius: 8px 0 0 8px; font-weight: 500; }
+        .sidebar-menu a i { margin-right: 15px; font-size: 1.1rem; color: var(--secondary); }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--primary); color: #fff; }
+        .sidebar-menu a:hover i, .sidebar-menu a.active i { color: #fff; }
+        .sidebar-toggle-btn { position: fixed; top: 15px; left: 25px; z-index: 2002; background: transparent; color: white; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .sidebar-toggle-btn:hover { background: var(--secondary); transform: scale(1.08); }
+        .sidebar-toggle-btn.hidden { opacity: 0; pointer-events: none; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .light-mode .sidebar { background: rgba(255,255,255,0.97); }
+        .light-mode .sidebar-header { background: rgba(240,240,240,0.84); border-bottom: 1px solid rgba(238,238,238,0.88); }
+        .light-mode .sidebar-menu { background: rgba(240,240,240,0.84); }
+        .light-mode .sidebar-toggle-btn { background: var(--dark); color: #000; box-shadow: 0 4px 16px rgba(255,42,109,0.5); }
+
+        @keyframes pulse { 0%{transform:scaleY(1)} 50%{transform:scaleY(1.1)} 100%{transform:scaleY(1)} }
+
+/* Shared header learning-path dropdown */
+.nav-links .learning-dropdown {
+    position: relative;
+}
+
+.nav-links .learning-drop-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-primary, var(--light));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    transition: color 0.25s ease;
+}
+
+.nav-links .learning-drop-btn:hover {
+    color: var(--secondary);
+}
+
+.nav-links .learning-drop-btn i {
+    font-size: 0.75rem;
+    transition: transform 0.25s ease;
+}
+
+.nav-links .learning-drop-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.nav-links .learning-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    min-width: 190px;
+    list-style: none;
+    display: none;
+    padding: 8px;
+    margin: 0;
+    border-radius: 12px;
+    background: var(--bg-secondary, rgba(0, 0, 20, 0.96));
+    border: 1px solid var(--border-primary, rgba(255, 42, 109, 0.3));
+    box-shadow: 0 16px 32px var(--shadow-primary, rgba(0, 0, 0, 0.28));
+    z-index: 1200;
+}
+
+.nav-links .learning-dropdown-menu.active {
+    display: block;
+}
+
+.nav-links .learning-dropdown-menu li {
+    margin: 0;
+}
+
+.nav-links .learning-dropdown-menu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--text-primary, var(--light));
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.92rem;
+}
+
+.nav-links .learning-dropdown-menu a:hover,
+.nav-links .learning-dropdown-menu a.active {
+    background: var(--bg-card-hover, rgba(255, 255, 255, 0.1));
+    color: var(--secondary);
+}
+
+@media (max-width: 992px) {
+    .nav-links .learning-dropdown,
+    .nav-links .learning-drop-btn {
+        width: 100%;
+    }
+
+    .nav-links .learning-drop-btn {
+        justify-content: flex-start;
+    }
+
+    .nav-links .learning-dropdown-menu {
+        position: static;
+        min-width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+    }
+}
+
+
+
+/* FlameTech responsive device header system */
+header {
+    --ft-header-inline: clamp(14px, 3vw, 34px);
+    --ft-nav-gap: clamp(12px, 1.8vw, 30px);
+    --ft-logo-size: clamp(1.35rem, 1.65vw, 1.75rem);
+    --ft-link-size: clamp(0.88rem, 0.95vw, 1rem);
+}
+
+header .container {
+    width: 100%;
+    max-width: none;
+    padding-left: var(--ft-header-inline);
+    padding-right: var(--ft-header-inline);
+}
+
+header nav,
+header .container > nav {
+    width: 100%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    gap: var(--ft-nav-gap);
+}
+
+header .logo {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: var(--ft-logo-size);
+}
+
+header .nav-links {
+    align-items: center;
+    gap: var(--ft-nav-gap);
+}
+
+header .nav-links li {
+    margin-left: 0;
+}
+
+header .nav-links a,
+header .nav-links .learning-drop-btn {
+    font-size: var(--ft-link-size);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+header .search-box input {
+    width: clamp(150px, 14vw, 240px);
+}
+
+@media (min-width: 1200px) {
+    header {
+        --ft-header-inline: clamp(22px, 3vw, 54px);
+        --ft-nav-gap: 28px;
+        --ft-logo-size: clamp(1.45rem, 1.55vw, 1.78rem);
+        --ft-link-size: 0.95rem;
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+    }
+
+    header nav,
+    header .container > nav {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) auto minmax(180px, 1fr);
+        align-items: center;
+        min-height: 54px;
+        padding-left: var(--ft-header-inline);
+        padding-right: var(--ft-header-inline);
+    }
+
+    header .logo {
+        justify-self: center;
+    }
+
+    header .nav-links {
+        display: flex;
+        justify-self: center;
+        justify-content: center;
+        grid-column: 2;
+    }
+
+    header .search-box {
+        display: none;
+    }
+
+    header .nav-actions,
+    header .theme-toggle {
+        justify-self: end;
+    }
+
+    header .nav-actions {
+        grid-column: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    header > nav > .theme-toggle,
+    header .container > nav > .theme-toggle {
+        grid-column: 3;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    header {
+        --ft-header-inline: clamp(14px, 2.4vw, 26px);
+        --ft-nav-gap: clamp(9px, 1.15vw, 18px);
+        --ft-logo-size: clamp(1.25rem, 1.55vw, 1.5rem);
+        --ft-link-size: clamp(0.82rem, 0.95vw, 0.94rem);
+    }
+
+    header nav,
+    header .container > nav {
+        min-height: 48px;
+    }
+
+    header .search-box {
+        padding: 7px 12px;
+    }
+
+    header .search-box input {
+        width: clamp(120px, 11vw, 180px);
+    }
+}
+
+@media (max-width: 900px) {
+    header .search-box {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        --ft-header-inline: 14px;
+        border-radius: 0 0 22px 22px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    header nav,
+    header .container > nav {
+        position: relative;
+        width: 100%;
+        min-height: 46px;
+        padding-left: 0;
+        padding-right: 0;
+        justify-content: space-between;
+    }
+
+    header .logo {
+        font-size: clamp(1.18rem, 6vw, 1.45rem);
+        min-width: 0;
+    }
+
+    header .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        z-index: 1600;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        border-radius: 0 0 18px 18px;
+        background: var(--bg-secondary, rgba(0, 0, 20, 0.98));
+        border: 1px solid var(--border-primary, rgba(255, 42, 109, 0.28));
+        box-shadow: 0 18px 34px var(--shadow-primary, rgba(0, 0, 0, 0.32));
+    }
+
+    .light-mode header .nav-links {
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    header .nav-links.open,
+    header .nav-links.active {
+        display: flex;
+    }
+
+    header .nav-links li {
+        width: 100%;
+        margin: 0;
+    }
+
+    header .nav-links a,
+    header .nav-links .learning-drop-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 8px;
+        white-space: normal;
+        text-align: left;
+    }
+
+    header .nav-links a:hover,
+    header .nav-links .learning-drop-btn:hover {
+        background: var(--bg-card-hover, rgba(255, 255, 255, 0.1));
+    }
+
+    header .nav-links .learning-dropdown-menu {
+        position: static;
+        min-width: 100%;
+        margin-top: 6px;
+        box-shadow: none;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+    }
+
+    header .theme-toggle {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        --ft-header-inline: 10px;
+    }
+
+    header .logo {
+        max-width: calc(100vw - 128px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    header .nav-links {
+        top: calc(100% + 10px);
+        padding: 12px;
+    }
+
+    header .nav-links a,
+    header .nav-links .learning-drop-btn {
+        font-size: 0.95rem;
+        padding: 11px 10px;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger,
+    header .theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+
+/* FlameTech shared layer system */
+:root {
+    --ft-layer-page: 1;
+    --ft-layer-overlay: 2400;
+    --ft-layer-sidebar: 2600;
+    --ft-layer-header: 3200;
+    --ft-layer-header-menu: 3400;
+    --ft-layer-modal: 5000;
+}
+
+body > header,
+header {
+    z-index: var(--ft-layer-header) !important;
+    isolation: isolate;
+}
+
+header nav,
+header .container,
+header .container > nav {
+    position: relative;
+    z-index: 1;
+}
+
+header .nav-links,
+header .nav-links.active,
+header .nav-links.open,
+header .learning-dropdown,
+header .learning-dropdown-menu,
+header .dropdown-menu {
+    z-index: var(--ft-layer-header-menu) !important;
+}
+
+header .theme-toggle,
+header .nav-actions,
+header .nav-hamburger,
+header .mobile-toggle,
+header .hamburger {
+    position: relative;
+    z-index: calc(var(--ft-layer-header-menu) + 1) !important;
+}
+
+body > .sidebar,
+body > #sidebar,
+.page-layout > .sidebar,
+.sidebar:not(header .sidebar),
+#sidebar:not(header #sidebar) {
+    z-index: var(--ft-layer-sidebar) !important;
+}
+
+body > .sidebar-toggle,
+body > .sidebar-toggle-btn,
+.sidebar-toggle:not(header .sidebar-toggle),
+.sidebar-toggle-btn:not(header .sidebar-toggle-btn) {
+    z-index: calc(var(--ft-layer-sidebar) + 1) !important;
+}
+
+body > .overlay,
+body > .sidebar-overlay,
+.overlay:not(header .overlay),
+.sidebar-overlay:not(header .sidebar-overlay) {
+    z-index: var(--ft-layer-overlay) !important;
+}
+
+.modal,
+#yt-search-modal-overlay {
+    z-index: var(--ft-layer-modal) !important;
+}
+
+
+    .nav-links a:focus-visible,.learning-drop-btn:focus-visible{outline:2px solid var(--secondary);outline-offset:4px}
+    .learning-dropdown-menu a{min-height:40px;display:flex;align-items:center;gap:8px}
+    .nav-links > li > a[href="AI.html"]{min-height:40px;display:inline-flex;align-items:center}
+</style>
+<style id="flametech-music-css">
+
+/* ═══════════════════════════════════════════════════════════════
+   FlameTech Music — playlist page redesign
+   Colors come straight from the shared FlameTech theme files:
+   dark  = emerald #10b981 / teal #00a884 on slate #0f172a / #1e293b
+   light = matcha #5f8f3f / teal #0f766e on white / #f7fbef
+   ═══════════════════════════════════════════════════════════════ */
+body { overflow: hidden; }
+
+.mu {
+    --mu-top: 92px; --mu-bot: 0px; --ph: 96px; --rail-w: 76px;
+    --mu-panel: rgba(15, 23, 42, 0.74);
+    --mu-panel-solid: #111a2e;
+    --mu-card: #1e293b;
+    --mu-card-2: #26344a;
+    --mu-field: rgba(30, 41, 59, 0.85);
+    --mu-hover: rgba(16, 185, 129, 0.1);
+    --mu-line: rgba(16, 185, 129, 0.2);
+    --mu-line-soft: rgba(148, 163, 184, 0.14);
+    --mu-track: rgba(148, 163, 184, 0.28);
+    --mu-ac: #10b981; --mu-ac2: #34d399; --mu-teal: #00a884;
+    --mu-on-ac: #04261b;
+    --mu-tx: #e2e8f0; --mu-tx2: #94a3b8; --mu-tx3: #64748b;
+    --mu-danger: #f87171;
+    --mu-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+
+    position: fixed; left: 0; right: 0; top: var(--mu-top); bottom: var(--mu-bot);
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "rail main" "player player" "bnav bnav";
+    gap: 12px; padding: 10px 14px 14px;
+    color: var(--mu-tx);
+    transition: grid-template-columns .25s ease;
+}
+.mu[data-rail="open"] { --rail-w: 264px; }
+body.light-mode .mu {
+    --mu-panel: rgba(255, 255, 255, 0.8);
+    --mu-panel-solid: #ffffff;
+    --mu-card: #ffffff;
+    --mu-card-2: #eef6e6;
+    --mu-field: rgba(255, 255, 255, 0.95);
+    --mu-hover: rgba(95, 143, 63, 0.11);
+    --mu-line: rgba(95, 143, 63, 0.26);
+    --mu-line-soft: rgba(16, 24, 40, 0.1);
+    --mu-track: rgba(16, 24, 40, 0.16);
+    --mu-ac: #5f8f3f; --mu-ac2: #3f6f2a; --mu-teal: #0f766e;
+    --mu-on-ac: #ffffff;
+    --mu-tx: #101828; --mu-tx2: #526071; --mu-tx3: #8592a3;
+    --mu-danger: #b91c1c;
+    --mu-shadow: 0 10px 28px rgba(16, 24, 40, 0.09);
+}
+.mu button { font: inherit; color: inherit; }
+.mu [hidden] { display: none !important; }
+.mu img { display: block; }
+.mu :focus-visible { outline: 2px solid var(--mu-ac2); outline-offset: 2px; }
+.mu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.mu-rail, .mu-main, .mu-player {
+    background: var(--mu-panel);
+    border: 1px solid var(--mu-line);
+    border-radius: 20px;
+    box-shadow: var(--mu-shadow);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+
+/* ── Rail ── */
+.mu-rail { grid-area: rail; z-index: 6; display: flex; flex-direction: column; gap: 3px; padding: 12px 10px; min-height: 0; }
+.mu-rail-top { display: flex; align-items: center; gap: 12px; padding: 0 4px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--mu-line-soft); }
+.mu-brand { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 15px; font-size: 18px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); color: var(--mu-on-ac); transition: filter .15s, transform .15s; }
+.mu-brand:hover { filter: brightness(1.1); }
+.mu-brand-name { font-weight: 800; font-size: 15px; letter-spacing: -.01em; line-height: 1.15; white-space: nowrap; }
+.mu-brand-name small { display: block; font-size: 11px; font-weight: 600; color: var(--mu-tx2); letter-spacing: 0; }
+.mu-nav { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; height: 42px; padding: 0 14px;
+    border-radius: 14px; border: 1px solid transparent; background: none; color: var(--mu-tx2); cursor: pointer;
+    font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+.mu-nav i { width: 20px; text-align: center; font-size: 17px; flex: none; }
+.mu-nav:hover { background: var(--mu-hover); color: var(--mu-tx); }
+.mu-nav.is-active { background: var(--mu-hover); color: var(--mu-ac2); border-color: var(--mu-line); box-shadow: inset 3px 0 0 var(--mu-ac); }
+.mu-tip { position: absolute; left: calc(100% + 14px); top: 50%; transform: translate(-4px, -50%); padding: 6px 10px; border-radius: 9px;
+    background: var(--mu-card); border: 1px solid var(--mu-line); color: var(--mu-tx); font-size: 12px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; white-space: nowrap; z-index: 60; box-shadow: var(--mu-shadow); }
+.mu:not([data-rail="open"]) .mu-nav:hover .mu-tip, .mu:not([data-rail="open"]) .mu-brand:hover .mu-tip,
+.mu:not([data-rail="open"]) .mu-nav:focus-visible .mu-tip, .mu:not([data-rail="open"]) .mu-brand:focus-visible .mu-tip { opacity: 1; transform: translate(0, -50%); }
+.mu-rail-sec { margin: 10px 6px 2px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--mu-tx3); }
+.mu-rail-pl { flex: 1 1 auto; min-height: 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; scrollbar-color: var(--mu-line) transparent; }
+.mu-pl-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; border-radius: 12px; border: 1px solid transparent;
+    background: none; cursor: pointer; text-align: left; color: var(--mu-tx2); }
+.mu-pl-item:hover { background: var(--mu-hover); color: var(--mu-tx); }
+.mu-pl-item.is-active { background: var(--mu-hover); border-color: var(--mu-line); color: var(--mu-ac2); }
+.mu-pl-item .mu-cover { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+.mu-pl-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; }
+.mu-rail-foot { display: flex; flex-direction: column; gap: 3px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--mu-line-soft); }
+.mu-avatar { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 14px;
+    background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); color: var(--mu-on-ac); }
+.mu-nav .mu-avatar { margin: 0 -5px; }
+.mu:not([data-rail="open"]) .mu-lbl,
+.mu:not([data-rail="open"]) .mu-rail-pl,
+.mu:not([data-rail="open"]) .mu-brand-name { display: none; }
+.mu:not([data-rail="open"]) .mu-rail-top { justify-content: center; }
+.mu:not([data-rail="open"]) .mu-nav { justify-content: center; padding: 0; }
+.mu:not([data-rail="open"]) .mu-rail-sec { height: 1px; margin: 8px 12px; background: var(--mu-line-soft); }
+.mu:not([data-rail="open"]) .mu-rail-sec.pl-sec { display: none; }
+.mu-rail-spacer { flex: 1; min-height: 0; }
+.mu[data-rail="open"] .mu-rail-spacer { display: none; }
+.mu[data-rail="open"] .mu-nav-new { height: 38px; }
+
+/* ── Icon buttons ── */
+.mu-ic { width: 38px; height: 38px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; border: 0;
+    background: none; color: var(--mu-tx2); cursor: pointer; font-size: 16px; transition: background .15s, color .15s, transform .15s; }
+.mu-ic:hover { background: var(--mu-hover); color: var(--mu-tx); }
+.mu-ic.is-on { color: var(--mu-ac2); }
+.mu-ic.is-liked { color: var(--mu-ac); }
+.mu-ic:disabled { opacity: .35; cursor: default; background: none; }
+.mu-ic.bordered { border: 1px solid var(--mu-line); background: var(--mu-field); }
+.mu-badge { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; font-size: 10px; font-weight: 800;
+    display: grid; place-items: center; background: var(--mu-ac); color: var(--mu-on-ac); }
+
+/* ── Import playlist button ── */
+.mu-imp { height: 38px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: none; white-space: nowrap;
+    font-size: 13px; font-weight: 700; background: var(--mu-field); color: var(--mu-tx); border: 1px solid var(--mu-line); transition: all .15s; }
+.mu-imp:hover { border-color: var(--mu-ac); background: var(--mu-hover); }
+.mu-imp i { font-size: 17px; color: var(--mu-ac2); }
+
+/* ── Main ── */
+.mu-main { grid-area: main; display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
+.mu-top { display: flex; align-items: center; gap: 10px; padding: 14px 20px; flex: none; border-bottom: 1px solid var(--mu-line-soft); }
+.mu-search { position: relative; flex: 1; max-width: 560px; }
+.mu-search > i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--mu-tx2); font-size: 14px; pointer-events: none; }
+.mu .mu-search input { width: 100%; height: 42px; padding: 0 42px 0 40px; border-radius: 999px; font-size: 14px; outline: none;
+    background: var(--mu-field) !important; border: 1px solid var(--mu-line-soft) !important; color: var(--mu-tx) !important; transition: border-color .15s, box-shadow .15s; }
+.mu .mu-search input::placeholder { color: var(--mu-tx3) !important; }
+.mu .mu-search input:focus { border-color: var(--mu-ac) !important; box-shadow: 0 0 0 3px var(--mu-hover); }
+.mu-search .mu-ic { position: absolute; right: 3px; top: 3px; width: 36px; height: 36px; }
+.mu-top-spacer { flex: 1; }
+.mu-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 24px 26px 32px; scrollbar-width: thin; scrollbar-color: var(--mu-line) transparent; scroll-behavior: smooth; }
+.mu-view { animation: muIn .28s ease both; }
+@keyframes muIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.mu-h1 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin: 0; }
+.mu-h1 em { font-style: normal; color: var(--mu-ac2); }
+.mu-sub { margin-top: 6px; font-size: 13px; color: var(--mu-tx2); line-height: 1.5; }
+.mu-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 34px 0 14px; }
+.mu-sec h2 { font-size: 18px; font-weight: 800; letter-spacing: -.015em; margin: 0; }
+.mu-link { background: none; border: 0; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--mu-tx2); letter-spacing: .02em; }
+.mu-link:hover { color: var(--mu-ac2); text-decoration: underline; }
+
+.mu-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.mu-chip { height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--mu-line-soft); background: var(--mu-field); color: var(--mu-tx2);
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+.mu-chip:hover { color: var(--mu-tx); border-color: var(--mu-line); }
+.mu-chip.is-active { background: var(--mu-ac); border-color: var(--mu-ac); color: var(--mu-on-ac); }
+
+/* ── Covers ── */
+.mu-cover { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); display: grid; place-items: center; color: var(--mu-on-ac); }
+.mu-cover.grid4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--mu-card-2); }
+.mu-cover img { width: 100%; height: 100%; object-fit: cover; }
+.mu-cover i { font-size: 1.3em; }
+.mu-cover.sm i { font-size: 14px; }
+
+/* ── Quick tiles (home) ── */
+.mu-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+.mu-tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 0; height: 68px; border-radius: 14px; overflow: hidden; cursor: pointer;
+    background: var(--mu-card); border: 1px solid var(--mu-line-soft); text-align: left; transition: border-color .15s, background .15s, transform .15s; }
+.mu-tile:hover { border-color: var(--mu-line); background: var(--mu-card-2); transform: translateY(-1px); }
+.mu-tile .mu-cover { width: 66px; height: 66px; flex: none; font-size: 22px; }
+.mu-tile-t { min-width: 0; flex: 1; }
+.mu-tile-t b { display: block; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-tile-t span { display: block; font-size: 12px; color: var(--mu-tx2); margin-top: 3px; }
+.mu-tile .mu-fab { opacity: 0; transform: translateY(4px); }
+.mu-tile:hover .mu-fab, .mu-tile:focus-within .mu-fab { opacity: 1; transform: none; }
+
+.mu-fab { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; font-size: 14px;
+    background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); color: var(--mu-on-ac); box-shadow: 0 8px 18px rgba(0, 0, 0, .3); transition: opacity .18s, transform .18s; }
+.mu-fab:hover { transform: scale(1.07) !important; }
+.mu-fab i { margin-left: 2px; }
+.mu-fab.is-playing i { margin-left: 0; }
+
+/* ── Cards ── */
+.mu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 20px 18px; }
+.mu-card { position: relative; padding: 12px; border-radius: 16px; background: transparent; border: 1px solid transparent; cursor: pointer; transition: background .18s, border-color .18s; min-width: 0; text-align: left; }
+.mu-card:hover, .mu-card:focus-within { background: var(--mu-card); border-color: var(--mu-line-soft); }
+.mu-card-art { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+.mu-card-art > img, .mu-card-art > .mu-cover { width: 100%; height: 100%; transition: transform .35s ease; }
+.mu-card-art > .mu-cover { font-size: 38px; }
+.mu-card:hover .mu-card-art > img, .mu-card:hover .mu-card-art > .mu-cover { transform: scale(1.05); }
+.mu-card .mu-fab { position: absolute; right: 10px; bottom: 10px; opacity: 0; transform: translateY(8px); }
+.mu-card:hover .mu-fab, .mu-card:focus-within .mu-fab, .mu-card.is-current .mu-fab { opacity: 1; transform: none; }
+.mu-card-more { position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+    background: rgba(2, 6, 23, .62); color: #fff; font-size: 14px; opacity: 0; transition: opacity .18s; }
+.mu-card:hover .mu-card-more, .mu-card:focus-within .mu-card-more { opacity: 1; }
+.mu-card-t { margin-top: 12px; font-size: 14px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mu-card-s { margin-top: 4px; font-size: 12px; color: var(--mu-tx2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-card.is-current .mu-card-t { color: var(--mu-ac2); }
+.mu-hrow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(172px, 190px); gap: 14px; overflow-x: auto; padding-bottom: 8px; margin: 0 -6px; padding-inline: 6px; scrollbar-width: thin; scrollbar-color: var(--mu-line) transparent; }
+.mu-in-lib { position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--mu-ac); color: var(--mu-on-ac); }
+
+/* ── Detail header ── */
+.mu-hero { display: flex; align-items: flex-end; gap: 26px; padding: 26px; margin: -24px -26px 8px; border-radius: 20px 20px 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--mu-ac) 26%, transparent), transparent); }
+.mu-hero .mu-cover { width: clamp(120px, 15vw, 210px); aspect-ratio: 1; border-radius: 16px; flex: none; font-size: 56px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.mu-hero-t { min-width: 0; }
+.mu-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mu-ac2); }
+.mu-hero h1 { font-size: clamp(26px, 4vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 8px 0 10px; overflow-wrap: anywhere; }
+.mu-meta { font-size: 13px; color: var(--mu-tx2); line-height: 1.6; }
+.mu-actions { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; flex-wrap: wrap; }
+.mu-btn { height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--mu-line); background: var(--mu-field); color: var(--mu-tx); display: inline-flex; align-items: center; gap: 9px;
+    font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; }
+.mu-btn:hover { border-color: var(--mu-ac); background: var(--mu-hover); }
+.mu-btn.primary { background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); border-color: transparent; color: var(--mu-on-ac); }
+.mu-btn.primary:hover { filter: brightness(1.08); }
+.mu-btn.danger { color: var(--mu-danger); }
+.mu-btn:disabled { opacity: .4; cursor: default; }
+
+/* ── Track list ── */
+.mu-rowh, .mu-row { display: grid; grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) 64px 38px 38px; align-items: center; gap: 12px; padding: 0 10px; }
+.mu-rowh { height: 36px; margin-top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mu-tx3); border-bottom: 1px solid var(--mu-line-soft); }
+.mu-row { height: 58px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; transition: background .12s; }
+.mu-row:hover, .mu-row:focus-visible { background: var(--mu-hover); }
+.mu-row.is-current { background: var(--mu-hover); border-color: var(--mu-line); }
+.mu-num { position: relative; width: 28px; text-align: center; font-size: 13px; color: var(--mu-tx2); font-variant-numeric: tabular-nums; }
+.mu-num .pl { display: none; color: var(--mu-tx); }
+.mu-row:hover .mu-num .n, .mu-row:focus-visible .mu-num .n { display: none; }
+.mu-row:hover .mu-num .pl, .mu-row:focus-visible .mu-num .pl { display: inline; }
+.mu-bars { display: none; height: 16px; gap: 2px; align-items: flex-end; justify-content: center; }
+.mu-bars i { width: 3px; border-radius: 2px; background: var(--mu-ac); height: 6px; }
+.mu-row.is-current .mu-num .n, .mu-row.is-current .mu-num .pl { display: none !important; }
+.mu-row.is-current .mu-bars { display: inline-flex; }
+.mu-row.is-current.is-playing .mu-bars i:nth-child(1) { animation: muBar 0.9s ease-in-out infinite; }
+.mu-row.is-current.is-playing .mu-bars i:nth-child(2) { animation: muBar 0.9s ease-in-out infinite .2s; }
+.mu-row.is-current.is-playing .mu-bars i:nth-child(3) { animation: muBar 0.9s ease-in-out infinite .35s; }
+.mu-row.is-current:not(.is-playing) .mu-bars i { height: 10px; }
+@keyframes muBar { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+.mu-rt { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mu-rt img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; flex: none; background: var(--mu-card-2); }
+.mu-rt div { min-width: 0; }
+.mu-rt .t { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-rt .a { display: none; font-size: 12px; color: var(--mu-tx2); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-row.is-current .mu-rt .t { color: var(--mu-ac2); }
+.mu-rc { font-size: 13px; color: var(--mu-tx2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-rc button { background: none; border: 0; cursor: pointer; color: inherit; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.mu-rc button:hover { color: var(--mu-ac2); text-decoration: underline; }
+.mu-rd { text-align: right; font-size: 13px; color: var(--mu-tx2); font-variant-numeric: tabular-nums; }
+.mu-row .mu-ic { width: 34px; height: 34px; font-size: 15px; }
+.mu-row .mu-ic.more { opacity: 0; }
+.mu-row:hover .mu-ic.more, .mu-row:focus-within .mu-ic.more, .mu-row .mu-ic.more:focus-visible { opacity: 1; }
+.mu-row .mu-ic.like:not(.is-liked) { opacity: 0; }
+.mu-row:hover .mu-ic.like, .mu-row:focus-within .mu-ic.like { opacity: 1; }
+.mu-row.yt { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 64px auto; }
+
+/* ── States ── */
+.mu-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 60px 20px; color: var(--mu-tx2); }
+.mu-empty .big { width: 84px; height: 84px; border-radius: 26px; display: grid; place-items: center; font-size: 34px; background: var(--mu-hover); color: var(--mu-ac2); border: 1px solid var(--mu-line); }
+.mu-empty b { font-size: 18px; color: var(--mu-tx); }
+.mu-empty span { font-size: 13px; max-width: 420px; line-height: 1.6; }
+.mu-note { margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.55; background: var(--mu-hover); border: 1px solid var(--mu-line); color: var(--mu-tx2); }
+.mu-note.err { border-color: color-mix(in srgb, var(--mu-danger) 45%, transparent); color: var(--mu-danger); background: color-mix(in srgb, var(--mu-danger) 10%, transparent); }
+.mu-skel { border-radius: 16px; aspect-ratio: .86; background: linear-gradient(100deg, var(--mu-card) 30%, var(--mu-card-2) 50%, var(--mu-card) 70%); background-size: 220% 100%; animation: muSkel 1.3s linear infinite; }
+@keyframes muSkel { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+
+/* ── Player ── */
+.mu-player { grid-area: player; position: relative; z-index: 8; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 620px) minmax(0, 1fr); align-items: center; gap: 18px; padding: 12px 20px; }
+.mu-p-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mu-p-art { width: 58px; height: 58px; border-radius: 12px; flex: none; overflow: hidden; border: 0; padding: 0; cursor: pointer; background: var(--mu-card-2); display: grid; place-items: center; color: var(--mu-tx3); font-size: 20px; }
+.mu-p-art img { width: 100%; height: 100%; object-fit: cover; }
+.mu-p-info { min-width: 0; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.mu-p-title { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-p-ch { font-size: 12px; color: var(--mu-tx2); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-p-center { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.mu-p-btns { display: flex; align-items: center; gap: 8px; }
+.mu-play { width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 17px;
+    background: linear-gradient(135deg, var(--mu-ac), var(--mu-teal)); color: var(--mu-on-ac); box-shadow: 0 6px 18px color-mix(in srgb, var(--mu-ac) 40%, transparent); transition: transform .15s, filter .15s; }
+.mu-play:hover { transform: scale(1.06); filter: brightness(1.08); }
+.mu-play i { margin-left: 2px; }
+.mu-play.is-playing i { margin-left: 0; }
+.mu-seek { display: flex; align-items: center; gap: 10px; width: 100%; }
+.mu-time { min-width: 38px; font-size: 11px; color: var(--mu-tx2); font-variant-numeric: tabular-nums; }
+.mu-time.r { text-align: right; }
+.mu .mu-range { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 18px; margin: 0; padding: 0; cursor: pointer; --pct: 0%;
+    background: transparent !important; border: 0 !important; outline-offset: 2px; }
+.mu .mu-range::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--mu-ac) var(--pct), var(--mu-track) var(--pct)); }
+.mu .mu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--mu-tx); border: 0; opacity: 0; transition: opacity .15s; }
+.mu .mu-range:hover::-webkit-slider-thumb, .mu .mu-range:focus-visible::-webkit-slider-thumb, .mu-seek.dragging .mu-range::-webkit-slider-thumb { opacity: 1; }
+.mu .mu-range::-moz-range-track { height: 4px; border-radius: 99px; background: var(--mu-track); }
+.mu .mu-range::-moz-range-progress { height: 4px; border-radius: 99px; background: var(--mu-ac); }
+.mu .mu-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--mu-tx); border: 0; }
+.mu-p-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+.mu-vol { width: 96px; flex: none; }
+.mu-p-mini { display: none; }
+.mu-p-prog { display: none; }
+
+/* ── Queue ── */
+.mu-queue { position: absolute; z-index: 20; top: 10px; right: 14px; bottom: calc(var(--ph) + 24px); width: min(390px, calc(100% - 28px)); display: flex; flex-direction: column;
+    background: var(--mu-panel-solid); border: 1px solid var(--mu-line); border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    transform: translateX(calc(100% + 40px)); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s; }
+.mu-queue.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.mu-q-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; border-bottom: 1px solid var(--mu-line-soft); }
+.mu-q-head h2 { font-size: 17px; font-weight: 800; margin: 0; }
+.mu-q-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 16px; scrollbar-width: thin; scrollbar-color: var(--mu-line) transparent; }
+.mu-q-label { display: flex; align-items: center; justify-content: space-between; margin: 14px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mu-tx3); }
+.mu-q-item { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px; cursor: pointer; }
+.mu-q-item:hover { background: var(--mu-hover); }
+.mu-q-item img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; }
+.mu-q-item div { min-width: 0; flex: 1; }
+.mu-q-item .t { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-q-item .a { font-size: 11.5px; color: var(--mu-tx2); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-q-item.now .t { color: var(--mu-ac2); }
+.mu-q-item .mu-ic { width: 30px; height: 30px; font-size: 13px; }
+
+/* ── Now playing sheet ── */
+.mu-now { position: absolute; inset: 0; z-index: 30; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 24px 34px;
+    background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--mu-ac) 30%, transparent), transparent 62%), var(--mu-panel-solid); overflow-y: auto; }
+.mu-now.open { display: flex; animation: muIn .28s ease both; }
+.mu-now-close { position: absolute; top: 16px; left: 18px; }
+.mu-now-q { position: absolute; top: 16px; right: 18px; }
+.mu-now-art { width: min(52vh, 440px, 78vw); aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: 0 26px 70px rgba(0, 0, 0, .5); background: var(--mu-card-2); display: grid; place-items: center; font-size: 60px; color: var(--mu-tx3); }
+.mu-now-art img { width: 100%; height: 100%; object-fit: cover; }
+.mu-now-info { width: min(560px, 100%); display: flex; align-items: center; gap: 14px; }
+.mu-now-info > div { flex: 1; min-width: 0; }
+.mu-now-info .t { font-size: clamp(18px, 2.4vw, 26px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mu-now-info .a { font-size: 14px; color: var(--mu-tx2); margin-top: 4px; }
+.mu-now .mu-seek { width: min(560px, 100%); }
+.mu-now .mu-p-btns { gap: 14px; }
+.mu-now .mu-play { width: 64px; height: 64px; font-size: 24px; }
+
+/* ── Menu / dialog / toast ── */
+.mu-menu { position: fixed; z-index: 5200; min-width: 230px; max-width: min(310px, 92vw); max-height: 70vh; overflow-y: auto; padding: 6px; border-radius: 14px; display: none;
+    background: var(--mu-card); border: 1px solid var(--mu-line); box-shadow: 0 20px 48px rgba(0, 0, 0, .45); }
+.mu-menu.open { display: block; animation: muIn .15s ease both; }
+.mu-mi { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 9px; border: 0; background: none; cursor: pointer; text-align: left; font-size: 13px; font-weight: 600; color: var(--mu-tx); }
+.mu-mi i { width: 16px; text-align: center; color: var(--mu-tx2); font-size: 13px; }
+.mu-mi:hover, .mu-mi:focus-visible { background: var(--mu-hover); outline: none; }
+.mu-mi:hover i { color: var(--mu-ac2); }
+.mu-mi.danger, .mu-mi.danger i { color: var(--mu-danger); }
+.mu-mi span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-msep { height: 1px; margin: 5px 4px; background: var(--mu-line-soft); }
+.mu-mhead { padding: 8px 12px 6px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mu-tx3); }
+.mu-dlg-bg { position: fixed; inset: 0; z-index: 5300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 23, .62); }
+.mu-dlg-bg.open { display: flex; }
+.mu-dlg { width: 100%; max-width: 420px; padding: 24px; border-radius: 20px; background: var(--mu-panel-solid); border: 1px solid var(--mu-line); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); animation: muIn .2s ease both; }
+.mu-dlg h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+.mu-dlg .mu-sub { margin: 0 0 16px; }
+.mu-dlg .fld { display: block; margin-bottom: 14px; font-size: 12px; font-weight: 700; color: var(--mu-tx2); }
+.mu .mu-dlg input, .mu .mu-dlg textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none; resize: none;
+    background: var(--mu-field) !important; border: 1px solid var(--mu-line-soft) !important; color: var(--mu-tx) !important; }
+.mu .mu-dlg input:focus, .mu .mu-dlg textarea:focus { border-color: var(--mu-ac) !important; }
+.mu-dlg-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.mu-toast { position: fixed; left: 50%; bottom: calc(var(--mu-bot) + var(--ph) + 34px); z-index: 5400; transform: translate(-50%, 12px); max-width: min(560px, 90vw); padding: 11px 18px; border-radius: 12px;
+    background: var(--mu-card); border: 1px solid var(--mu-line); box-shadow: var(--mu-shadow); font-size: 13px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.mu-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Bottom nav (phones) ── */
+.mu-bnav { grid-area: bnav; display: none; }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+    .mu, .mu[data-rail="open"] { --rail-w: 76px; }
+    .mu[data-rail="open"] .mu-lbl, .mu[data-rail="open"] .mu-rail-pl, .mu[data-rail="open"] .mu-brand-name { display: none; }
+    .mu[data-rail="open"] .mu-nav { justify-content: center; padding: 0; }
+    .mu[data-rail="open"] .mu-rail-top { justify-content: center; }
+    .mu .mu-rail-toggle-wrap { display: none; }
+    .mu-vol { display: none; }
+    .mu-player { grid-template-columns: minmax(0, 1fr) minmax(260px, 460px) auto; }
+}
+@media (max-width: 900px) {
+    .mu-rowh, .mu-row { grid-template-columns: 38px minmax(0, 1fr) 56px 36px 36px; gap: 8px; }
+    .mu-rowh .c-ch, .mu-row .mu-rc { display: none; }
+    .mu-rt .a { display: block; }
+    .mu-row.yt { grid-template-columns: minmax(0, 1fr) 56px auto; }
+    .mu-row.yt .mu-rc { display: none; }
+}
+@media (max-width: 768px) {
+    .mu { --ph: 66px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "player" "bnav"; gap: 8px; padding: 8px 8px 8px; }
+    .mu, .mu[data-rail="open"] { --rail-w: 0px; }
+    .mu-rail { display: none; }
+    .mu-top { padding: 10px 12px; }
+    .mu-top-spacer { display: none; }
+    .mu-sp { width: 38px; padding: 0; justify-content: center; }
+    .mu-sp span { display: none; }
+    .mu-search { max-width: none; }
+    .mu-p-left > [data-act="like-now"] { display: none; }
+    .mu-scroll { padding: 18px 14px 24px; }
+    .mu-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 14px; margin: -18px -14px 6px; }
+    .mu-hero .mu-cover { width: 150px; }
+    .mu-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 14px 10px; }
+    .mu-card { padding: 8px; }
+    .mu-card .mu-fab, .mu-card .mu-card-more, .mu-tile .mu-fab { opacity: 1; transform: none; }
+    .mu-card .mu-fab { width: 36px; height: 36px; }
+    .mu-row .mu-ic.more, .mu-row .mu-ic.like { opacity: 1 !important; }
+    .mu-quick { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mu-tile { height: 56px; gap: 10px; }
+    .mu-tile .mu-cover { width: 54px; height: 54px; font-size: 18px; }
+    .mu-tile .mu-fab { display: none; }
+    .mu-tile-t span { display: none; }
+    .mu-player { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; gap: 10px; cursor: pointer; overflow: hidden; }
+    .mu-p-art { width: 46px; height: 46px; border-radius: 10px; }
+    .mu-p-center, .mu-p-right { display: none; }
+    .mu-p-mini { display: flex; align-items: center; gap: 2px; }
+    .mu-p-mini .mu-ic { width: 42px; height: 42px; font-size: 18px; }
+    .mu-p-prog { display: block; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--mu-ac) var(--pct, 0%), var(--mu-track) var(--pct, 0%)); }
+    .mu-queue { top: 0; right: 0; bottom: 0; left: 0; width: auto; border-radius: 20px; z-index: 40; }
+    .mu-now { gap: 16px; padding: 64px 20px 28px; z-index: 40; }
+    .mu-now-art { width: min(74vw, 46vh); }
+    .mu-bnav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 18px; background: var(--mu-panel); border: 1px solid var(--mu-line); }
+    .mu-bnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 50px; border-radius: 13px; border: 0; background: none; cursor: pointer; color: var(--mu-tx2); font-size: 11px; font-weight: 700; }
+    .mu-bnav button i { font-size: 17px; }
+    .mu-bnav button.is-active { color: var(--mu-ac2); background: var(--mu-hover); }
+    .mu-toast { bottom: calc(var(--mu-bot) + var(--ph) + 80px); }
+}
+@media (max-width: 480px) {
+    .mu-top .mu-ic.hist { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mu *, .mu-queue, .mu-now { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="Flametech.html" class="logo">
+                    <i class="fas fa-laptop-code"></i> FlameTech
+                </a>
+
+                <div id="sidebar" class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="profile-pic">
+                            <span id="profilePicIcon" style="display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                                <i class="fa-regular fa-circle-user" style="font-size:3rem;"></i>
+                            </span>
+                            <img id="profilePicImg" alt="User Profile" style="display:none;cursor:pointer;">
+                            <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+                        </div>
+                        <div class="profile-info">
+                            <h4 id="userNameDisplay">Guest</h4>
+                            <p id="userEmailDisplay">Click to login</p>
+                        </div>
+                        <button id="closeSidebar" class="close-btn"><i class="fas fa-times"></i></button>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="g.html"><i class="fas fa-flag"></i> Set Goal</a></li>
+                        <li><a href="#" id="timerLink"><i class="fas fa-clock"></i> Set Timer</a></li>
+                        <li><a href="goal.html"><i class="fas fa-layer-group"></i> Short-Cut</a></li>
+                        <li><a href="codejourney.html"><i class="fas fa-code"></i> CodeJourney</a></li>
+                        <li><a href="playlist.html" class="active"><i class="fas fa-music"></i> Playlist</a></li>
+                        <li><a href="hj.html"><i class="fas fa-book-open"></i> Recommend For Dev</a></li>
+                        <li><a href="l-r.html"><i class="fas fa-user"></i> Login | Register</a></li>
+                        <li><a href="setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </div>
+
+                <div class="overlay" id="overlay"></div>
+                <button id="sidebarToggle" class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+
+                <ul class="nav-links">
+                    <li><a href="h.html">Room</a></li>
+                    <li><a href="AI.html" aria-label="Cinder">Cinder</a></li>
+                    <li class="learning-dropdown dropdown">
+                        <button id="drop-btn" class="learning-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">Learning-Path <i class="fas fa-chevron-down"></i></button>
+                        <ul class="learning-dropdown-menu dropdown-menu" id="drop-menu">
+                            <li><a href="codejourney.html">Code-Language</a></li>
+                            <li><a href="dev.html">Development</a></li>
+                            <li><a href="TT.html">Train-Typing</a></li>
+                            <li><a href="reference.html">Reference</a></li>
+                            <li><a href="playground.html">Code Playground</a></li>
+                            <li><a href="snippets.html">Snippets</a></li>
+                        
+                    <li class="learning-menu-heading" style="padding:7px 12px 3px;color:var(--text-secondary);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Tools</li>
+                    <li><a href="Tool.html" title="AI Directory" aria-label="AI Directory"><i class="fas fa-toolbox" aria-hidden="true"></i> AI Directory</a></li>
+                </ul>
+                    </li>
+                    <li><a href="l-r.html">Login | Register</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+                        <!-- ═══ FlameTech Music ═══ -->
+    <div class="mu" id="mu" data-rail="closed">
+
+        <!-- Left rail: icon-first, expands to show labels + your playlists -->
+        <aside class="mu-rail" id="muRail" aria-label="Music navigation">
+            <div class="mu-rail-top">
+                <button type="button" class="mu-brand mu-rail-toggle-wrap" id="muRailToggle" aria-label="Expand sidebar" aria-expanded="false"><i class="fas fa-bars"></i><span class="mu-tip">Expand sidebar</span></button>
+                <div class="mu-brand-name">FlameTech<small>Music</small></div>
+            </div>
+
+            <button type="button" class="mu-nav" data-go="home" aria-label="Home"><i class="fas fa-house"></i><span class="mu-lbl">Home</span><span class="mu-tip">Home</span></button>
+            <button type="button" class="mu-nav" data-go="search" aria-label="Search"><i class="fas fa-magnifying-glass"></i><span class="mu-lbl">Search</span><span class="mu-tip">Search</span></button>
+            <button type="button" class="mu-nav" data-go="explore" aria-label="Explore music"><i class="fas fa-compass"></i><span class="mu-lbl">Explore</span><span class="mu-tip">Explore</span></button>
+            <button type="button" class="mu-nav" data-go="library" aria-label="Your library"><i class="fas fa-layer-group"></i><span class="mu-lbl">Your Library</span><span class="mu-tip">Your Library</span></button>
+
+            <div class="mu-rail-sec"><span class="mu-lbl">Your music</span></div>
+            <button type="button" class="mu-nav" data-go="liked" aria-label="Liked songs"><i class="fas fa-heart"></i><span class="mu-lbl">Liked Songs</span><span class="mu-tip">Liked Songs</span></button>
+            <button type="button" class="mu-nav" data-go="recent" aria-label="Recently played"><i class="fas fa-clock-rotate-left"></i><span class="mu-lbl">Recently Played</span><span class="mu-tip">Recently Played</span></button>
+            <button type="button" class="mu-nav mu-nav-new" data-act="new-playlist" aria-label="New playlist"><i class="fas fa-plus"></i><span class="mu-lbl">New Playlist</span><span class="mu-tip">New Playlist</span></button>
+
+            <div class="mu-rail-sec pl-sec"><span class="mu-lbl">Playlists</span></div>
+            <div class="mu-rail-pl" id="muRailPl"></div>
+            <div class="mu-rail-spacer"></div>
+
+            <div class="mu-rail-foot">
+                <a class="mu-nav" href="setting.html" aria-label="Settings"><i class="fas fa-gear"></i><span class="mu-lbl">Settings</span><span class="mu-tip">Settings</span></a>
+                <button type="button" class="mu-nav" id="muProfile" aria-label="FlameTech menu"><span class="mu-avatar" aria-hidden="true"><i class="fas fa-user"></i></span><span class="mu-lbl" id="muProfileName">Guest</span><span class="mu-tip">FlameTech menu</span></button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="mu-main" id="muMain">
+            <div class="mu-top">
+                <button type="button" class="mu-ic bordered hist" id="muBack" aria-label="Go back"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="mu-ic bordered hist" id="muFwd" aria-label="Go forward"><i class="fas fa-chevron-right"></i></button>
+                <div class="mu-search" role="search">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="muSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search songs, artists… or paste a YouTube link" aria-label="Search music">
+                    <button type="button" class="mu-ic" id="muSearchClear" aria-label="Clear search" hidden><i class="fas fa-xmark"></i></button>
+                </div>
+                <div class="mu-top-spacer"></div>
+                <button type="button" class="mu-imp" id="muImport" data-act="import-pl"><i class="fab fa-youtube" aria-hidden="true"></i><span>Import playlist</span></button>
+            </div>
+            <div class="mu-scroll" id="muScroll" tabindex="-1">
+                <div class="mu-view" id="muView"></div>
+            </div>
+
+            <!-- Queue -->
+            <aside class="mu-queue" id="muQueue" aria-label="Queue" aria-hidden="true">
+                <div class="mu-q-head">
+                    <h2>Queue</h2>
+                    <button type="button" class="mu-ic" data-act="close-queue" aria-label="Close queue"><i class="fas fa-xmark"></i></button>
+                </div>
+                <div class="mu-q-body" id="muQBody"></div>
+            </aside>
+        </main>
+
+        <!-- Persistent player -->
+        <footer class="mu-player" id="muPlayer" aria-label="Music player">
+            <div class="mu-p-left">
+                <button type="button" class="mu-p-art" data-act="open-now" aria-label="Open now playing"><i class="fas fa-music" data-bind="art-ph"></i><img data-bind="art" alt="" hidden></button>
+                <button type="button" class="mu-p-info" data-act="open-now" aria-label="Open now playing">
+                    <div class="mu-p-title" data-bind="title">Nothing playing</div>
+                    <div class="mu-p-ch" data-bind="channel">Pick a song to start</div>
+                </button>
+                <button type="button" class="mu-ic" data-act="like-now" data-bind="like" aria-label="Like this song" aria-pressed="false"><i class="far fa-heart"></i></button>
+            </div>
+
+            <div class="mu-p-center">
+                <div class="mu-p-btns">
+                    <button type="button" class="mu-ic" data-act="shuffle" data-bind="shuffle" aria-label="Shuffle" aria-pressed="false"><i class="fas fa-shuffle"></i></button>
+                    <button type="button" class="mu-ic" data-act="prev" aria-label="Previous song"><i class="fas fa-backward-step"></i></button>
+                    <button type="button" class="mu-play" data-act="toggle" data-bind="play" aria-label="Play"><i class="fas fa-play"></i></button>
+                    <button type="button" class="mu-ic" data-act="next" aria-label="Next song"><i class="fas fa-forward-step"></i></button>
+                    <button type="button" class="mu-ic" data-act="loop" data-bind="loop" aria-label="Repeat song" aria-pressed="false"><i class="fas fa-repeat"></i></button>
+                </div>
+                <div class="mu-seek">
+                    <span class="mu-time" data-bind="cur">0:00</span>
+                    <input type="range" class="mu-range" data-bind="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+                    <span class="mu-time r" data-bind="dur">0:00</span>
+                </div>
+            </div>
+
+            <div class="mu-p-right">
+                <button type="button" class="mu-ic" data-act="toggle-queue" id="muQueueBtn" aria-label="Open queue" style="position:relative"><i class="fas fa-list-ul"></i><span class="mu-badge" id="muQBadge" hidden>0</span></button>
+                <button type="button" class="mu-ic" data-act="open-now" aria-label="Expand player"><i class="fas fa-up-right-and-down-left-from-center"></i></button>
+                <button type="button" class="mu-ic" data-act="mute" data-bind="mute" aria-label="Mute"><i class="fas fa-volume-high"></i></button>
+                <input type="range" class="mu-range mu-vol" data-bind="vol" min="0" max="100" step="1" value="80" aria-label="Volume">
+            </div>
+
+            <!-- phone: compact controls -->
+            <div class="mu-p-mini">
+                <button type="button" class="mu-ic" data-act="like-now" data-bind="like" aria-label="Like this song" aria-pressed="false"><i class="far fa-heart"></i></button>
+                <button type="button" class="mu-ic" data-act="toggle" data-bind="play" aria-label="Play"><i class="fas fa-play"></i></button>
+                <button type="button" class="mu-ic" data-act="next" aria-label="Next song"><i class="fas fa-forward-step"></i></button>
+            </div>
+            <div class="mu-p-prog" data-bind="prog" aria-hidden="true"></div>
+        </footer>
+
+        <!-- phone bottom navigation -->
+        <nav class="mu-bnav" aria-label="Music navigation">
+            <button type="button" data-go="home"><i class="fas fa-house"></i>Home</button>
+            <button type="button" data-go="search"><i class="fas fa-magnifying-glass"></i>Search</button>
+            <button type="button" data-go="explore"><i class="fas fa-compass"></i>Explore</button>
+            <button type="button" data-go="library"><i class="fas fa-layer-group"></i>Library</button>
+        </nav>
+
+        <!-- Now-playing sheet (desktop "expand" + phone mini-player tap) -->
+        <section class="mu-now" id="muNow" role="dialog" aria-label="Now playing" aria-modal="false">
+            <button type="button" class="mu-ic bordered mu-now-close" data-act="close-now" aria-label="Close now playing"><i class="fas fa-chevron-down"></i></button>
+            <button type="button" class="mu-ic bordered mu-now-q" data-act="toggle-queue" aria-label="Open queue"><i class="fas fa-list-ul"></i></button>
+            <div class="mu-now-art"><i class="fas fa-music" data-bind="art-ph"></i><img data-bind="art" alt="" hidden></div>
+            <div class="mu-now-info">
+                <div><div class="t" data-bind="title">Nothing playing</div><div class="a" data-bind="channel">Pick a song to start</div></div>
+                <button type="button" class="mu-ic" data-act="like-now" data-bind="like" aria-label="Like this song" aria-pressed="false" style="font-size:20px"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="mu-seek">
+                <span class="mu-time" data-bind="cur">0:00</span>
+                <input type="range" class="mu-range" data-bind="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+                <span class="mu-time r" data-bind="dur">0:00</span>
+            </div>
+            <div class="mu-p-btns">
+                <button type="button" class="mu-ic" data-act="shuffle" data-bind="shuffle" aria-label="Shuffle" aria-pressed="false"><i class="fas fa-shuffle"></i></button>
+                <button type="button" class="mu-ic" data-act="prev" aria-label="Previous song" style="font-size:20px"><i class="fas fa-backward-step"></i></button>
+                <button type="button" class="mu-play" data-act="toggle" data-bind="play" aria-label="Play"><i class="fas fa-play"></i></button>
+                <button type="button" class="mu-ic" data-act="next" aria-label="Next song" style="font-size:20px"><i class="fas fa-forward-step"></i></button>
+                <button type="button" class="mu-ic" data-act="loop" data-bind="loop" aria-label="Repeat song" aria-pressed="false"><i class="fas fa-repeat"></i></button>
+            </div>
+        </section>
+
+        <!-- Context menu, dialog, toast -->
+        <div class="mu-menu" id="muMenu" role="menu" aria-label="Options"></div>
+        <div class="mu-dlg-bg" id="muDlgBg"><form class="mu-dlg" id="muDlg" role="dialog" aria-modal="true" aria-labelledby="muDlgTitle"></form></div>
+        <div class="mu-toast" id="muToast" role="status" aria-live="polite"></div>
+    </div>
+    <script>
+
+    // ══════════════════════════════════════════════════════════════
+    //  FlameTech Music — UI for the persistent musicEngine that lives
+    //  in the React shell (window.parent.musicEngine). The engine owns
+    //  the real YouTube player, so music keeps playing across pages.
+    //  This file only draws the interface and sends commands.
+    //
+    //  Saved data (all in localStorage, nothing is invented):
+    //    yt_music_library      your songs            (same key as before)
+    //    ft_music_liked        liked video ids
+    //    ft_music_playlists    your playlists
+    //    ft_music_recent       recently played
+    // ══════════════════════════════════════════════════════════════
+    (function () {
+    'use strict';
+
+    const engine = (window.parent && window.parent !== window && window.parent.musicEngine) ? window.parent.musicEngine : null;
+
+    // YouTube Data API v3 key (used for search + Explore, same key as before)
+    const YT_API_KEY = 'AIzaSyABGt7nkWk5pAKH2aWyRTtwVO5meDtudjU';
+
+    const K = { lib: 'yt_music_library', liked: 'ft_music_liked', pls: 'ft_music_playlists', recent: 'ft_music_recent', rail: 'ft_music_rail', cache: 'ft_music_ytcache' };
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } };
+    const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const decodeEntities = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+    const uid = () => 'pl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    function fmt(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') : m + ':' + String(s).padStart(2, '0');
+    }
+    function fmtLong(sec) {
+        const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+        return h ? h + ' hr ' + m + ' min' : Math.max(1, m) + ' min';
+    }
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+    // ── State ──
+    const S = {
+        lib: load(K.lib, []),
+        liked: load(K.liked, []),
+        pls: load(K.pls, []),
+        recent: load(K.recent, []),
+        view: { name: 'home' },
+        hist: [{ name: 'home' }], hpos: 0,
+        es: null,                 // latest engine state
+        ctxName: '',              // name of the list currently playing (for the queue panel)
+        q: '',                    // search text
+        yt: { q: '', status: 'idle', items: [], error: '' },
+        ex: { mood: '', status: 'idle', items: [], error: '' },
+        libTab: 'songs',
+        seeking: false,
+        lastNotice: null,
+    };
+
+    const thumbOf = t => (t && t.thumb) || ('https://i.ytimg.com/vi/' + (t && t.videoId) + '/mqdefault.jpg');
+    const byId = id => S.lib.find(t => t.videoId === id);
+    const idxOf = id => S.lib.findIndex(t => t.videoId === id);
+    const isLiked = id => S.liked.includes(id);
+    const artistOf = t => (t && t.channel) || 'YouTube';
+
+    function saveLib(syncEngine) {
+        save(K.lib, S.lib);
+        if (syncEngine !== false && engine) engine.syncLibrary();
+    }
+    function cleanup() {
+        // keep liked / playlists / recent consistent with what is really in the library
+        const ids = new Set(S.lib.map(t => t.videoId));
+        const l2 = S.liked.filter(id => ids.has(id));
+        if (l2.length !== S.liked.length) { S.liked = l2; save(K.liked, S.liked); }
+        let dirty = false;
+        S.pls.forEach(p => { const t2 = p.tracks.filter(id => ids.has(id)); if (t2.length !== p.tracks.length) { p.tracks = t2; dirty = true; } });
+        if (dirty) save(K.pls, S.pls);
+        const r2 = S.recent.filter(r => ids.has(r.id));
+        if (r2.length !== S.recent.length) { S.recent = r2; save(K.recent, S.recent); }
+    }
+
+    // ── Toast ──
+    let toastTimer = null;
+    function toast(msg, ms) {
+        const el = $('#muToast');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2600);
+    }
+
+    // ══════════ Collections ══════════
+    function collection(v) {
+        const ids = a => a.filter(id => byId(id));
+        switch (v.name) {
+            case 'library': return { kind: 'Your library', title: 'Your Library', icon: 'fa-layer-group', ids: S.lib.map(t => t.videoId), desc: 'Every song you saved to FlameTech.' };
+            case 'liked': return { kind: 'Playlist', title: 'Liked Songs', icon: 'fa-heart', ids: ids(S.liked.slice().reverse()), desc: 'Songs you hearted.' };
+            case 'recent': return { kind: 'History', title: 'Recently Played', icon: 'fa-clock-rotate-left', ids: ids(S.recent.map(r => r.id)), desc: 'What you listened to lately, newest first.' };
+            case 'playlist': {
+                const p = S.pls.find(x => x.id === v.id); if (!p) return null;
+                return { kind: 'Playlist', title: p.name, icon: 'fa-music', ids: ids(p.tracks), desc: p.desc || '', pl: p };
+            }
+            case 'artist': return { kind: 'Artist', title: v.id, icon: 'fa-user', ids: S.lib.filter(t => artistOf(t) === v.id).map(t => t.videoId), desc: 'Songs from this channel in your library.' };
+        }
+        return null;
+    }
+    function totalDuration(ids) {
+        let sum = 0;
+        for (const id of ids) { const t = byId(id); if (!t || !t.dur) return 0; sum += t.dur; }
+        return sum;
+    }
+    function coverHTML(ids, icon, cls) {
+        const th = ids.slice(0, 4).map(id => byId(id)).filter(Boolean);
+        if (th.length >= 4) return '<div class="mu-cover grid4 ' + (cls || '') + '">' + th.map(t => '<img src="' + esc(thumbOf(t)) + '" alt="" loading="lazy">').join('') + '</div>';
+        if (th.length) return '<div class="mu-cover ' + (cls || '') + '"><img src="' + esc(thumbOf(th[0])) + '" alt="" loading="lazy"></div>';
+        return '<div class="mu-cover ' + (cls || '') + '"><i class="fas ' + icon + '"></i></div>';
+    }
+
+    // ══════════ Playback commands (all go to the real engine) ══════════
+    function needEngine() {
+        if (engine) return false;
+        toast('Open this page from the FlameTech app to play music');
+        return true;
+    }
+    function playIds(ids, startId, shuffle, name) {
+        if (needEngine() || !ids.length) return;
+        S.ctxName = name || '';
+        engine.playContext(ids, startId, shuffle);
+    }
+    function playOne(id) {
+        // a single song (e.g. from a search result): play it inside the whole library
+        if (needEngine()) return;
+        const i = idxOf(id); if (i < 0) return;
+        S.ctxName = 'Your Library';
+        engine.playTrack(i);
+    }
+    function currentVideoId() { return S.es && S.es.track ? S.es.track.videoId : null; }
+
+    function addToLibrary(item, quiet) {
+        if (byId(item.videoId)) { if (!quiet) toast('Already in your library'); return false; }
+        const t = { videoId: item.videoId, title: item.title, channel: item.channel || '', thumb: item.thumb || ('https://i.ytimg.com/vi/' + item.videoId + '/mqdefault.jpg') };
+        if (item.dur) t.dur = item.dur;
+        S.lib.push(t); saveLib();
+        if (!quiet) toast('Added “' + t.title + '” to your library');
+        return true;
+    }
+    function removeFromLibrary(id) {
+        const i = idxOf(id); if (i < 0) return;
+        const t = S.lib[i];
+        S.lib.splice(i, 1); save(K.lib, S.lib);
+        cleanup();
+        if (engine) engine.removeTrack(i);
+        toast('Removed “' + t.title + '” from your library');
+        render(true);
+    }
+    function toggleLike(id) {
+        if (!byId(id)) return;
+        const i = S.liked.indexOf(id);
+        if (i >= 0) { S.liked.splice(i, 1); toast('Removed from Liked Songs'); }
+        else { S.liked.push(id); toast('Added to Liked Songs'); }
+        save(K.liked, S.liked);
+        refreshLikes();
+        if (S.view.name === 'liked') render(true);
+    }
+    function refreshLikes() {
+        const cur = currentVideoId();
+        $$('.mu-row [data-act="like"]').forEach(b => {
+            const id = b.closest('[data-id]').dataset.id, on = isLiked(id);
+            b.classList.toggle('is-liked', on); b.setAttribute('aria-pressed', on);
+            b.setAttribute('aria-label', on ? 'Remove from Liked Songs' : 'Add to Liked Songs');
+            b.innerHTML = '<i class="' + (on ? 'fas' : 'far') + ' fa-heart"></i>';
+        });
+        const on = cur && isLiked(cur);
+        $$('[data-bind="like"]').forEach(b => {
+            b.classList.toggle('is-liked', !!on); b.setAttribute('aria-pressed', !!on); b.disabled = !cur;
+            b.setAttribute('aria-label', on ? 'Remove from Liked Songs' : 'Add to Liked Songs');
+            b.innerHTML = '<i class="' + (on ? 'fas' : 'far') + ' fa-heart"></i>';
+        });
+    }
+    function pushRecent(id) {
+        S.recent = S.recent.filter(r => r.id !== id);
+        S.recent.unshift({ id, at: Date.now() });
+        S.recent = S.recent.slice(0, 40);
+        save(K.recent, S.recent);
+    }
+
+    // ── Playlists ──
+    function addToPlaylist(plId, id) {
+        const p = S.pls.find(x => x.id === plId); if (!p) return;
+        if (p.tracks.includes(id)) { toast('Already in “' + p.name + '”'); return; }
+        p.tracks.push(id); save(K.pls, S.pls);
+        toast('Added to “' + p.name + '”');
+        renderRail();
+        if (S.view.name === 'playlist' && S.view.id === plId) render(true);
+    }
+    async function newPlaylist(thenAdd) {
+        const r = await dialog({ title: 'New playlist', sub: 'Give it a name — you can add songs from any song’s ⋯ menu.', cta: 'Create',
+            fields: [{ key: 'name', label: 'Name', value: '', ph: 'My focus mix', max: 60, required: true }, { key: 'desc', label: 'Description (optional)', value: '', ph: 'What is this playlist for?', max: 160, area: true }] });
+        if (!r) return;
+        const p = { id: uid(), name: r.name.trim(), desc: (r.desc || '').trim(), tracks: thenAdd ? [thenAdd] : [], created: Date.now() };
+        S.pls.push(p); save(K.pls, S.pls);
+        toast('Created “' + p.name + '”');
+        renderRail();
+        if (thenAdd) { if (S.view.name === 'library') render(true); } else go({ name: 'playlist', id: p.id });
+    }
+    async function renamePlaylist(plId) {
+        const p = S.pls.find(x => x.id === plId); if (!p) return;
+        const r = await dialog({ title: 'Edit playlist', cta: 'Save',
+            fields: [{ key: 'name', label: 'Name', value: p.name, max: 60, required: true }, { key: 'desc', label: 'Description', value: p.desc || '', max: 160, area: true }] });
+        if (!r) return;
+        p.name = r.name.trim(); p.desc = (r.desc || '').trim(); save(K.pls, S.pls);
+        renderRail(); render(true);
+    }
+    async function deletePlaylist(plId) {
+        const p = S.pls.find(x => x.id === plId); if (!p) return;
+        const ok = await dialog({ title: 'Delete “' + p.name + '”?', sub: 'The playlist is removed. Your songs stay in your library.', cta: 'Delete', danger: true });
+        if (!ok) return;
+        S.pls = S.pls.filter(x => x.id !== plId); save(K.pls, S.pls);
+        toast('Deleted “' + p.name + '”');
+        renderRail();
+        if (S.view.name === 'playlist' && S.view.id === plId) go({ name: 'library' }, true); else render(true);
+    }
+    function removeFromPlaylist(plId, id) {
+        const p = S.pls.find(x => x.id === plId); if (!p) return;
+        p.tracks = p.tracks.filter(x => x !== id); save(K.pls, S.pls);
+        toast('Removed from “' + p.name + '”');
+        renderRail(); render(true);
+    }
+
+    // ══════════ Dialog (promise based, used for create / rename / delete) ══════════
+    let dlgResolve = null, dlgReturn = null;
+    function dialog(o) {
+        return new Promise(resolve => {
+            dlgResolve = resolve; dlgReturn = document.activeElement;
+            const f = $('#muDlg');
+            f.innerHTML = '<h2 id="muDlgTitle">' + esc(o.title) + '</h2>' + (o.sub ? '<div class="mu-sub">' + esc(o.sub) + '</div>' : '') +
+                (o.fields || []).map((fl, i) => '<label class="fld">' + esc(fl.label) + (fl.area
+                    ? '<textarea name="' + fl.key + '" rows="3" maxlength="' + (fl.max || 200) + '" placeholder="' + esc(fl.ph || '') + '">' + esc(fl.value || '') + '</textarea>'
+                    : '<input name="' + fl.key + '" maxlength="' + (fl.max || 100) + '" placeholder="' + esc(fl.ph || '') + '" value="' + esc(fl.value || '') + '" ' + (fl.required ? 'required' : '') + ' autocomplete="off">') + '</label>').join('') +
+                '<div class="mu-dlg-row"><button type="button" class="mu-btn" data-dlg="cancel">Cancel</button><button type="submit" class="mu-btn ' + (o.danger ? 'danger' : 'primary') + '">' + esc(o.cta || 'OK') + '</button></div>';
+            $('#muDlgBg').classList.add('open');
+            const first = $('input, textarea', f) || $('button[type=submit]', f);
+            setTimeout(() => { first.focus(); if (first.select) first.select(); }, 30);
+        });
+    }
+    function closeDialog(result) {
+        $('#muDlgBg').classList.remove('open');
+        const r = dlgResolve; dlgResolve = null;
+        if (dlgReturn && dlgReturn.focus) { try { dlgReturn.focus(); } catch (_) {} }
+        if (r) r(result);
+    }
+    $('#muDlg').addEventListener('submit', e => {
+        e.preventDefault();
+        const f = e.currentTarget, hasFields = $('input, textarea', f);
+        if (!hasFields) return closeDialog(true);
+        const out = {}; $$('input, textarea', f).forEach(el => out[el.name] = el.value);
+        if (out.name !== undefined && !out.name.trim()) return;
+        closeDialog(out);
+    });
+    $('#muDlg').addEventListener('click', e => { if (e.target.closest('[data-dlg="cancel"]')) closeDialog(null); });
+    $('#muDlgBg').addEventListener('mousedown', e => { if (e.target.id === 'muDlgBg') closeDialog(null); });
+
+    // ══════════ Context menu ══════════
+    const menuEl = $('#muMenu');
+    let menuReturn = null;
+    function openMenu(items, anchor, x, y) {
+        menuReturn = document.activeElement;
+        menuEl.innerHTML = items.map(it => it.sep ? '<div class="mu-msep"></div>' : it.head ? '<div class="mu-mhead">' + esc(it.head) + '</div>'
+            : '<button type="button" class="mu-mi' + (it.danger ? ' danger' : '') + '" role="menuitem" data-m="' + esc(it.id) + '"><i class="fas ' + it.icon + '"></i><span>' + esc(it.label) + '</span></button>').join('');
+        menuEl.classList.add('open');
+        const r = menuEl.getBoundingClientRect();
+        let left, top;
+        if (anchor) { const a = anchor.getBoundingClientRect(); left = a.right - r.width; top = a.bottom + 6; if (top + r.height > innerHeight - 8) top = a.top - r.height - 6; }
+        else { left = x; top = y; if (top + r.height > innerHeight - 8) top = innerHeight - r.height - 8; }
+        left = Math.max(8, Math.min(left, innerWidth - r.width - 8)); top = Math.max(8, top);
+        menuEl.style.left = left + 'px'; menuEl.style.top = top + 'px';
+        const first = $('.mu-mi', menuEl); if (first) first.focus();
+    }
+    function closeMenu(restore) {
+        if (!menuEl.classList.contains('open')) return;
+        menuEl.classList.remove('open'); menuEl._handler = null;
+        if (restore && menuReturn && menuReturn.focus) { try { menuReturn.focus(); } catch (_) {} }
+    }
+    function showMenu(items, handler, anchor, x, y) { menuEl._handler = handler; openMenu(items, anchor, x, y); }
+
+    function songMenu(id, anchor, x, y, ctxPl) {
+        const t = byId(id); if (!t) return;
+        const liked = isLiked(id);
+        const items = [
+            { id: 'play', icon: 'fa-play', label: 'Play now' },
+            { id: 'next', icon: 'fa-forward-step', label: 'Play next' },
+            { id: 'queue', icon: 'fa-list-ul', label: 'Add to queue' },
+            { sep: true },
+            { id: 'like', icon: liked ? 'fa-heart-crack' : 'fa-heart', label: liked ? 'Remove from Liked Songs' : 'Add to Liked Songs' },
+            { id: 'addpl', icon: 'fa-folder-plus', label: 'Add to playlist…' },
+            { sep: true },
+            { id: 'artist', icon: 'fa-user', label: 'Go to artist' },
+            { id: 'yt', icon: 'fa-arrow-up-right-from-square', label: 'Open on YouTube' }
+        ];
+        if (ctxPl) items.push({ sep: true }, { id: 'rmpl', icon: 'fa-minus', label: 'Remove from this playlist' });
+        items.push({ sep: true }, { id: 'rmlib', icon: 'fa-trash', label: 'Remove from library', danger: true });
+        const handler = m => {
+            if (m === 'play') { const c = currentCollection(); if (c && c.ids.includes(id)) playIds(c.ids, id, false, c.title); else playOne(id); }
+            else if (m === 'next') { if (!needEngine()) { engine.playNext(id); toast('Will play next'); } }
+            else if (m === 'queue') { if (!needEngine()) { engine.enqueue(id); toast('Added to queue'); } }
+            else if (m === 'like') toggleLike(id);
+            else if (m === 'addpl') { playlistPicker(id, anchor, x, y); return 'keep'; }
+            else if (m === 'artist') go({ name: 'artist', id: artistOf(t) });
+            else if (m === 'yt') window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(id), '_blank', 'noopener');
+            else if (m === 'rmpl') removeFromPlaylist(ctxPl, id);
+            else if (m === 'rmlib') removeFromLibrary(id);
+        };
+        showMenu(items, handler, anchor, x, y);
+    }
+    function playlistPicker(id, anchor, x, y) {
+        const items = [{ head: 'Add to playlist' }, { id: 'new', icon: 'fa-plus', label: 'New playlist…' }];
+        S.pls.forEach(p => items.push({ id: 'pl:' + p.id, icon: p.tracks.includes(id) ? 'fa-check' : 'fa-music', label: p.name }));
+        showMenu(items, m => { if (m === 'new') newPlaylist(id); else if (m.startsWith('pl:')) addToPlaylist(m.slice(3), id); }, anchor, x, y);
+    }
+    function collectionMenu(c, anchor) {
+        const items = [{ id: 'play', icon: 'fa-play', label: 'Play' }, { id: 'shuffle', icon: 'fa-shuffle', label: 'Shuffle' }];
+        if (c.pl) items.push({ sep: true }, { id: 'edit', icon: 'fa-pen', label: 'Edit name & description' }, { id: 'del', icon: 'fa-trash', label: 'Delete playlist', danger: true });
+        showMenu(items, m => {
+            if (m === 'play') playIds(c.ids, null, false, c.title);
+            else if (m === 'shuffle') playIds(c.ids, null, true, c.title);
+            else if (m === 'edit') renamePlaylist(c.pl.id);
+            else if (m === 'del') deletePlaylist(c.pl.id);
+        }, anchor);
+    }
+    menuEl.addEventListener('click', e => {
+        const b = e.target.closest('.mu-mi'); if (!b) return;
+        const h = menuEl._handler, r = h ? h(b.dataset.m) : null;
+        if (r !== 'keep') closeMenu(false);
+    });
+    menuEl.addEventListener('keydown', e => {
+        const items = $$('.mu-mi', menuEl); const i = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (e.key === 'Tab') { e.preventDefault(); closeMenu(true); }
+    });
+    document.addEventListener('mousedown', e => { if (menuEl.classList.contains('open') && !e.target.closest('#muMenu')) closeMenu(false); });
+    window.addEventListener('blur', () => closeMenu(false));
+    $('#muScroll').addEventListener('scroll', () => closeMenu(false), { passive: true });
+
+    // ══════════ YouTube search (real data via the existing API key) ══════════
+    function parseISO(d) {
+        const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ''); if (!m) return 0;
+        return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+    }
+    async function ytSearch(q, music) {
+        const key = (music ? 'm:' : 's:') + q.toLowerCase();
+        const cache = load(K.cache, {});
+        const hit = cache[key];
+        if (hit && Date.now() - hit.at < 12 * 3600 * 1000) return hit.items;
+        const res = await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=' + (music ? 16 : 12) + (music ? '&videoCategoryId=10' : '') + '&q=' + encodeURIComponent(q) + '&key=' + YT_API_KEY);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message || 'Search failed');
+        const items = (data.items || []).filter(it => it.id && it.id.videoId).map(it => ({
+            videoId: it.id.videoId, title: decodeEntities(it.snippet.title), channel: decodeEntities(it.snippet.channelTitle),
+            thumb: (it.snippet.thumbnails.medium || it.snippet.thumbnails.default).url, dur: 0
+        }));
+        if (items.length) {
+            try { // one cheap extra call for real durations
+                const r2 = await fetch('https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=' + items.map(i => i.videoId).join(',') + '&key=' + YT_API_KEY);
+                const d2 = await r2.json();
+                (d2.items || []).forEach(v => { const it = items.find(i => i.videoId === v.id); if (it) it.dur = parseISO(v.contentDetails && v.contentDetails.duration); });
+            } catch (_) { /* durations are optional */ }
+        }
+        const keys = Object.keys(cache); if (keys.length > 24) delete cache[keys[0]];
+        cache[key] = { at: Date.now(), items }; save(K.cache, cache);
+        return items;
+    }
+    function ytErrorText(e) {
+        const m = String(e && e.message || e);
+        if (/Could not find/.test(m)) return m;
+        if (/quota/i.test(m)) return 'YouTube search quota is used up for today. Your library still works — try again tomorrow.';
+        if (/key|referer|not authorized|forbidden/i.test(m)) return 'YouTube search is not available with this API key right now (' + m + ').';
+        if (/failed to fetch|network/i.test(m)) return 'Could not reach YouTube. Check your connection.';
+        return m;
+    }
+    function videoIdFromUrl(url) {
+        const m = /(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|music\.youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/.exec(url);
+        return m ? m[1] : null;
+    }
+    async function addFromLink(videoId) {
+        if (byId(videoId)) { toast('Already in your library'); return; }
+        const stub = { videoId, title: 'Loading…', channel: '', thumb: 'https://i.ytimg.com/vi/' + videoId + '/mqdefault.jpg' };
+        S.lib.push(stub); saveLib(); toast('Added to your library'); render(true);
+        try {
+            const res = await fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=' + videoId + '&format=json');
+            const d = await res.json();
+            const t = byId(videoId); if (t) { t.title = d.title || 'YouTube Video'; t.channel = d.author_name || ''; }
+        } catch (_) { const t = byId(videoId); if (t) t.title = 'YouTube Video'; }
+        saveLib(false); render(true); renderPlayer(true);
+    }
+
+    // ── Search results (YouTube) ──
+    const itemKey = it => it.videoId;
+    const inLibrary = it => it.videoId && byId(it.videoId);
+    const findItem = key => [...S.yt.items, ...S.ex.items].find(x => itemKey(x) === key);
+    async function searchSongs(q, music) {
+        return { items: await ytSearch(q, music), note: '' };
+    }
+    // add a search result to the library
+    async function addItem(it, quiet) {
+        if (inLibrary(it)) { if (!quiet) toast('Already in your library'); return null; }
+        addToLibrary(it, quiet);
+        return it.videoId;
+    }
+
+    // ── Import a YouTube playlist (link with ?list=...) ──
+    function playlistIdFromUrl(url) {
+        const m = /[?&]list=([A-Za-z0-9_-]{10,})/.exec(url || '');
+        return m ? m[1] : null;
+    }
+    async function ytApi(path) {
+        const res = await fetch('https://www.googleapis.com/youtube/v3/' + path + '&key=' + YT_API_KEY);
+        const d = await res.json();
+        if (d.error) throw new Error(d.error.message || 'YouTube request failed');
+        return d;
+    }
+    async function importYouTubePlaylist(listId) {
+        toast('Importing playlist…', 2500);
+        try {
+            const info = await ytApi('playlists?part=snippet&id=' + encodeURIComponent(listId));
+            if (!info.items || !info.items.length) throw new Error('Could not find that playlist. It must be Public or Unlisted (not Private).');
+            const name = decodeEntities(info.items[0].snippet.title || 'YouTube playlist').slice(0, 60);
+            const items = []; let token = '';
+            do {
+                const d = await ytApi('playlistItems?part=snippet&maxResults=50&playlistId=' + encodeURIComponent(listId) + (token ? '&pageToken=' + token : ''));
+                (d.items || []).forEach(it => {
+                    const sn = it.snippet || {}, vid = sn.resourceId && sn.resourceId.videoId;
+                    if (!vid || sn.title === 'Private video' || sn.title === 'Deleted video') return;
+                    const th = (sn.thumbnails || {});
+                    items.push({ videoId: vid, title: decodeEntities(sn.title || 'YouTube Video'), channel: decodeEntities(sn.videoOwnerChannelTitle || sn.channelTitle || ''), thumb: (th.medium || th.default || {}).url || '' });
+                });
+                token = d.nextPageToken || '';
+            } while (token && items.length < 500);
+            if (!items.length) throw new Error('That playlist has no playable videos.');
+            // real durations, 50 at a time (optional)
+            for (let i = 0; i < items.length; i += 50) {
+                try {
+                    const chunk = items.slice(i, i + 50);
+                    const d2 = await ytApi('videos?part=contentDetails&id=' + chunk.map(x => x.videoId).join(','));
+                    (d2.items || []).forEach(v => { const it = chunk.find(x => x.videoId === v.id); if (it) it.dur = parseISO(v.contentDetails && v.contentDetails.duration); });
+                } catch (_) { break; }
+            }
+            let added = 0;
+            items.forEach(it => {
+                if (byId(it.videoId)) return;
+                const t = { videoId: it.videoId, title: it.title, channel: it.channel, thumb: it.thumb || ('https://i.ytimg.com/vi/' + it.videoId + '/mqdefault.jpg') };
+                if (it.dur) t.dur = it.dur;
+                S.lib.push(t); added++;
+            });
+            saveLib();
+            const ids = []; items.forEach(it => { if (!ids.includes(it.videoId)) ids.push(it.videoId); });
+            let pl = S.pls.find(x => x.ytList === listId);
+            if (pl) { pl.tracks = ids; pl.name = name; }
+            else { pl = { id: uid(), name, desc: 'Imported from YouTube', tracks: ids, created: Date.now(), ytList: listId }; S.pls.push(pl); }
+            save(K.pls, S.pls);
+            renderRail();
+            toast('Imported “' + name + '” — ' + plural(ids.length, 'song') + (added < ids.length ? ' (' + added + ' new)' : ''), 4000);
+            go({ name: 'playlist', id: pl.id });
+        } catch (e) { toast(ytErrorText(e), 5000); }
+    }
+    async function askImportPlaylist() {
+        const r = await dialog({ title: 'Import a YouTube playlist', sub: 'Paste the playlist link. It must be Public or Unlisted.', cta: 'Import',
+            fields: [{ key: 'name', label: 'Playlist link', value: '', ph: 'https://www.youtube.com/playlist?list=…', max: 300, required: true }] });
+        if (!r) return;
+        const id = playlistIdFromUrl(r.name) || (/^[A-Za-z0-9_-]{10,}$/.test(r.name.trim()) ? r.name.trim() : null);
+        if (!id) { toast('That does not look like a YouTube playlist link (it should contain list=…).', 4500); return; }
+        importYouTubePlaylist(id);
+    }
+
+    let searchTimer = null;
+    function runSearch(q) {
+        S.yt = { q, status: 'loading', items: [], error: '' };
+        renderSearchResults();
+        searchSongs(q, false).then(r => { if (S.yt.q !== q) return; S.yt = { q, status: 'ok', items: r.items, error: '', note: r.note }; renderSearchResults(); })
+            .catch(err => { if (S.yt.q !== q) return; S.yt = { q, status: 'error', items: [], error: ytErrorText(err) }; renderSearchResults(); });
+    }
+    function loadMood(mood) {
+        S.ex = { mood, status: 'loading', items: [], error: '' };
+        render(true);
+        searchSongs(mood, true).then(r => { if (S.ex.mood !== mood) return; S.ex = { mood, status: 'ok', items: r.items, error: '', note: r.note }; if (S.view.name === 'explore') render(true); })
+            .catch(err => { if (S.ex.mood !== mood) return; S.ex = { mood, status: 'error', items: [], error: ytErrorText(err) }; if (S.view.name === 'explore') render(true); });
+    }
+
+    // ══════════ Rendering ══════════
+    const viewEl = $('#muView');
+    function currentCollection() { return collection(S.view); }
+
+    function greeting() {
+        const h = new Date().getHours();
+        return h < 5 ? 'Still up?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    }
+    const heartIcon = on => '<i class="' + (on ? 'fas' : 'far') + ' fa-heart"></i>';
+
+    function rowHTML(t, i, opts) {
+        opts = opts || {};
+        const on = isLiked(t.videoId);
+        return '<div class="mu-row" role="listitem" tabindex="0" data-id="' + esc(t.videoId) + '" data-i="' + i + '">' +
+            '<div class="mu-num"><span class="n">' + (i + 1) + '</span><i class="fas fa-play pl"></i><span class="mu-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
+            '<div class="mu-rt"><img src="' + esc(thumbOf(t)) + '" alt="" loading="lazy"><div><div class="t" title="' + esc(t.title) + '">' + esc(t.title) + '</div><div class="a">' + esc(artistOf(t)) + '</div></div></div>' +
+            '<div class="mu-rc"><button type="button" data-act="artist" data-artist="' + esc(artistOf(t)) + '">' + esc(artistOf(t)) + '</button></div>' +
+            '<div class="mu-rd">' + (t.dur ? fmt(t.dur) : '–:––') + '</div>' +
+            '<button type="button" class="mu-ic like' + (on ? ' is-liked' : '') + '" data-act="like" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from Liked Songs' : 'Add to Liked Songs') + '">' + heartIcon(on) + '</button>' +
+            '<button type="button" class="mu-ic more" data-act="menu" aria-haspopup="menu" aria-label="More options for ' + esc(t.title) + '"><i class="fas fa-ellipsis"></i></button>' +
+            '</div>';
+    }
+    function tableHTML(ids) {
+        const rows = ids.map(id => byId(id)).filter(Boolean);
+        return '<div class="mu-rowh" aria-hidden="true"><span style="text-align:center">#</span><span>Title</span><span class="c-ch">Artist</span><span style="text-align:right"><i class="far fa-clock"></i></span><span></span><span></span></div>' +
+            '<div role="list" aria-label="Songs" id="muRows">' + rows.map((t, i) => rowHTML(t, i)).join('') + '</div>';
+    }
+    function cardHTML(t, ctx) {
+        return '<article class="mu-card" data-id="' + esc(t.videoId) + '" data-ctx="' + esc(ctx) + '" tabindex="0" aria-label="' + esc(t.title) + ' by ' + esc(artistOf(t)) + '">' +
+            '<div class="mu-card-art"><img src="' + esc(thumbOf(t)) + '" alt="Cover for ' + esc(t.title) + '" loading="lazy">' +
+            '<button type="button" class="mu-card-more" data-act="menu" aria-haspopup="menu" aria-label="More options for ' + esc(t.title) + '"><i class="fas fa-ellipsis"></i></button>' +
+            '<button type="button" class="mu-fab" data-act="play-card" aria-label="Play ' + esc(t.title) + '"><i class="fas fa-play"></i></button></div>' +
+            '<div class="mu-card-t">' + esc(t.title) + '</div><div class="mu-card-s">' + esc(artistOf(t)) + (t.dur ? ' · ' + fmt(t.dur) : '') + '</div></article>';
+    }
+    function ytCardHTML(t) {
+        const inLib = !!inLibrary(t);
+        return '<article class="mu-card" data-yt="' + esc(itemKey(t)) + '" tabindex="0" aria-label="' + esc(t.title) + ' by ' + esc(t.channel) + '">' +
+            '<div class="mu-card-art"><img src="' + esc(t.thumb) + '" alt="Cover for ' + esc(t.title) + '" loading="lazy">' +
+            (inLib ? '<span class="mu-in-lib" title="In your library" role="img" aria-label="In your library"><i class="fas fa-check"></i></span>'
+                : '<button type="button" class="mu-card-more" data-act="yt-add" aria-label="Add ' + esc(t.title) + ' to your library"><i class="fas fa-plus"></i></button>') +
+            '<button type="button" class="mu-fab" data-act="yt-play" aria-label="Play ' + esc(t.title) + '"><i class="fas fa-play"></i></button></div>' +
+            '<div class="mu-card-t">' + esc(t.title) + '</div><div class="mu-card-s">' + esc(t.channel) + (t.dur ? ' · ' + fmt(t.dur) : '') + '</div></article>';
+    }
+    function plCardHTML(c, key, count) {
+        return '<article class="mu-card" data-go-json="' + esc(JSON.stringify(key)) + '" tabindex="0" role="link" aria-label="' + esc(c.title) + '">' +
+            '<div class="mu-card-art">' + coverHTML(c.ids, c.icon) + '<button type="button" class="mu-fab" data-act="play-coll" aria-label="Play ' + esc(c.title) + '"><i class="fas fa-play"></i></button></div>' +
+            '<div class="mu-card-t">' + esc(c.title) + '</div><div class="mu-card-s">' + plural(count, 'song') + '</div></article>';
+    }
+    function tileHTML(c, key, count) {
+        return '<div class="mu-tile" data-go-json="' + esc(JSON.stringify(key)) + '" tabindex="0" role="link" aria-label="' + esc(c.title) + '">' + coverHTML(c.ids, c.icon) +
+            '<div class="mu-tile-t"><b>' + esc(c.title) + '</b><span>' + plural(count, 'song') + '</span></div>' +
+            '<button type="button" class="mu-fab" data-act="play-coll" aria-label="Play ' + esc(c.title) + '"><i class="fas fa-play"></i></button></div>';
+    }
+    function emptyHTML(icon, title, text, btns) {
+        return '<div class="mu-empty"><div class="big"><i class="fas ' + icon + '"></i></div><b>' + esc(title) + '</b><span>' + text + '</span>' + (btns ? '<div class="mu-actions">' + btns + '</div>' : '') + '</div>';
+    }
+
+    // ── Home ──
+    function viewHome() {
+        let h = '<h1 class="mu-h1">' + greeting() + '<em>.</em></h1><div class="mu-sub">Your music, your vibe — everything you saved lives here.</div>';
+        if (!S.lib.length) {
+            return h + emptyHTML('fa-headphones', 'Your library is empty', 'Search YouTube, explore a mood, or paste a link in the search box to add your first song.',
+                '<button class="mu-btn primary" data-go="search"><i class="fas fa-magnifying-glass"></i> Find music</button><button class="mu-btn" data-go="explore"><i class="fas fa-compass"></i> Explore</button>');
+        }
+        const quick = [{ name: 'liked' }, { name: 'recent' }, { name: 'library' }].map(k => ({ k, c: collection(k) }));
+        S.pls.slice(0, 5).forEach(p => quick.push({ k: { name: 'playlist', id: p.id }, c: collection({ name: 'playlist', id: p.id }) }));
+        h += '<div class="mu-quick">' + quick.map(q => tileHTML(q.c, q.k, q.c.ids.length)).join('') + '</div>';
+
+        const rec = collection({ name: 'recent' }).ids.slice(0, 12).map(byId).filter(Boolean);
+        if (rec.length) h += '<div class="mu-sec"><h2>Continue listening</h2><button class="mu-link" data-go="recent">Show all</button></div><div class="mu-hrow">' + rec.map(t => '<div>' + cardHTML(t, 'recent') + '</div>').join('') + '</div>';
+
+        const newest = S.lib.slice(-12).reverse();
+        h += '<div class="mu-sec"><h2>Recently added</h2><button class="mu-link" data-go="library">Show all</button></div><div class="mu-hrow">' + newest.map(t => '<div>' + cardHTML(t, 'library') + '</div>').join('') + '</div>';
+
+        const artists = artistGroups().slice(0, 12);
+        if (artists.length > 1) h += '<div class="mu-sec"><h2>Your artists</h2><button class="mu-link" data-go="library" data-tab="artists">Show all</button></div><div class="mu-hrow">' + artists.map(a => '<div>' + artistCardHTML(a) + '</div>').join('') + '</div>';
+
+        h += '<div class="mu-sec"><h2>Find something new</h2></div><div class="mu-chips" style="margin-top:0">' + MOODS.slice(0, 6).map(m => '<button class="mu-chip" data-mood="' + esc(m) + '">' + esc(m) + '</button>').join('') + '</div>';
+        return h;
+    }
+    function artistGroups() {
+        const m = new Map();
+        S.lib.forEach(t => { const a = artistOf(t); if (!m.has(a)) m.set(a, []); m.get(a).push(t.videoId); });
+        return Array.from(m, ([name, ids]) => ({ name, ids })).sort((a, b) => b.ids.length - a.ids.length);
+    }
+    function artistCardHTML(a) {
+        const c = { title: a.name, ids: a.ids, icon: 'fa-user' };
+        return '<article class="mu-card" data-go-json="' + esc(JSON.stringify({ name: 'artist', id: a.name })) + '" tabindex="0" role="link" aria-label="' + esc(a.name) + '"><div class="mu-card-art" style="border-radius:50%">' + coverHTML(a.ids.slice(0, 1), 'fa-user') +
+            '<button type="button" class="mu-fab" data-act="play-coll" aria-label="Play ' + esc(a.name) + '"><i class="fas fa-play"></i></button></div><div class="mu-card-t" style="text-align:center">' + esc(a.name) + '</div><div class="mu-card-s" style="text-align:center">' + plural(a.ids.length, 'song') + '</div></article>';
+    }
+
+    // ── Library ──
+    function viewLibrary() {
+        const tab = S.libTab;
+        let h = '<h1 class="mu-h1">Your Library</h1><div class="mu-sub">' + plural(S.lib.length, 'song') + ' · ' + plural(S.pls.length, 'playlist') + '</div>' +
+            '<div class="mu-chips" role="tablist" aria-label="Library sections">' + [['songs', 'Songs'], ['playlists', 'Playlists'], ['artists', 'Artists']].map(([k, l]) =>
+                '<button class="mu-chip' + (tab === k ? ' is-active' : '') + '" role="tab" aria-selected="' + (tab === k) + '" data-libtab="' + k + '">' + l + '</button>').join('') + '</div>';
+        if (tab === 'songs') {
+            if (!S.lib.length) return h + emptyHTML('fa-music', 'No songs yet', 'Add songs by searching or pasting a YouTube link.', '<button class="mu-btn primary" data-go="search"><i class="fas fa-magnifying-glass"></i> Find music</button>');
+            h += '<div class="mu-actions"><button class="mu-btn primary" data-act="play-lib"><i class="fas fa-play"></i> Play all</button><button class="mu-btn" data-act="shuffle-lib"><i class="fas fa-shuffle"></i> Shuffle</button></div>' + tableHTML(S.lib.map(t => t.videoId));
+        } else if (tab === 'playlists') {
+            const sys = [{ name: 'liked' }, { name: 'recent' }];
+            h += '<div class="mu-sec" style="margin-top:22px"><h2>Playlists</h2><button class="mu-btn" data-act="new-playlist"><i class="fas fa-plus"></i> New playlist</button></div><div class="mu-grid">' +
+                sys.map(k => { const c = collection(k); return plCardHTML(c, k, c.ids.length); }).join('') +
+                S.pls.map(p => { const k = { name: 'playlist', id: p.id }, c = collection(k); return plCardHTML(c, k, c.ids.length); }).join('') + '</div>';
+            if (!S.pls.length) h += '<div class="mu-note">You have no playlists yet. Create one, then use any song’s <b>⋯</b> menu → <b>Add to playlist</b>.</div>';
+        } else {
+            const ar = artistGroups();
+            h += ar.length ? '<div class="mu-grid" style="margin-top:22px">' + ar.map(artistCardHTML).join('') + '</div>' : emptyHTML('fa-user', 'No artists yet', 'Artists appear here once you add songs.');
+        }
+        return h;
+    }
+
+    // ── Collection detail (liked / recent / playlist / artist) ──
+    function viewCollection() {
+        const c = currentCollection();
+        if (!c) return emptyHTML('fa-circle-question', 'Not found', 'This list no longer exists.', '<button class="mu-btn primary" data-go="library">Back to library</button>');
+        const n = c.ids.length, dur = totalDuration(c.ids);
+        let h = '<div class="mu-hero">' + coverHTML(c.ids, c.icon) + '<div class="mu-hero-t"><div class="mu-kicker">' + esc(c.kind) + '</div><h1>' + esc(c.title) + '</h1>' +
+            (c.desc ? '<div class="mu-meta">' + esc(c.desc) + '</div>' : '') + '<div class="mu-meta">' + (c.pl ? 'By you · ' : '') + plural(n, 'song') + (dur ? ' · ' + fmtLong(dur) : '') + '</div></div></div>';
+        h += '<div class="mu-actions"><button class="mu-btn primary" data-act="play-coll"' + (n ? '' : ' disabled') + '><i class="fas fa-play"></i> Play</button>' +
+            '<button class="mu-btn" data-act="shuffle-coll"' + (n ? '' : ' disabled') + '><i class="fas fa-shuffle"></i> Shuffle</button>' +
+            '<button class="mu-ic bordered" data-act="coll-menu" aria-haspopup="menu" aria-label="More options for ' + esc(c.title) + '" style="width:44px;height:44px"><i class="fas fa-ellipsis"></i></button></div>';
+        if (!n) {
+            const msg = S.view.name === 'liked' ? 'Tap the heart on any song to collect it here.' : S.view.name === 'recent' ? 'Songs you play will show up here.'
+                : S.view.name === 'playlist' ? 'Open any song’s <b>⋯</b> menu and choose <b>Add to playlist</b>.' : 'Nothing here yet.';
+            return h + emptyHTML('fa-music', 'Nothing here yet', msg, '<button class="mu-btn" data-go="library"><i class="fas fa-layer-group"></i> Browse your library</button>');
+        }
+        return h + tableHTML(c.ids);
+    }
+
+    // ── Search ──
+    function viewSearch() {
+        let h = '<h1 class="mu-h1">Search</h1><div class="mu-sub">Look through your library and YouTube. Paste a YouTube video or playlist link to add it directly.</div>';
+        if (!S.q.trim()) {
+            return h + '<div class="mu-sec"><h2>Browse by mood</h2></div><div class="mu-chips" style="margin-top:0">' + MOODS.map(m => '<button class="mu-chip" data-mood="' + esc(m) + '">' + esc(m) + '</button>').join('') + '</div>';
+        }
+        return h + '<div id="muSearchBody"></div>';
+    }
+    function renderSearchResults() {
+        const host = $('#muSearchBody'); if (!host || S.view.name !== 'search') return;
+        const q = S.q.trim(), ql = q.toLowerCase();
+        let h = '';
+        const vid = videoIdFromUrl(q), plId = playlistIdFromUrl(q);
+        if (plId) {
+            h += '<div class="mu-note" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="flex:1;min-width:200px">YouTube playlist link detected.</span><button class="mu-btn primary" data-act="import-link" data-list="' + esc(plId) + '"><i class="fas fa-list"></i> Import playlist</button></div>';
+        }
+        if (vid) {
+            h += '<div class="mu-note" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="flex:1;min-width:200px">YouTube link detected.</span><button class="mu-btn primary" data-act="add-link" data-vid="' + esc(vid) + '"' + (byId(vid) ? ' disabled' : '') + '><i class="fas fa-plus"></i> ' + (byId(vid) ? 'Already in library' : 'Add to library') + '</button></div>';
+        }
+        const mine = S.lib.filter(t => (t.title + ' ' + artistOf(t)).toLowerCase().includes(ql));
+        h += '<div class="mu-sec" style="margin-top:26px"><h2>In your library</h2><span class="mu-sub" style="margin:0">' + (mine.length + (mine.length === 1 ? ' match' : ' matches')) + '</span></div>';
+        h += mine.length ? '<div role="list" id="muRows" aria-label="Library matches">' + mine.slice(0, 20).map((t, i) => rowHTML(t, i)).join('') + '</div>' : '<div class="mu-note">Nothing in your library matches “' + esc(q) + '”.</div>';
+        if (!vid && !plId) {
+            h += '<div class="mu-sec"><h2>Songs</h2></div>';
+            if (S.yt.status === 'loading') h += '<div class="mu-grid">' + '<div class="mu-skel"></div>'.repeat(6) + '</div>';
+            else if (S.yt.status === 'error') h += '<div class="mu-note err">' + esc(S.yt.error) + '</div>';
+            else if (S.yt.status === 'ok') h += (S.yt.note ? '<div class="mu-note">' + esc(S.yt.note) + '</div>' : '') + (S.yt.items.length ? '<div class="mu-grid">' + S.yt.items.map(ytCardHTML).join('') + '</div>' : '<div class="mu-note">No results for “' + esc(q) + '”.</div>');
+        }
+        host.innerHTML = h;
+        markPlaying();
+    }
+
+    // ── Explore ──
+    const MOODS = ['Lo-fi coding beats', 'Deep focus music', 'Chill study mix', 'Synthwave', 'Jazz for studying', 'Classical piano', 'Khmer songs', 'Pop hits', 'Gaming music', 'Rain sounds'];
+    function viewExplore() {
+        let h = '<h1 class="mu-h1">Explore</h1><div class="mu-sub">Pick a mood and FlameTech searches YouTube for it. Add what you like to your library.</div>' +
+            '<div class="mu-chips">' + MOODS.map(m => '<button class="mu-chip' + (S.ex.mood === m ? ' is-active' : '') + '" data-mood="' + esc(m) + '">' + esc(m) + '</button>').join('') + '</div>';
+        if (S.ex.status === 'idle') return h + emptyHTML('fa-compass', 'What are you in the mood for?', 'Choose a mood above to discover music.');
+        h += '<div class="mu-sec"><h2>' + esc(S.ex.mood) + '</h2></div>';
+        if (S.ex.status === 'loading') return h + '<div class="mu-grid">' + '<div class="mu-skel"></div>'.repeat(8) + '</div>';
+        if (S.ex.status === 'error') return h + '<div class="mu-note err">' + esc(S.ex.error) + '</div>';
+        return h + (S.ex.note ? '<div class="mu-note">' + esc(S.ex.note) + '</div>' : '') + (S.ex.items.length ? '<div class="mu-grid" style="margin-top:14px">' + S.ex.items.map(ytCardHTML).join('') + '</div>' : '<div class="mu-note">No results — try another mood.</div>');
+    }
+
+    // ── Router ──
+    function render(keepScroll) {
+        const v = S.view;
+        let html;
+        if (v.name === 'home') html = viewHome();
+        else if (v.name === 'library') html = viewLibrary();
+        else if (v.name === 'search') html = viewSearch();
+        else if (v.name === 'explore') html = viewExplore();
+        else html = viewCollection();
+        const sc = $('#muScroll'), top = sc.scrollTop;
+        viewEl.innerHTML = html;
+        viewEl.style.animation = 'none'; void viewEl.offsetWidth; viewEl.style.animation = keepScroll ? 'none' : '';
+        sc.scrollTop = keepScroll ? top : 0;
+        if (v.name === 'search') renderSearchResults();
+        markNav(); markPlaying();
+        $('#muBack').disabled = S.hpos <= 0; $('#muFwd').disabled = S.hpos >= S.hist.length - 1;
+    }
+    function same(a, b) { return a.name === b.name && (a.id || '') === (b.id || ''); }
+    function go(v, replace) {
+        closeMenu(false);
+        if (!same(v, S.view)) {
+            if (replace) S.hist[S.hpos] = v; else { S.hist = S.hist.slice(0, S.hpos + 1); S.hist.push(v); S.hpos = S.hist.length - 1; }
+            S.view = v;
+        }
+        render(false);
+        if (v.name === 'search') { const i = $('#muSearch'); if (i && document.activeElement !== i) i.focus({ preventScroll: true }); }
+    }
+    function histGo(d) {
+        const p = S.hpos + d; if (p < 0 || p >= S.hist.length) return;
+        S.hpos = p; S.view = S.hist[p]; render(false);
+    }
+    function markNav() {
+        const v = S.view;
+        $$('.mu-nav[data-go], .mu-bnav [data-go]').forEach(b => {
+            const t = b.dataset.go;
+            const active = t === v.name || (t === 'library' && ['playlist', 'artist'].includes(v.name));
+            b.classList.toggle('is-active', active); if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+        });
+        $$('.mu-pl-item').forEach(b => b.classList.toggle('is-active', v.name === 'playlist' && v.id === b.dataset.pl));
+    }
+    function renderRail() {
+        $('#muRailPl').innerHTML = S.pls.length ? S.pls.map(p => {
+            const c = collection({ name: 'playlist', id: p.id });
+            return '<button type="button" class="mu-pl-item' + (S.view.name === 'playlist' && S.view.id === p.id ? ' is-active' : '') + '" data-pl="' + esc(p.id) + '">' + coverHTML(c.ids, 'fa-music', 'sm') + '<span>' + esc(p.name) + '</span></button>';
+        }).join('') : '<div class="mu-sub" style="padding:6px 8px">No playlists yet.</div>';
+    }
+
+    // ── Now-playing markers (no full re-render on every tick) ──
+    function markPlaying() {
+        const cur = currentVideoId(), playing = !!(S.es && S.es.isPlaying);
+        $$('.mu-row').forEach(r => { const on = r.dataset.id === cur; r.classList.toggle('is-current', on); r.classList.toggle('is-playing', on && playing); if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
+        $$('.mu-card[data-id]').forEach(c => { const on = c.dataset.id === cur; c.classList.toggle('is-current', on); const f = $('.mu-fab', c); if (f) { f.classList.toggle('is-playing', on && playing); f.innerHTML = '<i class="fas ' + (on && playing ? 'fa-pause' : 'fa-play') + '"></i>'; } });
+    }
+
+    // ══════════ Player (bottom bar + now-playing sheet) ══════════
+    let lastSig = '';
+    function renderPlayer(force) {
+        const st = S.es || {}, t = st.track, playing = !!st.isPlaying;
+        const sig = [t && t.videoId, t && t.title, playing, st.isShuffle, st.isLoop, st.volume].join('|');
+        const changed = sig !== lastSig || force; lastSig = sig;
+        const dur = st.duration || 0, cur = st.currentTime || 0, pct = dur > 0 ? Math.min(100, cur / dur * 100) : 0;
+        if (changed) {
+            $$('[data-bind="title"]').forEach(e => e.textContent = t ? t.title : 'Nothing playing');
+            $$('[data-bind="channel"]').forEach(e => e.textContent = t ? artistOf(t) : 'Pick a song to start');
+            $$('[data-bind="art"]').forEach(e => { if (t) { e.src = thumbOf(t); e.alt = 'Cover art for ' + t.title; e.hidden = false; } else { e.hidden = true; e.removeAttribute('src'); e.alt = ''; } });
+            $$('[data-bind="art-ph"]').forEach(e => e.hidden = !!t);
+            $$('[data-bind="play"]').forEach(e => { e.classList.toggle('is-playing', playing); e.setAttribute('aria-label', playing ? 'Pause' : 'Play'); e.innerHTML = '<i class="fas ' + (playing ? 'fa-pause' : 'fa-play') + '"></i>'; });
+            $$('[data-bind="shuffle"]').forEach(e => { e.classList.toggle('is-on', !!st.isShuffle); e.setAttribute('aria-pressed', !!st.isShuffle); });
+            $$('[data-bind="loop"]').forEach(e => { e.classList.toggle('is-on', !!st.isLoop); e.setAttribute('aria-pressed', !!st.isLoop); });
+            const vol = st.volume == null ? 80 : st.volume;
+            $$('[data-bind="vol"]').forEach(e => { e.value = vol; e.style.setProperty('--pct', vol + '%'); });
+            $$('[data-bind="mute"]').forEach(e => { e.setAttribute('aria-label', vol === 0 ? 'Unmute' : 'Mute'); e.innerHTML = '<i class="fas ' + (vol === 0 ? 'fa-volume-xmark' : vol < 40 ? 'fa-volume-low' : 'fa-volume-high') + '"></i>'; });
+            refreshLikes();
+        }
+        $$('[data-bind="cur"]').forEach(e => e.textContent = fmt(cur));
+        $$('[data-bind="dur"]').forEach(e => e.textContent = dur ? fmt(dur) : '0:00');
+        if (!S.seeking) $$('[data-bind="seek"]').forEach(e => { e.value = pct; e.style.setProperty('--pct', pct + '%'); });
+        $$('[data-bind="prog"]').forEach(e => e.style.setProperty('--pct', pct + '%'));
+    }
+    let lastQSig = '';
+    function renderQueueBadge() {
+        const n = S.es && S.es.queue ? S.es.queue.length : 0, b = $('#muQBadge');
+        b.hidden = !n; b.textContent = n;
+    }
+    function renderQueue() {
+        const st = S.es || {}, t = st.track, queue = st.queue || [];
+        let h = '';
+        h += '<div class="mu-q-label">Now playing</div>';
+        h += t ? '<div class="mu-q-item now" data-qnow><img src="' + esc(thumbOf(t)) + '" alt=""><div><div class="t">' + esc(t.title) + '</div><div class="a">' + esc(artistOf(t)) + '</div></div></div>'
+            : '<div class="mu-sub" style="padding:4px 8px">Nothing playing yet.</div>';
+        h += '<div class="mu-q-label"><span>Next in queue</span>' + (queue.length ? '<button class="mu-link" data-act="clear-queue">Clear queue</button>' : '') + '</div>';
+        h += queue.length ? queue.map((q, i) => '<div class="mu-q-item" data-qi="' + i + '" tabindex="0" role="button" aria-label="Play ' + esc(q.title) + ' now"><img src="' + esc(thumbOf(q)) + '" alt=""><div><div class="t">' + esc(q.title) + '</div><div class="a">' + esc(artistOf(q)) + '</div></div>' +
+            '<button type="button" class="mu-ic" data-act="dequeue" data-qi="' + i + '" aria-label="Remove ' + esc(q.title) + ' from queue"><i class="fas fa-xmark"></i></button></div>').join('')
+            : '<div class="mu-sub" style="padding:4px 8px">Use <b>⋯ → Play next / Add to queue</b> on any song.</div>';
+        // what comes after the queue (follows the active list)
+        const ids = st.contextIds ? st.contextIds.filter(id => byId(id)) : S.lib.map(x => x.videoId);
+        const cursor = st.contextCursor || (t && t.videoId), pos = ids.indexOf(cursor);
+        h += '<div class="mu-q-label"><span>Next from ' + esc(st.contextIds ? (S.ctxName || 'this list') : 'Your Library') + '</span></div>';
+        if (st.isShuffle) h += '<div class="mu-sub" style="padding:4px 8px">Shuffle is on — the next song is picked at random.</div>';
+        else {
+            const up = pos >= 0 ? ids.slice(pos + 1, pos + 21) : [];
+            h += up.length ? up.map(id => { const x = byId(id); return '<div class="mu-q-item" data-qplay="' + esc(id) + '" tabindex="0" role="button" aria-label="Play ' + esc(x.title) + ' now"><img src="' + esc(thumbOf(x)) + '" alt=""><div><div class="t">' + esc(x.title) + '</div><div class="a">' + esc(artistOf(x)) + '</div></div></div>'; }).join('')
+                : '<div class="mu-sub" style="padding:4px 8px">That’s the end of the list.</div>';
+        }
+        $('#muQBody').innerHTML = h;
+    }
+    function queueOpen() { return $('#muQueue').classList.contains('open'); }
+    function setQueue(open) {
+        const q = $('#muQueue'); q.classList.toggle('open', open); q.setAttribute('aria-hidden', !open);
+        $('#muQueueBtn').setAttribute('aria-expanded', open);
+        if (open) { renderQueue(); const c = $('[data-act="close-queue"]', q); if (c) c.focus({ preventScroll: true }); }
+    }
+    function setNow(open) {
+        const n = $('#muNow'); n.classList.toggle('open', open);
+        if (open) { renderPlayer(true); const c = $('.mu-now-close', n); if (c) c.focus({ preventScroll: true }); }
+    }
+
+    // ══════════ Engine subscription ══════════
+    function persistDuration(st) {
+        if (!st.track || !(st.duration > 1)) return;
+        const t = byId(st.track.videoId), d = Math.round(st.duration);
+        if (t && t.dur !== d) { t.dur = d; saveLib(false); }
+    }
+    function onEngine(st) {
+        const prev = S.es; S.es = st;
+        const prevId = prev && prev.track ? prev.track.videoId : null, nowId = st.track ? st.track.videoId : null;
+        const trackChanged = prevId !== nowId, playChanged = !prev || prev.isPlaying !== st.isPlaying;
+        if (trackChanged && nowId && st.isPlaying) pushRecent(nowId);
+        persistDuration(st);
+        renderPlayer(false);
+        if (trackChanged || playChanged) markPlaying();
+        const qs = [(st.queue || []).map(q => q.videoId).join(','), st.contextCursor, st.isShuffle, nowId].join('|');
+        if (qs !== lastQSig) { lastQSig = qs; renderQueueBadge(); if (queueOpen()) renderQueue(); }
+        if (st.notice && st.notice !== S.lastNotice) { S.lastNotice = st.notice; toast(st.notice, 4500); }
+        else if (!st.notice) S.lastNotice = null;
+    }
+
+    // ══════════ Events ══════════
+    const MU = $('#mu');
+    function listIdsFor(el) {
+        // ids of the list the clicked row/card belongs to, so next/previous follow it
+        const card = el.closest('.mu-card[data-ctx]');
+        if (card) { const c = collection({ name: card.dataset.ctx }); return c ? { ids: c.ids, name: c.title } : null; }
+        if (S.view.name === 'search') return { ids: $$('.mu-row').map(r => r.dataset.id), name: 'Search results' };
+        const c = currentCollection();
+        return c ? { ids: c.ids, name: c.title } : null;
+    }
+    function playFromEl(el, id) {
+        const l = listIdsFor(el);
+        if (l && l.ids.includes(id)) playIds(l.ids, id, false, l.name); else playOne(id);
+    }
+    async function ytPlay(key) {
+        const it = findItem(key); if (!it) return;
+        if (needEngine()) return;
+        const vid = await addItem(it, true) || (it.videoId && byId(it.videoId) ? it.videoId : null);
+        if (!vid) return;
+        playOne(vid);
+        if (S.view.name === 'search' || S.view.name === 'explore') render(true);
+    }
+
+    MU.addEventListener('click', e => {
+        const t = e.target;
+        // navigation
+        const g = t.closest('[data-go]');
+        if (g && !t.closest('.mu-menu')) { if (g.dataset.tab) S.libTab = g.dataset.tab; go({ name: g.dataset.go }); return; }
+        const gj = t.closest('[data-go-json]');
+        if (gj && !t.closest('[data-act]')) { go(JSON.parse(gj.dataset.goJson)); return; }
+        const pl = t.closest('.mu-pl-item'); if (pl) { go({ name: 'playlist', id: pl.dataset.pl }); return; }
+        const lt = t.closest('[data-libtab]'); if (lt) { S.libTab = lt.dataset.libtab; render(true); return; }
+        const mood = t.closest('[data-mood]'); if (mood) { if (S.view.name !== 'explore') go({ name: 'explore' }); loadMood(mood.dataset.mood); return; }
+        if (t.closest('[data-qnow]')) return;
+
+        const a = t.closest('[data-act]');
+        if (a) {
+            const act = a.dataset.act, row = a.closest('[data-id]'), id = row ? row.dataset.id : null;
+            switch (act) {
+                case 'toggle': if (!needEngine()) engine.togglePlay(); return;
+                case 'import-pl': askImportPlaylist(); return;
+                case 'import-link': importYouTubePlaylist(a.dataset.list); return;
+                case 'prev': if (engine) engine.prev(); return;
+                case 'next': if (engine) engine.next(); return;
+                case 'shuffle': if (engine) engine.toggleShuffle(); return;
+                case 'loop': if (engine) engine.toggleLoop(); return;
+                case 'mute': if (engine) { const v = S.es ? S.es.volume : 80; if (v > 0) { S.premute = v; engine.setVolume(0); } else engine.setVolume(S.premute || 80); } return;
+                case 'like-now': if (currentVideoId()) toggleLike(currentVideoId()); return;
+                case 'toggle-queue': setQueue(!queueOpen()); return;
+                case 'close-queue': setQueue(false); return;
+                case 'open-now': setNow(true); return;
+                case 'close-now': setNow(false); return;
+                case 'clear-queue': if (engine) { engine.clearQueue(); toast('Queue cleared'); } return;
+                case 'dequeue': if (engine) engine.dequeue(+a.dataset.qi); return;
+                case 'new-playlist': newPlaylist(); return;
+                case 'like': if (id) toggleLike(id); return;
+                case 'artist': go({ name: 'artist', id: a.dataset.artist }); return;
+                case 'menu': if (id) songMenu(id, a, 0, 0, S.view.name === 'playlist' ? S.view.id : null); return;
+                case 'coll-menu': { const c = currentCollection(); if (c) collectionMenu(c, a); return; }
+                case 'play-lib': playIds(S.lib.map(x => x.videoId), null, false, 'Your Library'); return;
+                case 'shuffle-lib': playIds(S.lib.map(x => x.videoId), null, true, 'Your Library'); return;
+                case 'play-coll': case 'shuffle-coll': {
+                    const key = a.closest('[data-go-json]'); const c = key ? collection(JSON.parse(key.dataset.goJson)) : currentCollection();
+                    if (c) playIds(c.ids, null, act === 'shuffle-coll', c.title); return;
+                }
+                case 'play-card': { const card = a.closest('.mu-card'); const cur = currentVideoId(); if (card.dataset.id === cur && engine) engine.togglePlay(); else playFromEl(card, card.dataset.id); return; }
+                case 'yt-add': { const it = findItem(a.closest('[data-yt]').dataset.yt); if (it) addItem(it).then(r => { if (r) render(true); }); return; }
+                case 'yt-play': ytPlay(a.closest('[data-yt]').dataset.yt); return;
+                case 'add-link': addFromLink(a.dataset.vid); return;
+            }
+            return;
+        }
+        // whole row / card click
+        const row = t.closest('.mu-row'); if (row) { playFromEl(row, row.dataset.id); return; }
+        const card = t.closest('.mu-card[data-id]'); if (card) { playFromEl(card, card.dataset.id); return; }
+        const ytc = t.closest('.mu-card[data-yt]'); if (ytc) { ytPlay(ytc.dataset.yt); return; }
+        const qi = t.closest('[data-qi]'); if (qi && qi.classList.contains('mu-q-item')) { if (engine) engine.playFromQueue(+qi.dataset.qi); return; }
+        const qp = t.closest('[data-qplay]'); if (qp) { const c = S.es && S.es.contextIds; if (engine) { if (c) engine.playContext(c, qp.dataset.qplay); else engine.playTrack(idxOf(qp.dataset.qplay)); } return; }
+        // phone: tapping the mini player opens the sheet
+        if (t.closest('.mu-player') && innerWidth <= 768) setNow(true);
+    });
+    MU.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button, a, input')) {
+            const el = e.target.closest('.mu-row, .mu-card, .mu-tile, .mu-q-item'); if (el) { e.preventDefault(); el.click(); }
+        }
+    });
+    MU.addEventListener('contextmenu', e => {
+        const row = e.target.closest('.mu-row, .mu-card[data-id]');
+        if (row && row.dataset.id) { e.preventDefault(); songMenu(row.dataset.id, null, e.clientX, e.clientY, S.view.name === 'playlist' ? S.view.id : null); }
+    });
+    // collection menu "more" on rows uses the ⋯ button; seek & volume sliders:
+    MU.addEventListener('input', e => {
+        const el = e.target; if (!el.matches || !el.matches('.mu-range')) return;
+        const v = parseFloat(el.value);
+        el.style.setProperty('--pct', v + '%');
+        if (el.dataset.bind === 'seek') { S.seeking = true; $$('.mu-seek').forEach(s => s.classList.add('dragging')); if (engine) engine.seekToPercent(v); const d = (S.es && S.es.duration) || 0; $$('[data-bind="cur"]').forEach(c => c.textContent = fmt(d * v / 100)); $$('[data-bind="seek"]').forEach(o => { o.value = v; o.style.setProperty('--pct', v + '%'); }); }
+        else if (el.dataset.bind === 'vol' && engine) engine.setVolume(Math.round(v));
+    });
+    const endSeek = () => { if (S.seeking) { S.seeking = false; $$('.mu-seek').forEach(s => s.classList.remove('dragging')); } };
+    MU.addEventListener('change', endSeek); document.addEventListener('pointerup', () => setTimeout(endSeek, 80));
+
+    // top bar
+    const search = $('#muSearch'), clearBtn = $('#muSearchClear');
+    search.addEventListener('input', () => {
+        S.q = search.value; clearBtn.hidden = !S.q;
+        if (S.view.name !== 'search') go({ name: 'search' }); else if (!S.q.trim() || !$('#muSearchBody')) render(true);
+        clearTimeout(searchTimer);
+        const q = S.q.trim();
+        if (!q) { S.yt = { q: '', status: 'idle', items: [], error: '' }; return; }
+        renderSearchResults();
+        if (videoIdFromUrl(q) || playlistIdFromUrl(q)) return;
+        searchTimer = setTimeout(() => runSearch(q), 450);
+    });
+    search.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(searchTimer); const q = search.value.trim(); if (q && !videoIdFromUrl(q) && !playlistIdFromUrl(q)) runSearch(q); } else if (e.key === 'Escape') { search.value = ''; search.dispatchEvent(new Event('input')); } });
+    clearBtn.addEventListener('click', () => { search.value = ''; search.dispatchEvent(new Event('input')); search.focus(); });
+    $('#muBack').addEventListener('click', () => histGo(-1));
+    $('#muFwd').addEventListener('click', () => histGo(1));
+
+    // rail expand / collapse
+    function setRail(open, persist) {
+        MU.dataset.rail = open ? 'open' : 'closed';
+        const b = $('#muRailToggle');
+        b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Collapse sidebar' : 'Expand sidebar');
+        $('.mu-tip', b).textContent = open ? 'Collapse sidebar' : 'Expand sidebar';
+        if (persist) { try { localStorage.setItem(K.rail, open ? 'open' : 'closed'); } catch (_) {} }
+    }
+    $('#muRailToggle').addEventListener('click', () => setRail(MU.dataset.rail !== 'open', true));
+    try { setRail(localStorage.getItem(K.rail) === 'open', false); } catch (_) { setRail(false, false); }
+    // profile → the existing FlameTech site menu (account, goals, settings…)
+    $('#muProfile').addEventListener('click', () => $('#sidebarToggle').click());
+    (function () { const n = $('#userNameDisplay'); if (n) { const sync = () => $('#muProfileName').textContent = n.textContent || 'Guest'; sync(); new MutationObserver(sync).observe(n, { childList: true, characterData: true, subtree: true }); } })();
+
+    // keyboard
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            if ($('#muDlgBg').classList.contains('open')) return closeDialog(null);
+            if (menuEl.classList.contains('open')) return closeMenu(true);
+            if ($('#muNow').classList.contains('open')) return setNow(false);
+            if (queueOpen()) return setQueue(false);
+        }
+        if (e.key === 'Escape' && $('#sidebar') && $('#sidebar').classList.contains('active')) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (e.code === 'Space' && !['input', 'textarea', 'button', 'a', 'select'].includes(tag) && !e.target.closest('.mu-row, .mu-card, .mu-tile, .mu-q-item') && engine) { e.preventDefault(); engine.togglePlay(); }
+        if (e.key === '/' && !['input', 'textarea'].includes(tag)) { e.preventDefault(); go({ name: 'search' }); }
+    });
+
+    // ══════════ Layout: fit under the FlameTech header and above the shell taskbar ══════════
+    function layout() {
+        const hd = document.querySelector('header');
+        const top = hd ? Math.round(hd.getBoundingClientRect().bottom) + 8 : 90;
+        MU.style.setProperty('--mu-top', top + 'px');
+        let bot = 0;
+        try { // the shell's pinned-pages taskbar floats over the iframe; keep clear of it
+            const tb = window.parent.document.querySelector('.ft-taskbar-inner');
+            if (tb && tb.offsetHeight) bot = tb.offsetHeight + 22;
+        } catch (_) {}
+        MU.style.setProperty('--mu-bot', bot + 'px');
+        const pl = $('#muPlayer'); if (pl) MU.style.setProperty('--ph', Math.round(pl.getBoundingClientRect().height) + 'px');
+    }
+    window.addEventListener('resize', layout);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(layout); const hd = document.querySelector('header'); if (hd) ro.observe(hd); ro.observe($('#muPlayer')); try { const tb = window.parent.document.querySelector('.ft-taskbar'); if (tb) ro.observe(tb); } catch (_) {} }
+    setInterval(layout, 2000);
+
+    // ══════════ Site chrome that was already on this page ══════════
+    const sidebar = $('#sidebar'), sidebarToggle = $('#sidebarToggle'), overlay = $('#overlay');
+    function openSidebar() { sidebar.classList.add('active'); overlay.classList.add('active'); sidebarToggle.classList.add('hidden'); }
+    function closeSidebarFn() { sidebar.classList.remove('active'); overlay.classList.remove('active'); sidebarToggle.classList.remove('hidden'); }
+    sidebarToggle.addEventListener('click', openSidebar);
+    $('#closeSidebar').addEventListener('click', closeSidebarFn);
+    overlay.addEventListener('click', closeSidebarFn);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && sidebar.classList.contains('active')) closeSidebarFn(); });
+
+    const themeToggle = $('#themeToggle');
+    const savedTheme = localStorage.getItem('flametech-theme') || 'light';
+    if (savedTheme === 'light') { document.body.classList.add('light-mode'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('flametech-theme', isLight ? 'light' : 'dark');
+        themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    const profilePicInput = $('#profilePicInput'), profilePicImg = $('#profilePicImg'), profilePicIcon = $('#profilePicIcon');
+    profilePicIcon.addEventListener('click', () => { profilePicInput.value = ''; profilePicInput.click(); });
+    profilePicInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) { profilePicImg.src = URL.createObjectURL(this.files[0]); profilePicImg.style.display = 'block'; profilePicIcon.style.display = 'none'; }
+    });
+    profilePicImg.addEventListener('click', () => { profilePicInput.value = ''; profilePicInput.click(); });
+
+    // ══════════ Init ══════════
+    let unsubscribe = null;
+    cleanup();
+    renderRail();
+    layout();
+    render(false);
+    if (engine) {
+        engine.syncLibrary();
+        onEngine(engine.getState());
+        unsubscribe = engine.subscribe(onEngine);
+    } else {
+        renderPlayer(true);
+        toast('Open this page from the FlameTech app to play music', 4000);
+    }
+    // the shell swaps this page's iframe on navigation — stop listening so nothing leaks
+    window.addEventListener('pagehide', () => { if (unsubscribe) unsubscribe(); });
+    setTimeout(layout, 300);
+    })();
+    </script>
+<script>
+(function() {
+    function closeLearningDropdowns(except) {
+        document.querySelectorAll('.learning-dropdown').forEach(function(dropdown) {
+            if (dropdown === except) return;
+            var menu = dropdown.querySelector('.learning-dropdown-menu');
+            var button = dropdown.querySelector('.learning-drop-btn');
+            if (menu) menu.classList.remove('active');
+            if (button) button.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.learning-dropdown').forEach(function(dropdown) {
+            var button = dropdown.querySelector('.learning-drop-btn');
+            var menu = dropdown.querySelector('.learning-dropdown-menu');
+            if (!button || !menu) return;
+
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var shouldOpen = !menu.classList.contains('active');
+                closeLearningDropdowns(dropdown);
+                menu.classList.toggle('active', shouldOpen);
+                button.setAttribute('aria-expanded', String(shouldOpen));
+            });
+
+            menu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+
+        document.addEventListener('click', function() {
+            closeLearningDropdowns();
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closeLearningDropdowns();
+        });
+    });
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

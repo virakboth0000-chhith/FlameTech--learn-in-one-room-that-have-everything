@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ft.png" type="image/x-icon">
+    <title>FlameTech | Backup & Restore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #01012b;
+            --darker: #000015;
+            --light: #f0f0f0;
+            --accent: #d1f7ff;
+            --primary-dark: #d1004a;
+            --bg-secondary: rgba(0, 0, 20, 0.8);
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #aaa;
+            --text-accent: var(--accent);
+            --border-primary: rgba(255, 42, 109, 0.3);
+            --border-secondary: rgba(255, 42, 109, 0.2);
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+            --shadow-secondary: rgba(255, 42, 109, 0.5);
+            --editor-bg: rgba(0, 0, 0, 0.38);
+            --editor-fg: #e6edf3;
+            --gutter-fg: rgba(255, 255, 255, 0.28);
+            --console-bg: rgba(0, 0, 0, 0.45);
+        }
+
+        .light-mode {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #f0f0f0;
+            --darker: #ffffff;
+            --light: #01012b;
+            --accent: #d1f7ff;
+            --bg-secondary: rgba(255, 255, 255, 0.8);
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --bg-card-hover: rgba(0, 0, 0, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #555;
+            --shadow-primary: rgba(0, 0, 0, 0.1);
+            --shadow-secondary: rgba(255, 42, 109, 0.3);
+            --editor-bg: rgba(255, 255, 255, 0.92);
+            --editor-fg: #172033;
+            --gutter-fg: rgba(0, 0, 0, 0.32);
+            --console-bg: rgba(255, 255, 255, 0.92);
+        }
+
+
+        body { background: linear-gradient(135deg, var(--darker), var(--dark)); color: var(--text-primary); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+        .backhome { text-decoration: none; color: var(--secondary); font-weight: 600; width: fit-content; }
+        header { text-align: center; }
+        header h1 { color: var(--secondary); font-size: 2.2rem; margin-bottom: 8px; font-weight: 700; }
+        .subtitle { color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+        .panel { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 16px; padding: 18px 20px; }
+        .panel h2 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+        .panel h2 i { color: var(--secondary); }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .tile { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 16px; padding: 16px 18px; }
+        .tile .lbl { color: var(--text-secondary); font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+        .tile .val { font-size: 1.9rem; font-weight: 700; color: var(--secondary); margin: 6px 0 2px; }
+        .tile .sub { color: var(--text-secondary); font-size: .82rem; }
+        .btn { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-secondary); border-radius: 10px; padding: 9px 14px; font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: background .2s, border-color .2s; }
+        .btn:hover { background: var(--bg-card-hover); border-color: var(--primary); }
+        .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+        .btn.primary:hover { background: var(--primary-dark); }
+        .btn.danger { border-color: #ef4444; color: #ef4444; }
+        .btn:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+        .bar { height: 10px; border-radius: 99px; background: rgba(128,128,128,.25); overflow: hidden; }
+        .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+        .toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 10px); background: var(--darker); color: var(--text-primary); border: 1px solid var(--border-primary); padding: 10px 18px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .25s; z-index: 2000; max-width: 90vw; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .muted { color: var(--text-secondary); }
+        footer { text-align: center; color: var(--text-secondary); font-size: .85rem; padding: 6px 0 70px; }
+        footer a { color: var(--secondary); text-decoration: none; }
+        @media (max-width: 640px) { header h1 { font-size: 1.7rem; } }
+
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        .row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--border-secondary); }
+        .row:last-child { border-bottom: 0; }
+        .row input { accent-color: var(--primary); width: 17px; height: 17px; flex: none; }
+        .row .nm { flex: 1; min-width: 0; }
+        .row .nm small { display: block; color: var(--text-secondary); overflow-wrap: anywhere; }
+        .row .sz { color: var(--text-secondary); font-size: .82rem; white-space: nowrap; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .drop { border: 2px dashed var(--border-primary); border-radius: 14px; padding: 22px; text-align: center; color: var(--text-secondary); cursor: pointer; }
+        .drop.over { border-color: var(--secondary); background: var(--bg-card-hover); }
+        .note { background: var(--bg-card-hover); border-radius: 10px; padding: 10px 12px; color: var(--text-secondary); font-size: .88rem; line-height: 1.5; margin-top: 12px; }
+        .warn { color: #f59e0b; }
+        @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+        .theme-toggle {
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+            background: var(--dark); color: var(--light); border: none; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(255, 42, 109, 0.5); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--secondary); transform: scale(1.08); }
+        .light-mode .theme-toggle { background: rgba(255, 255, 255, 0.9); color: #374151; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .light-mode .theme-toggle:hover { background: #f6cf45; color: white; }
+    </style>
+    <link rel="stylesheet" href="flametech-light-mode.css">
+    <link rel="stylesheet" href="flametech-dark-mode.css">
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><i class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="h.html" class="backhome" id="backhome"><i class="fas fa-home"></i> Back to Room</a>
+
+        <header>
+            <h1>FlameTech | Backup &amp; Restore</h1>
+            <p class="subtitle">All your FlameTech data lives in this browser. Save a backup file so you never lose your notes, snippets, skills, code and settings, and restore it on any device.</p>
+        </header>
+        <section class="tiles" aria-label="Backup status">
+            <div class="tile"><div class="lbl"><i class="fas fa-database"></i> Items stored</div><div class="val" id="sItems">0</div><div class="sub" id="sSize">0 KB</div></div>
+            <div class="tile"><div class="lbl"><i class="fas fa-clock-rotate-left"></i> Last backup</div><div class="val" id="sLast" style="font-size:1.3rem">Never</div><div class="sub" id="sLastSub">Make your first backup</div></div>
+        </section>
+        <div class="cols">
+            <section class="panel"><h2><i class="fas fa-download"></i> Back up</h2>
+                <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn" id="allBtn">Select all</button><button class="btn" id="noneBtn">Select none</button></div>
+                <div id="list"></div>
+                <div class="actions"><button class="btn primary" id="exportBtn"><i class="fas fa-file-arrow-down"></i> Download backup</button></div>
+                <div class="note"><i class="fas fa-triangle-exclamation warn"></i> The backup file contains your profile and settings in plain text. Keep it private.</div></section>
+            <section class="panel"><h2><i class="fas fa-upload"></i> Restore</h2>
+                <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a backup file"><i class="fas fa-file-import" style="font-size:1.6rem;margin-bottom:8px;display:block"></i>Drop a backup file here, or click to choose one<input type="file" id="fileIn" accept=".json,application/json" style="display:none"></div>
+                <div id="preview" style="margin-top:12px"></div>
+                <div class="note">Restoring replaces data that has the same name. Anything else you have stays untouched. A restore only changes data in this browser.</div>
+                <hr style="border:0;border-top:1px solid var(--border-secondary);margin:16px 0">
+                <h2 style="font-size:1rem"><i class="fas fa-trash"></i> Start fresh</h2>
+                <p class="muted" style="font-size:.88rem;margin-bottom:10px">Erase all FlameTech data from this browser. Download a backup first.</p>
+                <button class="btn danger" id="wipeBtn"><i class="fas fa-trash"></i> Erase all FlameTech data</button></section>
+        </div>
+        <footer>Go back to your <a href="progress.html">Progress Dashboard</a> or the <a href="setting.html">Settings</a>.</footer>
+
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+    (function () {
+        'use strict';
+
+        var themeToggle = document.getElementById('themeToggle'), body = document.body;
+        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function setIcon() { themeToggle.innerHTML = body.classList.contains('light-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; }
+        if ((lsGet('flametech-theme') || 'dark') === 'light') body.classList.add('light-mode');
+        setIcon();
+        themeToggle.addEventListener('click', function () { body.classList.toggle('light-mode'); lsSet('flametech-theme', body.classList.contains('light-mode') ? 'light' : 'dark'); setIcon(); });
+        function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        var toastT;
+        function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400); }
+
+        var KEY_LAST = 'flametech-last-backup';
+        // Which stored items count as FlameTech data (the backup-date marker itself is excluded).
+        function isOurs(k) { return k !== KEY_LAST && /^(flametech|flametech-|ft[-_]|codejourney\.|learning-progress$|current-plan$)/i.test(k); }
+        var LABELS = {
+            'flametech-theme': 'Theme (light or dark)', 'flameTechUser': 'Profile and login', 'flameTechAvatar': 'Profile picture',
+            'flametech-snippets': 'Snippet Library', 'flametech-playground-v2': 'Code Playground project', 'flametech-playground': 'Old playground',
+            'flametech-skills': 'Skills Roadmap', 'flametech-calendar-events': 'Calendar events', 'flametechBlitzItTasks': 'Focus tasks (today)',
+            'flametechTaskHistory': 'Task history', 'flametechDailyProgressHistory': 'Daily progress history', 'flametechHabits': 'Habits',
+            'flametechWeekPlans': 'Week plans', 'flametechHobbyProgress': 'Hobby progress', 'learning-progress': 'Learning plan progress',
+            'current-plan': 'Current learning plan', 'codejourney.progress.v1': 'CodeJourney progress', 'flametechBlitzItStats': 'Timer stats (today)',
+            'flametechBlitzItGoal': 'Session goal', 'flametechShortcuts': 'Keyboard shortcuts', 'flameTechProfileSettings': 'Profile settings',
+            'flameTechAppearanceSettings': 'Appearance settings', 'flameTechNotificationSettings': 'Notification settings',
+            'flameTechPrivacySettings': 'Privacy settings', 'flameTechAccountSettings': 'Account settings'
+        };
+        function allKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (isOurs(k)) out.push(k); } } catch (e) {} return out.sort(); }
+        function kb(n) { return n < 1024 ? n + ' B' : (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB'; }
+        function refresh() {
+            var keys = allKeys(), total = 0, html = '';
+            keys.forEach(function (k) {
+                var v = lsGet(k) || '', n = (k.length + v.length) * 2; total += n;
+                html += '<label class="row"><input type="checkbox" data-k="' + esc(k) + '" checked><span class="nm">' + esc(LABELS[k] || k) + '<small>' + esc(k) + '</small></span><span class="sz">' + kb(v.length) + '</span></label>';
+            });
+            document.getElementById('list').innerHTML = html || '<p class="muted" style="padding:10px 0">Nothing stored yet. Use FlameTech for a while, then come back.</p>';
+            document.getElementById('sItems').textContent = keys.length;
+            document.getElementById('sSize').textContent = kb(total) + ' in this browser';
+            var last = parseInt(lsGet(KEY_LAST), 10);
+            if (last) { var d = new Date(last), days = Math.floor((Date.now() - last) / 86400000); document.getElementById('sLast').textContent = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); document.getElementById('sLastSub').textContent = days === 0 ? 'Today' : days + ' day' + (days === 1 ? '' : 's') + ' ago'; }
+        }
+        document.getElementById('allBtn').onclick = function () { document.querySelectorAll('#list input').forEach(function (c) { c.checked = true; }); };
+        document.getElementById('noneBtn').onclick = function () { document.querySelectorAll('#list input').forEach(function (c) { c.checked = false; }); };
+        document.getElementById('exportBtn').onclick = function () {
+            var data = {}, n = 0;
+            document.querySelectorAll('#list input:checked').forEach(function (c) { var v = lsGet(c.dataset.k); if (v !== null) { data[c.dataset.k] = v; n++; } });
+            if (!n) { toast('Select at least one item'); return; }
+            var payload = { app: 'FlameTech', version: 1, exportedAt: new Date().toISOString(), data: data };
+            var a = document.createElement('a'), d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+            a.download = 'flametech-backup-' + stamp + '.json'; document.body.appendChild(a); a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+            lsSet(KEY_LAST, String(Date.now())); refresh(); toast('Backup downloaded (' + n + ' items)');
+        };
+
+        var pending = null;
+        function showPreview(obj, name) {
+            var pv = document.getElementById('preview');
+            if (!obj || obj.app !== 'FlameTech' || !obj.data || typeof obj.data !== 'object') { pending = null; pv.innerHTML = '<p class="warn"><i class="fas fa-circle-xmark"></i> That file is not a FlameTech backup.</p>'; return; }
+            var keys = Object.keys(obj.data).filter(function (k) { return isOurs(k) && typeof obj.data[k] === 'string'; });
+            if (!keys.length) { pending = null; pv.innerHTML = '<p class="warn">This backup has no usable data.</p>'; return; }
+            pending = { keys: keys, data: obj.data };
+            pv.innerHTML = '<p><b>' + esc(name) + '</b><br><span class="muted">Backed up ' + (obj.exportedAt ? esc(new Date(obj.exportedAt).toLocaleString()) : 'at an unknown time') + ' &middot; ' + keys.length + ' items</span></p>' +
+                '<div style="max-height:170px;overflow:auto;margin:8px 0">' + keys.map(function (k) { return '<div class="row"><span class="nm">' + esc(LABELS[k] || k) + '</span><span class="sz">' + (lsGet(k) !== null ? 'will replace' : 'new') + '</span></div>'; }).join('') + '</div>' +
+                '<button class="btn primary" id="restoreBtn"><i class="fas fa-rotate-left"></i> Restore these items</button>';
+            document.getElementById('restoreBtn').onclick = function () {
+                if (!window.confirm('Restore ' + pending.keys.length + ' items? Matching data in this browser will be replaced.')) return;
+                var ok = 0; pending.keys.forEach(function (k) { try { localStorage.setItem(k, pending.data[k]); ok++; } catch (e) {} });
+                pending = null; document.getElementById('preview').innerHTML = ''; refresh(); toast('Restored ' + ok + ' items. Reload other open FlameTech pages to see them.');
+                var t = lsGet('flametech-theme'); if (t) { body.classList.toggle('light-mode', t === 'light'); setIcon(); }
+            };
+        }
+        function readFile(file) {
+            if (!file) return;
+            if (file.size > 20 * 1024 * 1024) { toast('That file is too large'); return; }
+            var r = new FileReader();
+            r.onload = function () { var o = null; try { o = JSON.parse(String(r.result)); } catch (e) {} showPreview(o, file.name); };
+            r.readAsText(file);
+        }
+        var drop = document.getElementById('drop'), fin = document.getElementById('fileIn');
+        drop.addEventListener('click', function () { fin.click(); });
+        drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fin.click(); } });
+        fin.addEventListener('change', function () { readFile(fin.files[0]); fin.value = ''; });
+        ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+        ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('over'); }); });
+        drop.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files.length) readFile(e.dataTransfer.files[0]); });
+        document.getElementById('wipeBtn').onclick = function () {
+            var keys = allKeys(); if (!keys.length) { toast('Nothing to erase'); return; }
+            if (!window.confirm('Erase ' + keys.length + ' FlameTech items from this browser? This cannot be undone.')) return;
+            if (!window.confirm('Really erase everything? Make sure you downloaded a backup.')) return;
+            keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+            refresh(); toast('All FlameTech data erased');
+        };
+        refresh();
+
+    }());
+    </script>
+
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

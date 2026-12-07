@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="ft.png" type="image/x-icon">
+    <title>FlameTech | About & Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #01012b;
+            --darker: #000015;
+            --light: #f0f0f0;
+            --accent: #d1f7ff;
+            --primary-dark: #d1004a;
+            --bg-secondary: rgba(0, 0, 20, 0.8);
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --bg-card-hover: rgba(255, 255, 255, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #aaa;
+            --text-accent: var(--accent);
+            --border-primary: rgba(255, 42, 109, 0.3);
+            --border-secondary: rgba(255, 42, 109, 0.2);
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+            --shadow-secondary: rgba(255, 42, 109, 0.5);
+            --editor-bg: rgba(0, 0, 0, 0.38);
+            --editor-fg: #e6edf3;
+            --gutter-fg: rgba(255, 255, 255, 0.28);
+            --console-bg: rgba(0, 0, 0, 0.45);
+        }
+
+        .light-mode {
+            --primary: #ff2a6d;
+            --secondary: #05d9e8;
+            --dark: #f0f0f0;
+            --darker: #ffffff;
+            --light: #01012b;
+            --accent: #d1f7ff;
+            --bg-secondary: rgba(255, 255, 255, 0.8);
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --bg-card-hover: rgba(0, 0, 0, 0.1);
+            --text-primary: var(--light);
+            --text-secondary: #555;
+            --shadow-primary: rgba(0, 0, 0, 0.1);
+            --shadow-secondary: rgba(255, 42, 109, 0.3);
+            --editor-bg: rgba(255, 255, 255, 0.92);
+            --editor-fg: #172033;
+            --gutter-fg: rgba(0, 0, 0, 0.32);
+            --console-bg: rgba(255, 255, 255, 0.92);
+        }
+
+
+        body { background: linear-gradient(135deg, var(--darker), var(--dark)); color: var(--text-primary); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+        .backhome { text-decoration: none; color: var(--secondary); font-weight: 600; width: fit-content; }
+        header { text-align: center; }
+        header h1 { color: var(--secondary); font-size: 2.2rem; margin-bottom: 8px; font-weight: 700; }
+        .subtitle { color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+        .panel { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 16px; padding: 18px 20px; }
+        .panel h2 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+        .panel h2 i { color: var(--secondary); }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .tile { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 16px; padding: 16px 18px; }
+        .tile .lbl { color: var(--text-secondary); font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+        .tile .val { font-size: 1.9rem; font-weight: 700; color: var(--secondary); margin: 6px 0 2px; }
+        .tile .sub { color: var(--text-secondary); font-size: .82rem; }
+        .btn { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-secondary); border-radius: 10px; padding: 9px 14px; font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: background .2s, border-color .2s; }
+        .btn:hover { background: var(--bg-card-hover); border-color: var(--primary); }
+        .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+        .btn.primary:hover { background: var(--primary-dark); }
+        .btn.danger { border-color: #ef4444; color: #ef4444; }
+        .btn:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+        .bar { height: 10px; border-radius: 99px; background: rgba(128,128,128,.25); overflow: hidden; }
+        .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+        .toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 10px); background: var(--darker); color: var(--text-primary); border: 1px solid var(--border-primary); padding: 10px 18px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .25s; z-index: 2000; max-width: 90vw; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .muted { color: var(--text-secondary); }
+        footer { text-align: center; color: var(--text-secondary); font-size: .85rem; padding: 6px 0 70px; }
+        footer a { color: var(--secondary); text-decoration: none; }
+        @media (max-width: 640px) { header h1 { font-size: 1.7rem; } }
+
+        .hero { text-align: center; padding: 26px 20px; }
+        .hero .tag { color: var(--secondary); font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; }
+        .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+        .room { background: var(--bg-card); border: 1px solid var(--border-secondary); border-radius: 14px; padding: 16px; text-decoration: none; color: inherit; transition: transform .15s, border-color .2s; display: block; }
+        .room:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .room i { font-size: 1.4rem; color: var(--secondary); margin-bottom: 8px; display: block; }
+        .room b { display: block; margin-bottom: 4px; }
+        .room span { color: var(--text-secondary); font-size: .88rem; line-height: 1.5; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        form.contact { display: flex; flex-direction: column; gap: 10px; }
+        form.contact input, form.contact textarea { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-secondary); border-radius: 10px; padding: 10px 12px; font: inherit; width: 100%; }
+        form.contact textarea { min-height: 120px; resize: vertical; }
+        .chan { display: flex; flex-direction: column; gap: 8px; }
+        details { border-bottom: 1px solid var(--border-secondary); padding: 10px 0; }
+        details:last-child { border-bottom: 0; }
+        summary { cursor: pointer; font-weight: 600; }
+        details p { margin-top: 8px; color: var(--text-secondary); line-height: 1.6; }
+        .note { background: var(--bg-card-hover); border-radius: 10px; padding: 10px 12px; color: var(--text-secondary); font-size: .88rem; line-height: 1.5; }
+        @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+        .theme-toggle {
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+            background: var(--dark); color: var(--light); border: none; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.3rem;
+            box-shadow: 0 4px 16px rgba(255, 42, 109, 0.5); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { background: var(--secondary); transform: scale(1.08); }
+        .light-mode .theme-toggle { background: rgba(255, 255, 255, 0.9); color: #374151; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .light-mode .theme-toggle:hover { background: #f6cf45; color: white; }
+    </style>
+    <link rel="stylesheet" href="flametech-light-mode.css">
+    <link rel="stylesheet" href="flametech-dark-mode.css">
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><i class="fas fa-moon"></i></button>
+    <div class="container">
+        <a href="h.html" class="backhome" id="backhome"><i class="fas fa-home"></i> Back to Room</a>
+
+        <header class="hero">
+            <div class="tag" id="aTag">LEARN BY YOURSELF, IN ONE ROOM</div>
+            <h1>About FlameTech</h1>
+            <p class="subtitle">FlameTech is a self-learning space. Imagine walking into one room that has everything you need to learn: a library, music, a computer, and a teacher. You study at your own pace, and it all lives in one place.</p>
+        </header>
+
+        <section class="panel"><h2><i class="fas fa-door-open"></i> What is in the room</h2>
+            <div class="rooms">
+                <a class="room" href="codejourney.html"><i class="fas fa-route"></i><b>CodeJourney</b><span>Step-by-step lessons for languages, with practice code.</span></a>
+                <a class="room" href="playground.html"><i class="fas fa-flask"></i><b>Code Playground</b><span>A VS Code style editor with files, live preview and console.</span></a>
+                <a class="room" href="AI.html"><i class="fas fa-robot"></i><b>Cinder, your teacher</b><span>An AI tutor that explains code, quizzes you and reviews answers.</span></a>
+                <a class="room" href="reference.html"><i class="fas fa-book"></i><b>Library</b><span>Hundreds of cheat sheets, plus your own Snippet Library.</span></a>
+                <a class="room" href="playlist.html"><i class="fas fa-music"></i><b>Music</b><span>A player that keeps playing while you move between pages.</span></a>
+                <a class="room" href="h.html"><i class="fas fa-stopwatch"></i><b>Focus tools</b><span>Timer, tasks, habits and a calendar to plan your study.</span></a>
+                <a class="room" href="skills.html"><i class="fas fa-list-check"></i><b>Skills Roadmap</b><span>A checklist of what you want to learn, with progress bars.</span></a>
+                <a class="room" href="progress.html"><i class="fas fa-chart-line"></i><b>Progress Dashboard</b><span>See skills, focus time and tasks together.</span></a>
+            </div></section>
+
+        <div class="two">
+            <section class="panel"><h2><i class="fas fa-user"></i> Who made it</h2>
+                <p id="aWho" style="line-height:1.7">FlameTech is built by <b id="aName">Shin</b>, a student and web developer who wanted one place to study, practise code and plan the future. It keeps growing as new ideas come up.</p>
+                <p class="muted" style="margin-top:10px;line-height:1.6"><i class="fas fa-lock"></i> Your notes, snippets and progress are saved in your own browser. They are not uploaded to any server.</p></section>
+            <section class="panel"><h2><i class="fas fa-envelope"></i> Contact</h2>
+                <div id="contactBlock"></div></section>
+        </div>
+
+        <section class="panel"><h2><i class="fas fa-circle-question"></i> FAQ</h2>
+            <details><summary>Is FlameTech free?</summary><p>Yes. Every page you see here is free to use.</p></details>
+            <details><summary>Where is my data stored?</summary><p>In your browser (localStorage). Clearing your browser data erases it, so use <a href="backup.html" style="color:var(--secondary)">Backup &amp; Restore</a> to save a copy.</p></details>
+            <details><summary>Do I need an account?</summary><p>No. The login page is for your local profile settings. Everything works without a server.</p></details>
+            <details><summary>How does Cinder work?</summary><p>Cinder is an AI tutor. It runs through a small server called cinder-proxy, so it needs that server to be running (or deployed) to answer.</p></details>
+            <details><summary>Can I use it on my phone?</summary><p>Yes, the pages are responsive, though the Code Playground is easiest on a larger screen.</p></details>
+            <details><summary>I found a bug or have an idea.</summary><p>Please send it through the contact options above.</p></details>
+        </section>
+
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+    (function () {
+        'use strict';
+
+        var themeToggle = document.getElementById('themeToggle'), body = document.body;
+        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function setIcon() { themeToggle.innerHTML = body.classList.contains('light-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; }
+        if ((lsGet('flametech-theme') || 'dark') === 'light') body.classList.add('light-mode');
+        setIcon();
+        themeToggle.addEventListener('click', function () { body.classList.toggle('light-mode'); lsSet('flametech-theme', body.classList.contains('light-mode') ? 'light' : 'dark'); setIcon(); });
+        function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        var toastT;
+        function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400); }
+
+        // ===== EDIT THESE: your public contact details. Leave a value empty to hide it. =====
+        var CONFIG = {
+            name: 'Shin',
+            email: '',      // e.g. 'you@example.com'  (the contact form opens your email app with this address)
+            telegram: '',   // e.g. 'https://t.me/yourname'
+            github: '',     // e.g. 'https://github.com/yourname'
+            facebook: ''    // e.g. 'https://facebook.com/yourname'
+        };
+        document.getElementById('aName').textContent = CONFIG.name;
+        var block = document.getElementById('contactBlock'), html = '', chans = [];
+        function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : ''; }
+        if (CONFIG.telegram && safeUrl(CONFIG.telegram)) chans.push('<a class="btn" target="_blank" rel="noopener" href="' + esc(CONFIG.telegram) + '"><i class="fab fa-telegram"></i> Telegram</a>');
+        if (CONFIG.github && safeUrl(CONFIG.github)) chans.push('<a class="btn" target="_blank" rel="noopener" href="' + esc(CONFIG.github) + '"><i class="fab fa-github"></i> GitHub</a>');
+        if (CONFIG.facebook && safeUrl(CONFIG.facebook)) chans.push('<a class="btn" target="_blank" rel="noopener" href="' + esc(CONFIG.facebook) + '"><i class="fab fa-facebook"></i> Facebook</a>');
+        if (CONFIG.email) {
+            html += '<form class="contact" id="cForm"><input id="cName" placeholder="Your name" maxlength="60" required><input id="cSubject" placeholder="Subject" maxlength="100"><textarea id="cMsg" placeholder="Your message" maxlength="2000" required></textarea><button class="btn primary" type="submit"><i class="fas fa-paper-plane"></i> Send message</button><p class="muted" style="font-size:.8rem">This opens your email app with the message ready to send.</p></form>';
+        }
+        if (chans.length) html += '<div class="chan" style="margin-top:12px">' + chans.join('') + '</div>';
+        if (!html) html = '<div class="note">No contact details yet. Open <b>about.html</b>, find the <b>CONFIG</b> block near the bottom, and add your email, Telegram, GitHub or Facebook link. They will appear here.</div>';
+        block.innerHTML = html;
+        var f = document.getElementById('cForm');
+        if (f) f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var n = document.getElementById('cName').value.trim(), s = document.getElementById('cSubject').value.trim() || 'Message from FlameTech', m = document.getElementById('cMsg').value.trim();
+            if (!n || !m) return;
+            window.location.href = 'mailto:' + encodeURIComponent(CONFIG.email).replace('%40', '@') + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m + '\n\n- ' + n);
+            toast('Opening your email app...');
+        });
+
+    }());
+    </script>
+
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

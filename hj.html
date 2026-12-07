@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="flametech-scrollbar.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Magic Tree QR</title>
+  <style>
+    :root{color-scheme:dark;--page:#0b1220;--card:#111c2d;--line:#26354a;--ink:#e8eef7;--muted:#9aabc0;--green:#28c58b;--green2:#169f70}
+    body.light-mode{color-scheme:light;--page:#f3f7f6;--card:#fff;--line:#dbe6e2;--ink:#172a2a;--muted:#60736e;--green:#168c62;--green2:#08734e}
+    :root{--mt-canvas-bg:#0b1220;--mt-canvas-border:rgba(255,255,255,.06);--mt-frame-line:rgba(255,255,255,.14);--mt-chip-bg:rgba(11,18,32,.85);--mt-chip-text:#e7eef7;--mt-chip-border:rgba(255,255,255,.10);--mt-label-text:#9fb3c8}
+    body.light-mode{--mt-canvas-bg:#e6f0ea;--mt-canvas-border:rgba(16,24,40,.10);--mt-frame-line:rgba(16,24,40,.14);--mt-chip-bg:rgba(255,255,255,.92);--mt-chip-text:#1b2a3a;--mt-chip-border:rgba(16,24,40,.12);--mt-label-text:#4a5c6a}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:0 18px 42px;background:var(--page);color:var(--ink);font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .wrap{max-width:1160px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.back{color:var(--green);text-decoration:none}.theme-toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+    h1{margin:0 0 8px;color:var(--green);font-size:clamp(28px,5vw,42px);line-height:1.15}.sub{margin:0 0 24px;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.8fr);gap:20px;align-items:start}.card{border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 18px 48px #0002;padding:20px}
+    .view{position:relative;min-height:360px;aspect-ratio:4/3;max-height:70vh;padding:0;overflow:hidden}.canvas-host{position:absolute;inset:0;display:block;width:100%;height:100%;outline:1px solid #fdfbf655;outline-offset:-8px}.canvas-host[hidden]{display:none}.flat-qr{background:#fff}.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);max-width:90%;white-space:nowrap;border:1px solid #ffffff2c;border-radius:99px;background:#0b1220e8;color:#fff;padding:8px 13px;font-size:12px;pointer-events:none}.fallback{position:absolute;inset:0;display:grid;place-items:center;background:var(--page);padding:3%;}.fallback[hidden]{display:none}.fallback canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image-rendering:pixelated}
+    .controls{display:grid;gap:16px}.field label,.legend{display:block;margin:0 0 7px;color:var(--muted);font-size:12px}.urlrow{display:flex;gap:8px}.urlrow input{min-width:0;flex:1}input,select{height:46px;border:1px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);padding:0 12px;font:inherit}
+    .btn{min-height:46px;border:0;border-radius:12px;padding:0 16px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer}.btn:disabled{cursor:not-allowed;opacity:.48}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #38d99c;outline-offset:2px}.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}
+    .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.season{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.season[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,transparent)}.dot{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:var(--dot)}.specieses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.species,.swatch{min-height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.species[aria-pressed=true],.swatch[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,transparent)}.swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.swatch{min-height:34px;width:34px;padding:0;border-radius:50%;background:var(--swatch)}.swatch[aria-label="Snow"]{border-color:#aaa}
+    .selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.selectors>div{min-width:0}.selectors .seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.specieses{grid-template-columns:repeat(2,minmax(0,1fr))}.species{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:38px;padding:0 7px;font-size:11px}.species svg{width:16px;height:20px;flex:none;fill:currentColor}.season{min-height:38px;font-size:11px}.shuffle{width:100%;min-height:32px;margin-top:6px;padding:0 8px;font-size:11px}.shuffle svg{width:14px;height:14px;vertical-align:-3px;fill:currentColor}.qr-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.qr-color{min-height:36px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:10px;cursor:pointer;padding:4px 5px;display:flex;align-items:center;gap:5px}.qr-color-name{min-width:0;white-space:normal;line-height:1.1}.qr-color[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.qr-color:disabled{opacity:.45;cursor:not-allowed}.qr-color-dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--qr-swatch);border:1px solid #7778}.download-black{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--ink);font-size:11px}.download-note{grid-column:1/-1;color:var(--muted);font-size:10px;margin-top:-5px}.grass-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grass-levels button{min-height:38px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:11px;cursor:pointer}.grass-levels button[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,transparent)}
+    .download{display:grid;grid-template-columns:1fr 1fr;gap:8px}.download select{grid-column:1/-1}.download-black input{width:16px;height:16px;margin:0}.message{min-height:20px;color:#ffb665;font-size:12px}.status{display:inline-block;border-radius:99px;background:#1c3a2f;color:#69e5a9;padding:5px 10px;font-size:12px}.status[data-state=error]{background:#48292b;color:#ffc1b5}.fine,.tip{margin:0;color:var(--muted);font-size:11px}.fallback{padding:12px;text-align:center}.fallback canvas{display:block;max-width:100%;height:auto;margin:auto;image-rendering:pixelated}
+    @media(max-width:899px){body{padding-top:0}.layout{grid-template-columns:1fr}.view{aspect-ratio:1/1;min-height:280px;max-height:64vh}.controls{grid-row:2}}
+    @media(max-width:520px){.selectors{grid-template-columns:repeat(2,minmax(0,1fr))}.selectors>div:last-child{grid-column:1/-1}.qr-colors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:899px){.wrap,.layout,.layout>*{width:100%;min-width:0}.view,.controls{min-width:0}}@media(max-width:520px){.wrap{width:calc(100vw - 24px)!important;max-width:1160px}}@media(max-width:520px){body{padding-right:12px;padding-left:12px}.card{padding:16px}.urlrow{flex-wrap:wrap}.urlrow input{flex-basis:100%}.urlrow .btn{flex:1}.seasons{gap:4px}.season{padding:0 2px;font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    .view{background:var(--mt-canvas-bg);border-color:var(--mt-canvas-border);box-shadow:0 18px 48px #0002}
+    .canvas-host{outline-color:var(--mt-frame-line)}
+    .hint{background:var(--mt-chip-bg);color:var(--mt-chip-text);border-color:var(--mt-chip-border)}
+    .field label,.legend,.fine,.tip{color:var(--mt-label-text)}
+    .status{background:#1c3a2f;color:#69e5a9;border:1px solid var(--mt-chip-border)}
+    .light-mode .status{background:#dcefe3;color:#185b3b}
+    .status[data-state=error]{background:#48292b;color:#ffc1b5}
+    .light-mode .status[data-state=error]{background:#fde8e7;color:#8b1e1e}
+    .light-mode .view{box-shadow:0 10px 30px rgba(16,24,40,.10)}
+    .fallback{background:var(--mt-canvas-bg)}
+  </style>
+  <style id="ft-magic-tree-header-style">
+      :root{--ft-header-height:84px}
+      .ft-header{position:sticky;top:0;z-index:6000;width:100%;max-width:1160px;height:var(--ft-header-height);margin:0 auto 26px;padding:0;border:1px solid rgba(49,206,151,.24);border-radius:22px;background:linear-gradient(180deg,rgba(8,18,33,.97),rgba(8,18,33,.91));box-shadow:0 12px 28px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+      body.light-mode .ft-header{background:linear-gradient(180deg,rgba(248,251,244,.98),rgba(248,251,244,.92));border-color:rgba(75,143,89,.24);box-shadow:0 12px 28px rgba(35,65,45,.1)}
+      .ft-header:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;border-radius:inherit;background-image:linear-gradient(rgba(99,222,177,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(99,222,177,.25) 1px,transparent 1px);background-size:18px 18px}
+      .ft-header-inner{position:relative;z-index:1;width:100%;max-width:1240px;height:100%;margin:auto;padding:0 clamp(14px,3vw,34px)}
+      .ft-header nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,1.8vw,30px);width:100%;height:100%}
+      .ft-header .ft-brand{display:flex;align-items:center;gap:10px;flex:none;color:#35d39b;text-decoration:none;font:800 clamp(1.25rem,1.65vw,1.7rem)/1 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+      .ft-header .ft-brand svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .ft-header .ft-nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin:0;padding:0;list-style:none}
+      .ft-header .ft-nav-links>li{position:relative;margin:0}
+      .ft-header .ft-nav-links>li>a,.ft-learning-dropdown>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 14px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none;white-space:nowrap;cursor:pointer}
+      .ft-header .ft-nav-links>li>a:hover,.ft-learning-dropdown>button:hover{color:#35d39b}
+      .ft-chevron{width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
+      .ft-learning-dropdown>button[aria-expanded=true] .ft-chevron{transform:rotate(225deg) translate(-1px,-1px)}
+      .ft-dropdown-menu{position:absolute;top:calc(100% + 4px);left:-12px;z-index:6100;display:none;width:max-content;min-width:220px;max-height:min(70vh,520px);overflow:auto;margin:0;padding:8px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 18px 40px #0005}
+      .ft-dropdown-menu.is-open{display:block}.ft-dropdown-menu li{margin:0}.ft-dropdown-menu a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:8px;color:var(--ink);font-size:13px;text-decoration:none}.ft-dropdown-menu a:hover{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+      .ft-theme-host{display:flex;align-items:center;gap:10px;margin-left:auto}.ft-header .theme-toggle,.ft-header .ft-add-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;margin:0!important;padding:0;border:1px solid rgba(49,206,151,.3);border-radius:50%;background:rgba(255,255,255,.045);color:#35d39b;box-shadow:none;font:500 21px/1 ui-monospace,monospace;cursor:pointer}.ft-header .ft-add-btn{order:0}.ft-header .theme-toggle{order:1}.light-mode .ft-header .theme-toggle,.light-mode .ft-header .ft-add-btn{border-color:rgba(75,143,89,.28);background:rgba(255,255,255,.75);color:#477d39}
+      .ft-header :focus-visible{outline:3px solid #35d39b;outline-offset:3px}
+      .ft-menu-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer}.ft-menu-toggle span{width:100%;height:2px;border-radius:2px;background:var(--ink)}
+      @media(max-width:992px){:root{--ft-header-height:70px}.ft-header-inner{padding:0 14px}.ft-header nav{position:relative;display:block}.ft-header .ft-brand{min-width:0;height:100%}.ft-menu-toggle{position:absolute;top:50%;right:102px;display:flex;margin:0;transform:translateY(-50%)}.ft-theme-host{position:absolute;top:50%;right:0;margin:0;transform:translateY(-50%)}.ft-header .ft-nav-links{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:6100;display:none;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 18px 36px #0005}.ft-header .ft-nav-links.is-open{display:flex}.ft-header .ft-nav-links>li{width:100%}.ft-header .ft-nav-links>li>a,.ft-learning-dropdown>button{width:100%;min-height:44px;padding:0 10px}.ft-dropdown-menu{position:static;width:100%;min-width:0;max-height:38vh;margin:0 0 6px;box-shadow:none}.ft-dropdown-menu a{padding-left:20px}}
+      @media(max-width:520px){body{padding-right:12px;padding-left:12px}.ft-header-inner{padding:0 10px}.ft-header .ft-brand{font-size:16px;gap:7px}.ft-header .ft-brand svg{width:25px;height:25px}.ft-header .theme-toggle,.ft-header .ft-add-btn,.ft-menu-toggle{width:42px;height:42px;min-width:42px;min-height:42px;flex-basis:42px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="ft-header" id="ftHeader">
+      <div class="ft-header-inner">
+        <nav aria-label="Main">
+          <a href="Flametech.html" class="ft-brand" aria-label="FlameTech home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H4zM2.5 19h19l-1.3-2H3.8z"/><path d="m9 8 2 2-2 2m4 0h2"/></svg><span>FlameTech</span>
+          </a>
+          <button class="ft-menu-toggle" id="ftMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ftNavLinks"><span></span><span></span><span></span></button>
+          <ul class="ft-nav-links" id="ftNavLinks">
+            <li><a href="h.html">Room</a></li>
+            <li><a href="AI.html">Cinder</a></li>
+            <li class="ft-learning-dropdown">
+              <button id="ftLearningToggle" type="button" aria-haspopup="true" aria-expanded="false">Learning-Path <span class="ft-chevron" aria-hidden="true"></span></button>
+              <ul class="ft-dropdown-menu" id="ftLearningMenu">
+                <li><a href="codejourney.html">Code-Language</a></li><li><a href="dev.html">Development</a></li><li><a href="TT.html">Train-Typing</a></li><li><a href="reference.html">Reference</a></li><li><a href="playground.html">Code Playground</a></li><li><a href="snippets.html">Snippets</a></li><li><a href="skills.html">Skills Roadmap</a></li><li><a href="progress.html">Progress Dashboard</a></li><li><a href="backup.html">Backup &amp; Restore</a></li><li><a href="about.html">About &amp; Contact</a></li>
+              </ul>
+            </li>
+            <li><a href="l-r.html">Login | Register</a></li>
+          </ul>
+          <div class="ft-theme-host"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch theme"><span aria-hidden="true">&#9790;</span></button></div>
+        </nav>
+      </div>
+    </header>
+    <h1>Magic Tree QR</h1>
+    <p class="sub">Turn a link into a tiny garden. Tap the tree to reveal the code.</p>
+    <div class="layout">
+      <section class="card view" aria-label="QR garden"><canvas id="scene" class="canvas-host" role="img" aria-label="A small isometric tree growing from a QR garden" tabindex="0"></canvas><div class="hint" id="hint">Tap the tree or Show QR to reveal your code</div><div id="fallback" class="fallback" hidden></div></section>
+      <section class="card controls" aria-label="QR controls">
+        <form id="generateForm" class="field">
+          <label for="urlInput">Your link</label>
+          <div class="urlrow"><input id="urlInput" type="text" maxlength="240" placeholder="https://yoursite.com" autocomplete="url"><button class="btn" type="submit">Generate</button></div>
+          <div class="message" id="message" role="alert"></div><p class="tip" id="sizeHint"></p>
+        </form>
+        <div class="selectors">
+          <div><span class="legend">Tree · keys 1–4</span><div class="specieses" role="group" aria-label="Tree species">
+            <button class="species" type="button" data-species="birch" aria-pressed="true"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M7 19h2V8h4L8 1 3 8h4z"/></svg>Birch</button>
+            <button class="species" type="button" data-species="willow" aria-pressed="false"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M7 19h2V9l5-2-2-5-4 3-1-4-3 5 3 3zM4 8l-2 6 2 3 2-7zm8 0 2 8 2-3-1-6z"/></svg>Willow</button>
+            <button class="species" type="button" data-species="pine" aria-pressed="false"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M7 19h2v-3h4l-3-4h3L8 5 3 12h3l-3 4h4zM8 1l-2 3h4z"/></svg>Pine</button>
+            <button class="species" type="button" data-species="oak" aria-pressed="false"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M7 19h2v-6h3l2-3-2-2 1-3-4-1-2-3-3 3-3 1 1 3-2 2 2 3h3z"/></svg>Oak</button>
+          </div><button class="btn secondary shuffle" id="shuffleTree" type="button" aria-label="Shuffle this tree"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3h4v4h-2V6.4l-3.2 3.2-1.4-1.4L13.6 5H13zM3 5h3.2c1.1 0 2 .5 2.7 1.3l5.8 7.4c.3.4.7.6 1.2.6H17v2h-1.1c-1.1 0-2-.5-2.7-1.3L7.4 7.6C7.1 7.2 6.7 7 6.2 7H3zm11.6 9H17v4h-4v-2h.6l-2.1-2.1 1.4-1.4z"/></svg>Shuffle</button></div>
+          <div><span class="legend">Season</span><div class="seasons" role="group" aria-label="Season">
+          <button class="season" type="button" data-season="spring"><i class="dot" style="--dot:#e88fb0"></i>Spring</button><button class="season" type="button" data-season="summer"><i class="dot" style="--dot:#5fbf4a"></i>Summer</button><button class="season" type="button" data-season="autumn"><i class="dot" style="--dot:#e8742a"></i>Autumn</button><button class="season" type="button" data-season="winter"><i class="dot" style="--dot:#dfe9f2"></i>Winter</button>
+        </div><div class="swatches" id="blossomSwatches" role="group" aria-label="Spring blossom colour" hidden></div>
+        </div><div><span class="legend">QR color</span><div class="qr-colors" id="qrColors" role="group" aria-label="QR color"></div></div></div>
+        </div>
+        <div><span class="legend">Grass detail</span><div class="grass-levels" id="grassDetail" role="group" aria-label="Grass detail"><button type="button" data-grass="low">Low</button><button type="button" data-grass="medium">Medium</button><button type="button" data-grass="high">High</button></div></div>
+        <button class="btn" id="toggleView" type="button">Show QR</button>
+        <div><span class="legend">Download</span><div class="download">
+          <select id="pngSize" aria-label="Download size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select>
+          <label class="download-black"><input id="downloadBlack" type="checkbox"> Download in black (safest for print)</label><span class="download-note">Black is the safest for printing.</span>
+          <button class="btn secondary" id="downloadPng" data-download type="button" disabled>QR (PNG)</button><button class="btn secondary" id="downloadSvg" data-download type="button" disabled>QR (SVG)</button><button class="btn secondary" id="downloadScene" data-download type="button" disabled>Scene (PNG)</button>
+        </div></div>
+        <div><span id="scanStatus" class="status" data-state="idle" aria-live="polite">Enter a link to begin</span><p class="fine">Always test with your phone before printing.</p></div>
+        <p class="tip">Shorter links make a cleaner code and an easier scan.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    (()=>{const b=document.body,t=document.getElementById('themeToggle'),nav=document.getElementById('ftNavLinks'),menuToggle=document.getElementById('ftMenuToggle'),drop=document.getElementById('ftLearningToggle'),menu=document.getElementById('ftLearningMenu'),header=document.getElementById('ftHeader');const params=new URLSearchParams(location.search);/* DEV ONLY, remove before release: force a theme for visual checks. */const localDev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.hostname.endsWith('.devtunnels.ms');const forced=localDev&&['light','dark'].includes(params.get('theme')||'')?params.get('theme'):null;const apply=()=>{const light=forced?forced==='light':localStorage.getItem('flametech-theme')==='light';b.classList.toggle('light-mode',light);t.querySelector('span').textContent=String.fromCharCode(light?9728:9790);t.setAttribute('aria-pressed',String(light))};const closeDrop=()=>{menu.classList.remove('is-open');drop.setAttribute('aria-expanded','false')};const closeNav=()=>{nav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open menu')};apply();t.onclick=()=>{localStorage.setItem('flametech-theme',b.classList.contains('light-mode')?'dark':'light');apply();window.dispatchEvent(new Event('themechange'))};menuToggle.onclick=()=>{const open=!nav.classList.contains('is-open');nav.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu')};drop.onclick=()=>{const open=!menu.classList.contains('is-open');menu.classList.toggle('is-open',open);drop.setAttribute('aria-expanded',String(open))};document.addEventListener('click',e=>{if(!header.contains(e.target)){closeDrop();closeNav()}else if(e.target.closest('#ftLearningMenu a'))closeDrop()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrop();closeNav();drop.focus()}});nav.addEventListener('click',e=>{if(e.target.closest('a')){closeDrop();closeNav()}});window.addEventListener('resize',()=>{if(innerWidth>992)closeNav()});window.addEventListener('storage',e=>{if(e.key==='flametech-theme')apply()})})();
+  </script>
+  <script type="module">
+    const host = (() => { try { return window.parent.location.hostname || location.hostname; } catch { return location.hostname; } })();
+    const dev = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.devtunnels.ms');
+    const entry = document.createElement('script');
+    entry.type = 'module';
+    entry.src = new URL(dev ? 'src/magic-tree-entry.ts' : 'assets/magic-tree-entry.js', document.baseURI).href;
+    document.body.appendChild(entry);
+  </script>
+  <script src="ft-taskbar-add.js" defer></script>
+
+</body>
+</html>

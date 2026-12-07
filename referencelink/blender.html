@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" class="scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>Blender Cheat Sheet — FlameTech</title>
+  <meta name="description" content="A visual cheat-sheet for the 187 keyboard shortcuts found in Blender">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/flametech-light-mode.css">
+  <link rel="stylesheet" href="/flametech-dark-mode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff;--accent-color:#e48040}
+
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* ── HEADER ── */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:12px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:92%;max-width:1300px;margin:0 auto;padding:0 10px}
+    .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:10px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:600;font-size:13px;transition:color .3s;padding:4px 0;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:20px;cursor:pointer}
+    .light-mode .hamburger{color:#101828}
+
+    /* ── POST HEADER ── */
+    .post-hero{padding:40px 0 30px;text-align:center;position:relative}
+    .post-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(228,128,64,.1),transparent 70%);pointer-events:none}
+    .breadcrumb{font-size:13px;color:rgba(240,240,240,.45);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .breadcrumb a{color:rgba(240,240,240,.45);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--secondary)}
+    .light-mode .breadcrumb,.light-mode .breadcrumb a{color:#888}
+    .post-icon{width:64px;height:64px;border-radius:16px;background:var(--accent-color);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:700;color:#fff;font-family:'Segoe UI',sans-serif}
+    .post-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+    .post-hero h1 span{opacity:.4;font-weight:300;font-size:.65em}
+    .post-intro{max-width:640px;margin:0 auto 20px;font-size:1rem;color:rgba(240,240,240,.65);line-height:1.7}
+    .light-mode .post-intro{color:#526071}
+    .post-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .meta-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(240,240,240,.6)}
+    .light-mode .meta-tag{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.2);color:#526071}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,42,109,.3);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+    .back-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .back-btn{color:#526071;border-color:rgba(95,143,63,.3)}
+
+    /* ── LAYOUT ── */
+    .page-wrap{display:flex;width:92%;max-width:1300px;margin:0 auto;padding:20px 10px 60px;gap:28px}
+    .toc-sidebar{width:220px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+    .toc-sidebar::-webkit-scrollbar{display:none}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(240,240,240,.4);margin-bottom:12px}
+    .light-mode .toc-title{color:#aaa}
+    .toc-list{list-style:none}
+    .toc-list li{margin-bottom:4px}
+    .toc-list a{font-size:13px;color:rgba(240,240,240,.5);text-decoration:none;display:block;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;transition:all .2s;line-height:1.3}
+    .toc-list a:hover{color:var(--secondary);border-left-color:var(--secondary);background:rgba(5,217,232,.05)}
+    .toc-list a.active{color:var(--primary);border-left-color:var(--primary);background:rgba(255,42,109,.07)}
+    .light-mode .toc-list a{color:#888}
+    .light-mode .toc-list a:hover{color:#0f766e}
+    .light-mode .toc-list a.active{color:#5f8f3f}
+    .post-content{flex:1;min-width:0}
+
+    /* ── CHEATSHEET LAYOUT ── */
+    .mdLayout{color:var(--light);display:flex;flex-direction:column;gap:3rem}
+    .light-mode .mdLayout{color:#345}
+    .mdLayout .h2-wrap{border-radius:12px}
+    .mdLayout .h2-wrap > h2{font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(5,217,232,.8);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,42,109,.15)}
+    .light-mode .mdLayout .h2-wrap > h2{color:#0f766e;border-bottom-color:rgba(95,143,63,.2)}
+    .mdLayout .h3-wrap-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .mdLayout .h2-wrap.cols-1 .h3-wrap-list{grid-template-columns:1fr}
+    .mdLayout .h2-wrap.cols-2 .h3-wrap-list{grid-template-columns:repeat(2,1fr)}
+    .mdLayout .h2-wrap.cols-3 .h3-wrap-list{grid-template-columns:repeat(3,1fr)}
+    .mdLayout .h2-wrap.cols-4 .h3-wrap-list{grid-template-columns:repeat(4,1fr)}
+    .mdLayout .h3-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .light-mode .mdLayout .h3-wrap{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mdLayout .h3-wrap > h3{font-size:.85rem;font-weight:700;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);color:rgba(240,240,240,.8);letter-spacing:.03em}
+    .light-mode .mdLayout .h3-wrap > h3{background:#f8f9fa;color:#344;border-bottom-color:rgba(0,0,0,.07)}
+    .mdLayout .section{padding:12px 14px;flex:1}
+    .mdLayout .section p{font-size:.875rem;line-height:1.6;margin-bottom:8px;color:rgba(240,240,240,.75)}
+    .light-mode .mdLayout .section p{color:#456}
+    .mdLayout .section ul,.mdLayout .section ol{margin:4px 0;padding-left:0;list-style:none}
+    .mdLayout .section ul > li{font-size:.85rem;padding:7px 12px 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,240,240,.8)}
+    .mdLayout .section ul > li:last-child{border-bottom:none}
+    .mdLayout .section ul > li::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--secondary);border-radius:50%;opacity:.6}
+    .light-mode .mdLayout .section ul > li{border-bottom-color:rgba(0,0,0,.06);color:#345}
+    .light-mode .mdLayout .section ul > li::before{background:#0f766e}
+    .mdLayout .section table{width:100%;table-layout:fixed;word-wrap:break-word;font-size:.83rem}
+    .mdLayout .section table td,.mdLayout .section table th{padding:7px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mdLayout .section table tr:last-child td{border-bottom:none}
+    .mdLayout .section table thead{display:none}
+    .mdLayout .section table td:first-child{color:var(--secondary);font-family:monospace;font-size:.82rem;white-space:nowrap}
+    .light-mode .mdLayout .section table td{border-bottom-color:rgba(0,0,0,.06)}
+    .light-mode .mdLayout .section table td:first-child{color:#0f766e}
+    .mdLayout .section a{color:var(--secondary);text-decoration:none}
+    .mdLayout .section a:hover{text-decoration:underline}
+    .light-mode .mdLayout .section a{color:#0f766e}
+    kbd{letter-spacing:.05em;padding:2px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:11px;display:inline-block;background:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(0,0,0,.3);color:var(--light);font-family:'Segoe UI',sans-serif;white-space:nowrap}
+    .light-mode kbd{border-color:#ccc;background:#f7f7f7;color:#303835;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+    /* ── CODE BLOCKS ── */
+    .mdLayout pre{background:rgba(0,0,0,.4)!important;border-radius:8px;padding:14px 60px 14px 14px!important;overflow-x:auto;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+    .light-mode .mdLayout pre{background:#f6f8fa!important;border-color:rgba(0,0,0,.1)}
+    .mdLayout pre code{color:#e2e8f0!important;font-size:.82rem!important;line-height:1.55;font-family:'Cascadia Code','Fira Code',monospace;padding:0!important;background:transparent!important}
+    .light-mode .mdLayout pre code{color:#24292e!important}
+    .mdLayout code:not(pre code){color:var(--secondary);background:rgba(5,217,232,.08);padding:1px 6px;border-radius:4px;font-size:.85em;font-family:'Cascadia Code','Fira Code',monospace}
+    .light-mode .mdLayout code:not(pre code){color:#0f766e;background:rgba(15,118,110,.08)}
+    /* copy button */
+    .code-block-wrap{position:relative}
+    .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;transition:all .2s;font-family:inherit}
+    .copy-btn:hover{background:rgba(5,217,232,.2);border-color:var(--secondary);color:var(--secondary)}
+    .copy-btn.copied{color:#4ade80;border-color:#4ade80}
+    .light-mode .copy-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:#666}
+    .light-mode .copy-btn:hover{background:rgba(15,118,110,.1);border-color:#0f766e;color:#0f766e}
+
+    /* ── BLOCKQUOTE ── */
+    .mdLayout blockquote{border-left:3px solid var(--secondary);background:rgba(5,217,232,.05);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0}
+    .mdLayout blockquote p{color:rgba(240,240,240,.7);margin:0}
+    .light-mode .mdLayout blockquote{background:rgba(15,118,110,.06)}
+    .light-mode .mdLayout blockquote p{color:#456}
+
+    /* ── FOOTER ── */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:60px;padding:28px 0 18px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+    .footer-links a{color:rgba(240,240,240,.4);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:11px;color:rgba(240,240,240,.22)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .toc-sidebar{display:none}
+      .mdLayout .h3-wrap-list{grid-template-columns:1fr!important}
+    }
+    @media(max-width:600px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:18px;gap:8px;border-radius:0 0 18px 18px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:block}
+      header{position:relative}
+    }
+  </style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+  <meta name="ft-taskbar" content="{&quot;title&quot;:&quot;Blender&quot;,&quot;badge&quot;:&quot;BL&quot;,&quot;color&quot;:&quot;#e48040&quot;}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo"><i class="fas fa-laptop-code"></i> FlameTech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html">Cinder</a></li>
+      <li><a href="dev.html">Development</a></li>
+      <li><a href="codejourney.html">CodeJourney</a></li>
+      <li><a href="TT.html">Typing Practice</a></li>
+      <li><a href="/reference.html" class="active">Reference</a></li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="post-hero">
+  <div class="breadcrumb">
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+    <span>›</span>
+    <span>Keyboard Shortcuts</span>
+    <span>›</span>
+    <span>Blender</span>
+  </div>
+  <div class="post-icon">BL</div>
+  <h1>Blender <span>cheatsheet</span></h1>
+  <div class="post-intro"><p>A visual cheat-sheet for the 187 keyboard shortcuts found in Blender</p></div>
+  <div class="post-meta">
+    <span class="meta-tag"><i class="fas fa-folder"></i> Keyboard Shortcuts</span>
+    <span class="meta-tag">-</span> <span class="meta-tag">Keyboard Shortcuts</span>
+    <a href="/reference.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <aside class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+  <div class="post-content">
+    <div id="mdLayout" class="mdLayout">
+<div class="h2-wrap" id="keyboard-shortcuts">
+<h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="universal">Universal</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Esc</code></td>
+<td>Cancels Blender functions without changes</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>Open the toolbox</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Start or quit edit mode</td>
+</tr>
+<tr>
+<td><code>F1</code></td>
+<td>Loads a Blender file, changes the window to a file window</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>F1</code></td>
+<td>Appends parts from other files, or loads as library data</td>
+</tr>
+<tr>
+<td><code>F2</code></td>
+<td>Writes a Blender file, changes the window to a file window</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>F2</code></td>
+<td>Exports the scene as a DXF file</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>F2</code></td>
+<td>Exports the scene as a VRML1 file</td>
+</tr>
+<tr>
+<td><code>F3</code></td>
+<td>Writes a picture, if a picture has been rendered, and the file format is as indicated in the display buttons</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>F3</code></td>
+<td>Saves a screen dump of the active window</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Shift</code> <code>F3</code></td>
+<td>Saves a screen dump of the whole Blender screen</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td>Displays the logic context</td>
+</tr>
+<tr>
+<td><code>F5</code></td>
+<td>Displays the shading context, light, material, or world sub-contexts</td>
+</tr>
+<tr>
+<td><code>F6</code></td>
+<td>Displays the shading context and texture sub-context</td>
+</tr>
+<tr>
+<td><code>F7</code></td>
+<td>Displays the object context</td>
+</tr>
+<tr>
+<td><code>F8</code></td>
+<td>Displays the shading context and world sub-context</td>
+</tr>
+<tr>
+<td><code>F9</code></td>
+<td>Displays the editing context</td>
+</tr>
+<tr>
+<td><code>F10</code></td>
+<td>Displays the scene context</td>
+</tr>
+<tr>
+<td><code>F11</code></td>
+<td>Hides or shows the render window</td>
+</tr>
+<tr>
+<td><code>F12</code></td>
+<td>Starts the rendering from the active camera</td>
+</tr>
+<tr>
+<td><code>Left</code></td>
+<td>Go to the previous frame</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Left</code></td>
+<td>Go to the first frame</td>
+</tr>
+<tr>
+<td><code>Right</code></td>
+<td>Go to the next frame</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Right</code></td>
+<td>Go to the last frame</td>
+</tr>
+<tr>
+<td><code>Up</code></td>
+<td>Go forward 10 frames</td>
+</tr>
+<tr>
+<td><code>Down</code></td>
+<td>Go back 10 frames</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>A</code></td>
+<td>Change the current Blender window to animation playback mode, the cursor changes to a counter</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>Shift</code> <code>A</code></td>
+<td>Change the current window and all 3D windows to animation playback mode</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>Insert key menu, this menu differs from window to window</td>
+</tr>
+<tr>
+<td><code>J</code></td>
+<td>Toggle the render buffers</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>O</code></td>
+<td>Opens the last saved file</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td>Quit Blender</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Alt</code> <code>T</code></td>
+<td>Timer menu, this menu offers access to information about drawing speed</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>U</code></td>
+<td>Save user defaults, current project settings are written to the default file that will be loaded every time you start Blender</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>W</code></td>
+<td>Write file without opening a file window</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>W</code></td>
+<td>Write videoscape file</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>X</code></td>
+<td>Erase everything except the render buffer, the default scene is reloaded</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Y</code></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Z</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Shift</code> <code>Z</code></td>
+<td>Redo</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="object-mode">Object Mode</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Home</code></td>
+<td>All objects in the visible layer are displayed completely, centered in the window</td>
+</tr>
+<tr>
+<td><code>PgUp</code></td>
+<td>Select the next object key, if more than one is selected the selection is shifted up cyclically</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>PgUp</code></td>
+<td>Add to selection the next object key</td>
+</tr>
+<tr>
+<td><code>PgDn</code></td>
+<td>Select the previous object key, if more than one is selected the selection is shifted up cyclically</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>PgDn</code></td>
+<td>Adds to selection the previous object key</td>
+</tr>
+<tr>
+<td><code>`</code></td>
+<td>Select all layers</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>`</code></td>
+<td>Revert to the previous layer setting</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Start or stop edit mode</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Selects or deselects all</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>A</code></td>
+<td>Apply size and rotation</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Shift</code> <code>A</code></td>
+<td>If the active object is automatically duplicated, brings up a menu for actually creating the objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>A</code></td>
+<td>Brings up the add menu, the toolbox items that start with ADD</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Border select, draws a rectangle with the left mouse to select objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>B</code></td>
+<td>Render border, this only works in camera view mode</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Center view, the position of the 3D cursor becomes the new center of the 3D window</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>C</code></td>
+<td>Convert menu, depending on the active object a popup menu is displayed enabling you to convert certain types of ObData</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>C</code></td>
+<td>Copy menu, this menu copies information from the active object to selected objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>C</code></td>
+<td>Center zero view, the 3D cursor is set to zero and the view is changed so all objects can be displayed</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Display draw mode menu</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>D</code></td>
+<td>Add duplicate, the selected objects are duplicated</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>D</code></td>
+<td>Add linked duplicate, linked duplicates of the selected objects are created</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>D</code></td>
+<td>Draw the texture image as wire</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>E</code></td>
+<td>Start or stop edit mode</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>If selected object is a mash, toggles face select mode on or off</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>F</code></td>
+<td>Sort faces, the faces of the active mesh object are sorted based on the current view in the 3D window</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>Grab mode, or translation mode</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>G</code></td>
+<td>Clears translations, given in grab mode</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>G</code></td>
+<td>Group selection</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>Insert object key, a keyposition is inserted in the current frame of all selected objects</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>J</code></td>
+<td>Join objects, all selected objects of the same type are added to the active object</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Show keys, the draw key option is turned on for all selected objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>K</code></td>
+<td>Display popup menu for showing and selecting all keys</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Makes selected object local, makes library linked objects local for the current scene</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>L</code></td>
+<td>Link selected, links some of the active object data to all selected objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>L</code></td>
+<td>Select linked, selected all objects somehow linked to the active object</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Move selected objects to another layer</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>M</code></td>
+<td>Mirror menu, it is possible to mirror an object along the X, Y, or Z axis</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>Number panel, the location, rotation, and scaling of the active object are displayed and can be modified</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>O</code></td>
+<td>Clear origin, the origin is erased for all child objects, which causes them to move ot the exact location of the parent objects</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>O</code></td>
+<td>If the selected object is a mesh, toggles the subsurf on or off</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>P</code></td>
+<td>Make selected objects the children of the active object</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>P</code></td>
+<td>Clears parent relation, user is asked if they wish to keep or clear parent-induced transforms</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Rotate mode, works on selected objects</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>R</code></td>
+<td>Clears rotation, the X, Y, and Z rotations of selected objects are set to zero</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Size mode or scaling mode, works on selected objects</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>S</code></td>
+<td>Clears size, the X, Y, and Z dimensions of selected objects are set to 1</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>S</code></td>
+<td>Opens the snap menu</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Texture space mode, the position of dimensions of the texture space for the selected objects can be changed in the same manner for grab and size mode</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>T</code></td>
+<td>Makes selected objects track the active object</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>T</code></td>
+<td>Clears old style track, constraint track is removed as all constrains are</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Makes object single user, the inverse operation of link</td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td>Switches in and out of vertex paint mode</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>V</code></td>
+<td>Object image aspect, this hotkey sets the X and Y dimensions of the selected objects in relation to the dimensions of the image texture they have</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Opens the object booleans menu</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Deletes selected objects</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>Toggles solid mode on or off</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Z</code></td>
+<td>Toggles shaded mode on or off</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>Z</code></td>
+<td>Toggles textured mode on or off</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="edit-mode-general">Edit Mode - General</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tab</code></td>
+<td>Start or stop edit mode</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>E</code></td>
+<td>Start or stop edit mode (alternative)</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Tab</code></td>
+<td>Switches between vertex select, edge select, and face select modes</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Select or unselect all</td>
+</tr>
+<tr>
+<td><code>B</code> <code>B</code></td>
+<td>Circle select</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>H</code></td>
+<td>With vertices selected, this creates a hook object</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>Number panel, simpler than the object mode one</td>
+</tr>
+<tr>
+<td><code>O</code></td>
+<td>Switch in and out of proportional editing</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>O</code></td>
+<td>Toggles between smooth and sharp proportional editing</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>Separate, you can choose to make a new object with all selected vertices, edges, faces, and curves</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>P</code></td>
+<td>Make vertex parent</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>S</code></td>
+<td>Shear, in edit mode this operation enables you to make selected forms slant</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Displays specials popup menu</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>W</code></td>
+<td>Warp, selected vertices can be bent into curves with this option</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="edit-mode-mesh">Edit Mode - Mesh</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl</code> <code>+</code></td>
+<td>Adds to selection all vertices connected by an edge to an already selected vertex</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>-</code></td>
+<td>Removes from selection all vertices of the outer ring of selected vertices</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>If using curve deformation, toggles the curve cyclic mode on or off</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Extrude selected</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>E</code></td>
+<td>Crease subsurf edge</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>E</code></td>
+<td>Mark LSCM seam</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Make edge or face</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>F</code></td>
+<td>Fill selected, all selected vertices that are bound by edges and form a closed polygon are filled with triangular faces</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>F</code></td>
+<td>Beauty fill, edges of all selected triangular faces are switched so equally sized faces are formed</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>F</code></td>
+<td>Flip faces, selected triangular faces are paired and common edge of each pair swapped</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Hide selected, all selected vertices and faces are hidden</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>H</code></td>
+<td>Hide not selected, all non-selected vertices and faces are hidden</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>H</code></td>
+<td>Reveal, all hidden vertices and faces are drawn again</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>J</code></td>
+<td>Join faces, selected triangular faces are joined in pairs and transformed to quads</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Knife tool menu</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Select linked</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>L</code></td>
+<td>Deselect linked</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>L</code></td>
+<td>Select linked selected</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Mirror, opens a popup asking for the axis to mirror</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>M</code></td>
+<td>Merges selected vertices as barycentrum or at cursor depending on selection made on popup</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>N</code></td>
+<td>Calculate normals outside</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>Shift</code> <code>N</code></td>
+<td>Calculate normals inside</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>S</code></td>
+<td>Scales each vertex in the direction of its local normal</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>T</code></td>
+<td>Make triangles, all selected faces are converted to triangles</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>U</code></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>U</code></td>
+<td>Undo menu</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Special menu</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Erase selected</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td>Split, this command splits the selected part of a mesh without deleting faces</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="edit-mode-curve">Edit Mode - Curve</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C</code></td>
+<td>Set the selected curves to cyclic or turn cyclic off</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Extrude curve</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Add segment, a segment is added between two selected vertices at the end of two curves</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Toggle handle align or free</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>H</code></td>
+<td>Set handle to auto</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> <code>H</code></td>
+<td>Calculate handles</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Select linked</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>L</code></td>
+<td>Deselect linked</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Mirror selected control points exactly as for vertices in a mesh</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Tilt mode, specify an extra axis rotation for each vertex in a 3D curve</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>T</code></td>
+<td>Clear tilt</td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td>Vector handle</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>The special menu for curves appears</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Erase selected</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="edit-mode-surface">Edit Mode - Surface</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C</code></td>
+<td>Toggle cyclic menu</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Extrude selected</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Add segment, a segment is added between two selected vertices at the end of two curves</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Select linked</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>L</code></td>
+<td>Deselect linked</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Mirror selected control points exactly as for vertices in a mesh</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>R</code></td>
+<td>Select row, starting with the last selected vertex</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>The special menu for surfaces appears</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Erase selected</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="edit-mode-font">Edit Mode - Font</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Right</code></td>
+<td>Move text cursor one position forward</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Right</code></td>
+<td>Move text cursor to the end of the line</td>
+</tr>
+<tr>
+<td><code>Left</code></td>
+<td>Move text cursor one position backwards</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Left</code></td>
+<td>Move text cursor to the start of the line</td>
+</tr>
+<tr>
+<td><code>Down</code></td>
+<td>Move text cursor one line forward</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Down</code></td>
+<td>Move text cursor to the end of the text</td>
+</tr>
+<tr>
+<td><code>Up</code></td>
+<td>Move text cursor one line back</td>
+</tr>
+<tr>
+<td><code>Shift</code> <code>Up</code></td>
+<td>Move text cursor to the beginning of the text</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>U</code></td>
+<td>Reload original data</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>V</code></td>
+<td>Paste text</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="vertexpaint">VertexPaint</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shift</code> <code>K</code></td>
+<td>All vertex colors are erased, they are changed to the current drawing color</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Undo, press twice redos the undone</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Shared vertexcol, the colors of all faces that share vertices are blended</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="uv-editor">UV Editor</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>LSCM unwrapping, launches on the faces visible in the UV editor</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>Pin selected vertices, they will stay in place on the UV editor when executing an LSCM unwrap</td>
+</tr>
+<tr>
+<td><code>Alt</code> <code>P</code></td>
+<td>Un-pin selected vertices</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="faceselect">FaceSelect</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tab</code></td>
+<td>Switches to edit mode</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>With multiple, co-planar faces selected, this will merge them into one FGon so long as they remain co-planar</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Select linked UVs</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Calls a menu allowing to rotate the UV coordinates or the vertex col</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Calls the UV Calculation menu</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="also-see">
+<h2 id="also-see">Also see</h2>
+<div class="h3-wrap-list">
+<ul>
+<li><a href="https://download.blender.org/documentation/BlenderHotkeyReference.pdf">Keyboard shortcuts for Blender</a>
+  <em>(download.blender.org)</em></li>
+</ul>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+  </div>
+  <div class="footer-copy">FlameTech · Cheat sheet data from <a href="https://cheatsheets.zip" target="_blank" style="color:inherit">cheatsheets.zip</a> (MIT)</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+ 
+    const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', function() {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('flametech-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('flametech-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        });
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+// ── HIGHLIGHT.JS ──
+document.querySelectorAll('pre code').forEach(el=>{
+  hljs.highlightElement(el);
+  // wrap for copy button
+  const pre=el.parentElement;
+  const wrap=document.createElement('div');
+  wrap.className='code-block-wrap';
+  pre.parentNode.insertBefore(wrap,pre);
+  wrap.appendChild(pre);
+  const btn=document.createElement('button');
+  btn.className='copy-btn';btn.textContent='Copy';
+  btn.onclick=()=>{navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);});};
+  wrap.appendChild(btn);
+});
+
+// ── TOC ──
+(function(){
+  const h2s=document.querySelectorAll('.h2-wrap > h2');
+  const toc=document.getElementById('tocList');
+  if(!h2s.length)return;
+  h2s.forEach(h=>{
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});});
+    li.appendChild(a);toc.appendChild(li);
+  });
+  const links=toc.querySelectorAll('a');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=[...links].find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -85% 0px'});
+  h2s.forEach(h=>obs.observe(h));
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

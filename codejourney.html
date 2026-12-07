@@ -1,0 +1,3342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>FlameTech | CodeJourney</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script>
+    (function() {
+      var t = localStorage.getItem('flametech-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme-init', t);
+    })();
+  </script>
+  <style>
+    html { background-color: #000015; scrollbar-width: none; }
+    html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+    html[data-theme-init="light"] { background-color: #f8fbf1; }
+    html[data-theme-init]:not([data-theme-init="light"]) body { visibility: hidden; }
+
+/* Shared header learning-path dropdown */
+.nav-links .learning-dropdown {
+    position: relative;
+}
+
+.nav-links .learning-drop-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-primary, var(--light));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    transition: color 0.25s ease;
+}
+
+.nav-links .learning-drop-btn:hover {
+    color: var(--secondary);
+}
+
+.nav-links .learning-drop-btn i {
+    font-size: 0.75rem;
+    transition: transform 0.25s ease;
+}
+
+.nav-links .learning-drop-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.nav-links .learning-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    min-width: 190px;
+    list-style: none;
+    display: none;
+    padding: 8px;
+    margin: 0;
+    border-radius: 12px;
+    background: var(--bg-secondary, rgba(0, 0, 20, 0.96));
+    border: 1px solid var(--border-primary, rgba(255, 42, 109, 0.3));
+    box-shadow: 0 16px 32px var(--shadow-primary, rgba(0, 0, 0, 0.28));
+    z-index: 1200;
+}
+
+.nav-links .learning-dropdown-menu.active {
+    display: block;
+}
+
+.nav-links .learning-dropdown-menu li {
+    margin: 0;
+}
+
+.nav-links .learning-dropdown-menu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--text-primary, var(--light));
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.92rem;
+}
+
+.nav-links .learning-dropdown-menu a:hover,
+.nav-links .learning-dropdown-menu a.active {
+    background: var(--bg-card-hover, rgba(255, 255, 255, 0.1));
+    color: var(--secondary);
+}
+
+@media (max-width: 992px) {
+    .nav-links .learning-dropdown,
+    .nav-links .learning-drop-btn {
+        width: 100%;
+    }
+
+    .nav-links .learning-drop-btn {
+        justify-content: flex-start;
+    }
+
+    .nav-links .learning-dropdown-menu {
+        position: static;
+        min-width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+    }
+}
+
+    
+    .nav-links a:focus-visible,.learning-drop-btn:focus-visible{outline:2px solid var(--secondary);outline-offset:4px}
+    .learning-dropdown-menu a{min-height:40px;display:flex;align-items:center;gap:8px}
+    .nav-links > li > a[href="AI.html"]{min-height:40px;display:inline-flex;align-items:center}
+</style>
+  <link rel="stylesheet" href="flametech-light-mode.css">
+  <link rel="stylesheet" href="flametech-dark-mode.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff}
+    :root{--pt-card-bg:#111827;--pt-example-bg:#0f172a;--pt-example-text:#e6edf3;--pt-input-bg:#1e293b;--pt-ghost:#94a3b8;--pt-typed:#f8fafc;--pt-wrong-text:#fca5a5;--pt-wrong-bg:rgba(248,113,113,.18);--pt-hint:#cbd5e1;--pt-label:#cbd5e1;--pt-focus:#34d399;--pt-selection-bg:rgba(52,211,153,.4)}
+    .light-mode{--pt-card-bg:#fff;--pt-example-bg:#f1f5f9;--pt-example-text:#0f172a;--pt-input-bg:#fff;--pt-ghost:#64748b;--pt-typed:#0f172a;--pt-wrong-text:#b91c1c;--pt-wrong-bg:rgba(185,28,28,.14);--pt-hint:#475569;--pt-label:#475569;--pt-focus:#0f766e;--pt-selection-bg:rgba(15,118,110,.25)}
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* HEADER */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:15px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:90%;max-width:1300px;margin:0 auto;padding:0 15px}
+    .logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:22px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:500;font-size:16px;transition:color .3s;padding:5px 0}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:22px;cursor:pointer;min-width:30px;min-height:30px;align-items:center;justify-content:center}
+    .light-mode .hamburger{color:#101828}
+
+    /* HERO */
+    .hero{position:relative;padding:70px 0 40px;overflow:hidden;text-align:center}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,42,109,.12),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(5,217,232,.1),transparent 60%);pointer-events:none;}
+    .hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,42,109,.15);border:1px solid rgba(255,42,109,.3);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--primary);margin-bottom:22px;font-weight:600;letter-spacing:.04em}
+    .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+    .hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero p{font-size:1.05rem;color:rgba(240,240,240,.7);max-width:600px;margin:0 auto 34px;line-height:1.7}
+    .light-mode .hero h1 {
+      background: linear-gradient(135deg,#5f8f3f,#0f766e) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      color: transparent !important;
+    }
+    .light-mode .hero h1 .highlight {
+      background: linear-gradient(135deg,#5f8f3f,#0f766e) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    .light-mode .hero p,
+    .light-mode .hero p * {
+      color: #526071 !important;
+      -webkit-text-fill-color: #526071 !important;
+      background: none !important;
+      -webkit-background-clip: unset !important;
+      background-clip: unset !important;
+    }
+    .light-mode .hero-badge,
+    .light-mode .hero-badge * {
+      color: #3f6f2a !important;
+      -webkit-text-fill-color: #3f6f2a !important;
+      background-clip: unset !important;
+      -webkit-background-clip: unset !important;
+    }
+    .light-mode .hero::before {
+      background: radial-gradient(ellipse at 30% 50%, rgba(95,143,63,.10), transparent 60%),
+                  radial-gradient(ellipse at 70% 50%, rgba(15,118,110,.08), transparent 60%) !important;
+      background-size: auto !important;
+    }
+
+    .hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-top:6px}
+    .hero-stat{display:flex;flex-direction:column;align-items:center}
+    .hero-stat-num{font-size:28px;font-weight:800;color:var(--secondary)}
+    .hero-stat-label{font-size:12px;color:rgba(240,240,240,.5);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+    .light-mode .hero-stat-label{color:#7a8699}
+
+    /* SEARCH */
+    .search-wrap{max-width:580px;margin:30px auto 0;position:relative}
+    .search-wrap i.si{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);font-size:16px;pointer-events:none}
+    .light-mode .search-wrap i.si{color:#aaa}
+    #searchInput{width:100%;padding:14px 20px 14px 48px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,42,109,.25);border-radius:50px;color:var(--light);font-size:15px;outline:none;transition:all .3s}
+    #searchInput::placeholder{color:rgba(240,240,240,.35)}
+    #searchInput:focus{border-color:var(--secondary);background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(5,217,232,.1)}
+    .light-mode #searchInput{background:rgba(255,255,255,.9);color:#101828;border-color:rgba(95,143,63,.3)}
+    .light-mode #searchInput::placeholder{color:#aaa}
+    .light-mode #searchInput:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.1)}
+
+    /* FILTER TABS */
+    .filter-section{width:100%;max-width:1400px;margin:26px auto 6px;padding:0 15px}
+    .filter-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+    .filter-scroll::-webkit-scrollbar{display:none}
+    .filter-btn{padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,42,109,.25);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;cursor:pointer;transition:all .25s;white-space:nowrap}
+    .filter-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .light-mode .filter-btn{color:#526071;border-color:rgba(95,143,63,.25);background:rgba(255,255,255,.6)}
+    .light-mode .filter-btn:hover{border-color:#0f766e;color:#0f766e}
+    .light-mode .filter-btn.active{background:#5f8f3f;border-color:#5f8f3f;color:#fff}
+
+    /* STICKY TRAIL TOOLS */
+    :root{--cj-header-h:56px;--cj-page-nav-h:0px}
+    .cj-tools-header{position:sticky;top:var(--cj-page-nav-h);z-index:900;height:var(--cj-header-h);margin-top:0;margin-bottom:calc(0px - var(--cj-header-h));padding:0 clamp(10px,2vw,24px);display:flex;align-items:center;background:rgba(0,0,21,.9);border-bottom:1px solid rgba(0,214,155,.2);box-shadow:0 8px 24px rgba(0,0,0,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(-100%);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+    .cj-tools-header.is-visible{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .2s ease,transform .2s ease,visibility 0s}
+    .light-mode .cj-tools-header{background:rgba(248,251,241,.92);border-bottom-color:rgba(95,143,63,.22);box-shadow:0 8px 24px rgba(36,61,35,.09)}
+    .cj-tools-inner{width:100%;max-width:1400px;min-width:0;margin:0 auto;display:flex;align-items:center;gap:clamp(7px,1vw,14px)}
+    .cj-tools-brand{flex:0 0 auto;display:flex;align-items:center;gap:8px;color:#00b982;font:800 13px/1 var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+    .cj-tools-brand i{font-size:15px}
+    .cj-tools-search{position:relative;flex:0 1 clamp(240px,26vw,340px);min-width:220px;height:36px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;border:1px solid rgba(0,214,155,.25);border-radius:999px;background:rgba(255,255,255,.07);color:rgba(240,240,240,.55)}
+    .cj-tools-search:focus-within{border-color:#00b982;box-shadow:0 0 0 3px rgba(0,185,130,.12)}
+    .light-mode .cj-tools-search{background:rgba(255,255,255,.78);border-color:rgba(95,143,63,.28);color:#6b7280}
+    .cj-tools-search-icon{flex:0 0 auto;font-size:13px}
+    .cj-tools-search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:var(--light);font-size:13px}
+    .light-mode .cj-tools-search input{color:#172033}
+    .cj-tools-search input::placeholder{color:rgba(240,240,240,.42)}
+    .light-mode .cj-tools-search input::placeholder{color:#7a8699}
+    .cj-tools-search kbd{flex:0 0 auto;padding:2px 6px;border:1px solid rgba(255,255,255,.16);border-radius:5px;color:rgba(240,240,240,.46);font:11px var(--font-mono,ui-monospace,monospace)}
+    .light-mode .cj-tools-search kbd{border-color:rgba(23,32,51,.16);color:#7a8699}
+    .cj-tools-search-toggle,.cj-tools-search-close{display:none;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(0,214,155,.25);border-radius:50%;background:rgba(255,255,255,.06);color:var(--secondary);font-size:15px;cursor:pointer}
+    .cj-tools-search-toggle:focus-visible,.cj-tools-search-close:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}
+    .light-mode .cj-tools-search-toggle,.light-mode .cj-tools-search-close{background:rgba(255,255,255,.8);border-color:rgba(95,143,63,.25);color:#0f766e}
+    .cj-tools-region-wrap{position:relative;flex:1 1 0;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+    .cj-tools-region-tabs{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;overscroll-behavior-x:contain}
+    .cj-tools-region-tabs::-webkit-scrollbar{display:none}
+    .cj-tools-region-tabs .filter-btn{flex:0 0 auto;height:32px;padding:0 12px;font-size:12px;line-height:1;}
+    .cj-tools-region-tabs .filter-btn:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}
+    .cj-tools-count{flex:0 0 auto;color:rgba(240,240,240,.62);font:600 11px/1 var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+    .light-mode .cj-tools-count{color:#64748b}
+    .cj-tools-app-link{flex:0 0 36px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,214,155,.28);border-radius:50%;background:rgba(0,214,155,.1);color:#00b982;text-decoration:none;transition:background .18s ease,color .18s ease}
+    .cj-tools-app-link:hover{background:#00b982;color:#061c18}
+    .light-mode .cj-tools-app-link{border-color:rgba(95,143,63,.28);background:rgba(95,143,63,.1);color:#0f766e}
+    .light-mode .cj-tools-app-link:hover{background:#5f8f3f;color:#fff}
+    .cj-tools-app-link:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+    #mainContent .trail-region,.trail-region .region-name{scroll-margin-top:calc(var(--cj-header-h) + var(--cj-page-nav-h))}
+    @media(max-width:1100px){.cj-tools-brand{display:none}}
+    @media(max-width:900px){.cj-tools-header{top:0}.cj-tools-region-tabs .filter-btn{padding:0 10px;font-size:12px}}
+    @media(max-width:700px){
+      :root{--cj-header-h:52px;--cj-page-nav-h:0px}
+      .cj-tools-header{padding:0 8px}
+      .cj-tools-inner{gap:4px}
+      .cj-tools-search{flex:0 0 44px;min-width:44px;width:44px;height:44px;padding:0;border:0;background:transparent;box-shadow:none}
+      .cj-tools-search:focus-within{box-shadow:none}
+      .cj-tools-search-icon,.cj-tools-search input,.cj-tools-search kbd{display:none}
+      .cj-tools-search-toggle{display:inline-flex}
+      .cj-tools-region-wrap{flex:1 1 auto}
+      .cj-tools-region-tabs{gap:5px;scroll-snap-type:x mandatory}
+      .cj-tools-region-tabs .filter-btn{height:36px;padding:0 11px;font-size:12px;scroll-snap-align:start}
+      .cj-tools-count,.cj-tools-brand{display:none}
+      .cj-tools-app-link{flex-basis:44px;width:44px;height:44px}
+      .cj-tools-header.is-search-expanded .cj-tools-search{flex:1 1 auto;width:auto;min-width:0;height:44px;padding:0 8px 0 12px;border:1px solid rgba(0,214,155,.25);background:rgba(255,255,255,.07)}
+      .light-mode .cj-tools-header.is-search-expanded .cj-tools-search{background:rgba(255,255,255,.82);border-color:rgba(95,143,63,.28)}
+      .cj-tools-header.is-search-expanded .cj-tools-search-toggle{display:none}
+      .cj-tools-header.is-search-expanded .cj-tools-search-icon{display:inline-block}
+      .cj-tools-header.is-search-expanded .cj-tools-search input{display:block}
+      .cj-tools-header.is-search-expanded .cj-tools-search-close{display:inline-flex}
+      .cj-tools-header.is-search-expanded .cj-tools-region-wrap{display:none}
+      .cj-tools-header.is-search-expanded .cj-tools-app-link{flex-basis:44px;width:44px;height:44px}
+    }
+    @media(prefers-reduced-motion:reduce){.cj-tools-header{transition:opacity .2s ease,visibility 0s linear .2s;transform:none}.cj-tools-header.is-visible{transition:opacity .2s ease,visibility 0s;transform:none}}
+
+    /* MAIN */
+    .main-content{width:100%;max-width:1300px;margin:0 auto;padding:20px 15px 60px}
+
+    /* REGION */
+    .trail-region{padding:34px 0 8px}
+    .region-head{margin-bottom:18px;text-align:left}
+    .region-name{font-size:1.5rem;font-weight:800;margin:0 0 6px}
+    .region-tagline{font-size:14px;color:rgba(240,240,240,.55);margin:0}
+    .light-mode .region-tagline{color:#7a8699}
+
+    /* TRAIL CARD GRID */
+    .trail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+
+    .trail-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;text-decoration:none;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);transition:all .22s;position:relative;overflow:hidden;color:rgba(255,255,255,.9)}
+    .trail-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--card-accent,#6366f1)}
+    .trail-card:hover{transform:translateY(-3px);border-color:var(--card-accent,#6366f1);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+    .light-mode .trail-card{background:rgba(255,255,255,.85);border-color:rgba(95,143,63,.15);color:#101828;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+    .light-mode .trail-card:hover{box-shadow:0 10px 22px rgba(16,24,40,.12)}
+
+    .trail-card-top{display:flex;align-items:center;justify-content:space-between}
+    .trail-badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;line-height:1;flex:0 0 36px}
+    .lang-icon-fallback{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--card-accent,#6366f1);color:#fff;font:800 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .lang-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+    .lang-icon>:not(:first-child){display:none}
+    .lang-logo{display:block;object-fit:contain}
+    .lang-logo.needs-light-tile{background:#e8eef5;border-radius:10px;padding:5px}
+    .light-mode .lang-logo.needs-light-tile{background:transparent}
+    .light-mode .lang-logo.needs-dark-tile{background:#1e293b;border-radius:10px;padding:5px}
+    .lang-logo-credit{margin:22px 0 0;font-size:11px;color:rgba(240,240,240,.42)}
+    .light-mode .lang-logo-credit{color:#7a8699}
+    .trail-count{font-size:11px;font-weight:700;color:rgba(240,240,240,.4);letter-spacing:.03em}
+    .light-mode .trail-count{color:#9aa5b1}
+    .trail-name{font-size:18px;font-weight:700;margin:2px 0 0}
+    .trail-tagline{font-size:13px;color:rgba(240,240,240,.6);line-height:1.4;margin:0 0 6px;min-height:34px}
+    .light-mode .trail-tagline{color:#66748a}
+    .trail-cta{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--secondary);display:inline-flex;align-items:center;gap:6px}
+
+    /* PROGRESS PILL in hero (shown once progress exists) */
+    .progress-pill{display:none;align-items:center;gap:8px;justify-content:center;margin-top:18px;font-size:12.5px;color:rgba(240,240,240,.55)}
+    .progress-pill.is-visible{display:flex}
+    .progress-pill i{color:var(--secondary)}
+    .light-mode .progress-pill{color:#7a8699}
+
+    /* TRAIL VIEW (lesson list for a topic) */
+    .trail-detail{padding:36px 0 60px}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:rgba(240,240,240,.55);text-decoration:none;font-size:13px;margin-bottom:20px}
+    .back-link:hover{color:var(--secondary)}
+    .light-mode .back-link{color:#7a8699}
+    .trail-detail-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+    .trail-detail-badge{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+    .trail-detail-title{font-size:2rem;font-weight:800;margin:0}
+    .trail-detail-sub{margin:4px 0 0;font-size:14px;color:rgba(240,240,240,.55)}
+    .light-mode .trail-detail-sub{color:#7a8699}
+
+    .trail-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .trail-progress-track{flex:1;max-width:420px;height:8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+    .light-mode .trail-progress-track{background:rgba(95,143,63,.1);border-color:rgba(95,143,63,.2)}
+    .trail-progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .3s ease}
+    .trail-progress-label{font-size:12px;color:rgba(240,240,240,.5)}
+    .light-mode .trail-progress-label{color:#7a8699}
+
+    .unit-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+    .unit-chips::-webkit-scrollbar{display:none}
+    .unit-chip{flex:0 0 auto;border:1.5px solid rgba(255,42,109,.25);background:transparent;color:rgba(240,240,240,.65);padding:7px 16px;border-radius:999px;font-size:12.5px;cursor:pointer;white-space:nowrap;font-weight:600}
+    .unit-chip.is-active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .light-mode .unit-chip{color:#526071;border-color:rgba(95,143,63,.25)}
+    .light-mode .unit-chip.is-active{background:#5f8f3f;border-color:#5f8f3f;color:#fff}
+    .unit-chip{min-height:40px}
+    .unit-chip-detail{display:block;font-size:10px;font-weight:500;opacity:.78;margin-top:2px}
+    .lesson-lock-toast{min-height:0;margin:0;color:#f5a524;font-size:13px;font-weight:700}
+    .lesson-lock-toast:empty{display:none}
+    .lesson-lock-toast:not(:empty){margin:0 0 12px;padding:9px 12px;border-radius:10px;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.28)}
+    .lesson-node.is-locked{opacity:.58;cursor:pointer}
+    .lesson-node.is-locked .lesson-node-icon{border-style:dashed}
+    .lesson-node.is-locked:hover{transform:none}
+    .lesson-node.is-locked:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+    .lesson-node:focus-visible,.unit-chip:focus-visible,.lesson-nav-btn:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+    .lesson-node-state{display:block;font-size:11px;font-weight:600;opacity:.78;margin-top:2px}
+    .lesson-node.is-next .lesson-node-state{color:#f5a524}
+    .lesson-nav-btn[disabled]{opacity:.45;cursor:not-allowed}
+    .light-mode .lesson-lock-toast{color:#865b00}
+    .light-mode .lesson-node.is-locked{opacity:.62}
+    .light-mode .lesson-node.is-next .lesson-node-state{color:#865b00}
+    @media(max-width:480px){.lesson-node{min-height:44px}.unit-chip{padding:7px 12px}.lesson-lock-toast:not(:empty){font-size:12px}}
+
+    .roadmap-legend{display:flex;flex-wrap:wrap;gap:16px;margin:2px 0 22px;font-size:12px;color:rgba(240,240,240,.45);font-weight:600}
+    .roadmap-legend span{display:inline-flex;align-items:center;gap:6px}
+    .roadmap-legend i{font-size:11px}
+    .roadmap-legend .lg-next{color:#f5a524}
+    .roadmap-legend .lg-check{color:#ff2a6d}
+    .roadmap-legend .lg-done{color:var(--secondary)}
+    .light-mode .roadmap-legend{color:#7a8699}
+
+    .roadmap-wrap{position:relative}
+    .roadmap-path{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+    .roadmap-path path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.5;stroke-dasharray:1 10;stroke-linecap:round}
+    .light-mode .roadmap-path path{stroke:rgba(95,143,63,.4)}
+
+    .lesson-node-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:34px;padding:14px 16px 14px 34px}
+    .lesson-node{display:flex;align-items:center;gap:18px;padding:10px 16px 10px 8px;border-radius:16px;text-decoration:none;color:rgba(240,240,240,.55);transition:transform .18s,color .18s;width:fit-content;max-width:100%;font:inherit;background:none;border:0;text-align:left;cursor:pointer}
+    .lesson-node:hover{transform:scale(1.03);color:#fff}
+    .light-mode .lesson-node{color:#526071}
+    .light-mode .lesson-node:hover{color:#101828}
+
+    .lesson-node-icon{position:relative;flex:0 0 46px;height:46px;width:46px;border-radius:50%;background:rgba(255,255,255,.06);border:2.5px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(240,240,240,.6);transition:all .18s}
+    .light-mode .lesson-node-icon{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.25);color:#7a8699}
+    .node-dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+
+    .lesson-node-title{font-size:17px;font-weight:600}
+    .lesson-node-arrow{color:#f5a524;font-size:15px}
+
+    /* completed lesson */
+    .lesson-node.is-done{color:rgba(240,240,240,.75)}
+    .lesson-node.is-done .lesson-node-icon{background:rgba(5,217,232,.16);border-color:rgba(5,217,232,.45);color:var(--secondary)}
+    .light-mode .lesson-node.is-done{color:#33404f}
+
+    /* the next lesson up */
+    .lesson-node.is-next .lesson-node-icon{flex:0 0 56px;height:56px;width:56px;font-size:19px;border-color:#f5a524;box-shadow:0 0 0 5px rgba(245,165,36,.16);color:#f5a524;background:rgba(245,165,36,.14)}
+    .lesson-node.is-next .lesson-node-title{color:#fff;font-weight:800;font-size:18.5px}
+    .light-mode .lesson-node.is-next .lesson-node-title{color:#101828}
+
+    /* checkpoint milestones (every 5th unfinished lesson) */
+    .lesson-node.is-checkpoint .lesson-node-icon{background:rgba(255,42,109,.16);border-color:rgba(255,42,109,.5);color:var(--primary)}
+    .lesson-node.is-checkpoint .lesson-node-title{color:var(--primary)}
+
+    .loading-text{text-align:center;padding:60px 20px;color:rgba(240,240,240,.4)}
+    .light-mode .loading-text{color:#9aa5b1}
+
+    /* LESSON VIEW */
+    .lesson-detail{padding:30px 0 70px;max-width:760px;margin:0 auto}
+    .lesson-back-trail{display:inline-flex;margin:0 0 14px}
+    .lesson-title{font-size:2rem;font-weight:800;margin:8px 0 26px;line-height:1.2}
+    .lesson-content{color:rgba(240,240,240,.85)}
+    .light-mode .lesson-content{color:#33404f}
+    .lesson-h2{font-size:22px;font-weight:700;margin:32px 0 12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+    .light-mode .lesson-h2{border-top-color:rgba(95,143,63,.18)}
+    .lesson-content .lesson-h2:first-child{border-top:none;margin-top:0;padding-top:0}
+    .lesson-h3{font-size:16px;font-weight:700;color:var(--secondary);margin:20px 0 8px}
+    .lesson-p{font-size:15.5px;line-height:1.75;margin:0 0 14px}
+    .lesson-list{margin:0 0 16px;padding-left:22px;font-size:15px;line-height:1.75}
+    .lesson-list li{margin-bottom:4px}
+    .lesson-code{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6;color:#8ff0d6;margin:0 0 18px;white-space:pre;font-family:"Cascadia Code","Fira Code",Consolas,monospace}
+    .light-mode .lesson-code{background:rgba(15,23,42,.92);color:#7dd9c0;border-color:rgba(95,143,63,.2)}
+    .lesson-table-wrap{overflow-x:auto;margin:0 0 18px}
+    .lesson-table{border-collapse:collapse;width:100%;font-size:13.5px}
+    .lesson-table td{border:1px solid rgba(255,255,255,.1);padding:8px 12px;color:rgba(240,240,240,.7)}
+    .light-mode .lesson-table td{border-color:rgba(95,143,63,.18);color:#526071}
+
+    .lesson-panel-header{display:none}
+    #lessonView.is-placeholder .lesson-panel-header{display:none}
+    .lesson-panel-controls{display:flex;align-items:center;gap:8px}
+    .lesson-panel-nav,.lesson-panel-close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.04);color:var(--light);text-decoration:none;font-size:14px;cursor:pointer}
+    .light-mode .lesson-panel-nav,.light-mode .lesson-panel-close{border-color:rgba(95,143,63,.2);background:rgba(255,255,255,.7);color:#33404f}
+    .lesson-panel-nav:hover,.lesson-panel-close:hover{border-color:var(--secondary);color:var(--secondary)}
+    .lesson-panel-nav:focus-visible,.lesson-panel-close:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+    .lesson-panel-nav:disabled{opacity:.42;cursor:not-allowed}
+    .lesson-placeholder{display:none}
+    .lesson-placeholder[hidden]{display:none!important}
+    body.cj-split-active{overflow:hidden}
+    body.cj-split-active>.footer{display:none}
+    html.cj-single-view{overflow-x:clip}
+    .lesson-node.is-active{color:var(--light)}
+    .lesson-node.is-active .lesson-node-icon{border-color:var(--secondary);box-shadow:0 0 0 4px rgba(5,217,232,.14)}
+    .light-mode .lesson-node.is-active .lesson-node-icon{border-color:#0f766e;box-shadow:0 0 0 4px rgba(15,118,110,.12)}
+    .lesson-title:focus{outline:2px solid var(--secondary);outline-offset:6px;border-radius:4px}
+
+    @media(min-width:1024px){
+      .cj-split-layout{position:fixed;z-index:20;top:var(--cj-page-nav-h);right:0;bottom:0;left:0;display:grid;grid-template-columns:minmax(380px,420px) minmax(0,1fr);width:100%;height:auto;min-height:0;overflow:hidden}
+      .cj-split-layout>.trail-detail,.cj-split-layout>.lesson-detail{width:auto;max-width:none;height:100%;min-width:0;min-height:0;margin:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+      .cj-split-layout>.trail-detail::-webkit-scrollbar,.cj-split-layout>.lesson-detail::-webkit-scrollbar{display:none}
+      .cj-split-layout>.trail-detail{padding:24px 18px 48px;border-right:1px solid rgba(255,255,255,.12)}
+      .light-mode .cj-split-layout>.trail-detail{border-right-color:rgba(95,143,63,.2)}
+      .cj-split-layout>.lesson-detail{position:relative;padding:0;background:rgba(255,255,255,.015)}
+      .light-mode .cj-split-layout>.lesson-detail{background:rgba(255,255,255,.18)}
+      .lesson-panel-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:12px clamp(18px,3vw,34px);border-bottom:1px solid rgba(255,255,255,.12);background:rgba(8,18,32,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+      .light-mode .lesson-panel-header{border-bottom-color:rgba(95,143,63,.2);background:rgba(248,251,241,.94)}
+      .lesson-panel-header .back-link{min-width:0;margin:0}
+      .lesson-panel-controls{flex:0 0 auto}
+      .lesson-placeholder{min-height:calc(100% - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px;color:rgba(240,240,240,.48);text-align:center}
+      #lessonView.is-placeholder .lesson-placeholder{min-height:100%}
+      .light-mode .lesson-placeholder{color:#718096}
+      .lesson-placeholder i{font-size:30px;color:var(--secondary);opacity:.72}
+      .lesson-placeholder p{font-size:15px}
+        .cj-split-layout .lesson-back-trail{display:none}
+        .cj-split-layout .exercise-wrap{width:100%;max-width:100%;left:auto;transform:none}
+      #lessonArticle{width:100%;max-width:760px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 110px}
+      #lessonLoading{max-width:760px;margin:0 auto;padding-top:60px}
+      .lesson-detail>.lesson-lock-toast{position:absolute;top:82px;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);z-index:6;margin:0}
+      .mini-ai-toggle{right:18px;bottom:18px}
+    }
+
+    @media(max-width:1023px){
+      .cj-split-layout{position:static;z-index:auto;display:block;width:100%;height:auto;overflow:visible}
+      .lesson-panel-header{display:flex;align-items:center;justify-content:flex-start;min-height:0;padding:0;border:0;background:transparent}
+      .lesson-panel-header .lesson-panel-controls{display:none}
+      .lesson-placeholder{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){.lesson-panel-nav,.lesson-panel-close{transition:none}}
+
+    .lesson-demo{margin:14px 0 18px;padding:14px 16px;border:1px dashed rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.02)}
+    .light-mode .lesson-demo{border-color:rgba(95,143,63,.2);background:rgba(95,143,63,.04)}
+    .lesson-demo-label{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(240,240,240,.35);margin-bottom:8px;font-weight:700}
+    .light-mode .lesson-demo-label{color:#9aa5b1}
+    .lesson-demo-el{margin:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+
+    .lesson-actions{display:flex;align-items:center;gap:14px;margin:36px 0 30px;flex-wrap:wrap}
+    .btn{border:none;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn-accent{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
+    .btn-accent:hover{filter:brightness(1.08)}
+    .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.15);color:rgba(240,240,240,.7)}
+    .btn-ghost:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .btn-ghost{border-color:rgba(95,143,63,.25);color:#526071}
+    .lesson-done-banner{color:#10b981;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+
+    /* CODE PRACTICE EXERCISE */
+    .exercise-wrap{margin:30px 0 30px;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;background:rgba(255,255,255,.03)}
+    .light-mode .exercise-wrap{background:rgba(255,255,255,.65);border-color:rgba(95,143,63,.18)}
+    @media (min-width:860px){
+        .exercise-wrap{width:94vw;max-width:1040px;position:relative;left:50%;transform:translateX(-50%);padding:24px 28px}
+    }
+    .exercise-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .exercise-toolbar h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+    .exercise-toolbar h3 i{color:var(--primary)}
+    .hint-btn{background:rgba(245,165,36,.14);border:1.5px solid rgba(245,165,36,.4);color:#f5a524;border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .hint-btn:hover{background:rgba(245,165,36,.22)}
+    .exercise-hint{display:none;background:rgba(245,165,36,.08);border:1px dashed rgba(245,165,36,.35);border-radius:10px;padding:12px 16px;font-size:13.5px;color:rgba(240,240,240,.8);margin-bottom:16px;line-height:1.6}
+    .exercise-hint.is-open{display:block}
+    .exercise-hint p{margin-bottom:6px}
+    .exercise-hint p:last-child{margin-bottom:0}
+    .light-mode .exercise-hint{color:#526071}
+    .exercise-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    @media (min-width:860px){.exercise-panels{grid-template-columns:1.35fr 1fr}}
+    @media (max-width:640px){.exercise-panels{grid-template-columns:1fr}}
+    .exercise-panel-label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(240,240,240,.4);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+    .light-mode .exercise-panel-label{color:#9aa5b1}
+    .exercise-input{flex:1 1 auto;width:100%;min-width:0;min-height:260px;max-height:420px;resize:vertical;background:transparent;border:none;border-radius:0;padding:14px 16px;color:#e8f0ff;font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:13.5px;line-height:1.65;outline:none}
+    .exercise-input:focus{outline:none}
+    .light-mode .exercise-input{color:#1c2a22}
+    .exercise-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .exercise-feedback{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+    .exercise-feedback.is-correct{color:#10b981}
+
+    /* CODE WINDOW (shared editor chrome for both the typing panel and the example panel) */
+    .code-window{border:1.5px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.28)}
+    .light-mode .code-window{background:rgba(15,23,42,.85);border-color:rgba(95,143,63,.18)}
+    .code-window-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+    .light-mode .code-window-bar{background:rgba(0,0,0,.08);border-bottom-color:rgba(95,143,63,.15)}
+    .code-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
+    .dot-red{background:#ff5f56}
+    .dot-yellow{background:#ffbd2e}
+    .dot-green{background:#27c93f}
+    .code-window-title{margin-left:6px;font-size:11.5px;color:rgba(240,240,240,.4);font-family:"Cascadia Code","Fira Code",Consolas,monospace;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .light-mode .code-window-title{color:#9aa5b1}
+    .code-copy-btn{background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(240,240,240,.5);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+    .code-copy-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .code-copy-btn.is-copied{border-color:#10b981;color:#10b981}
+    .light-mode .code-copy-btn{border-color:rgba(95,143,63,.25);color:#7a8699}
+
+    .code-editor-body{display:flex;align-items:stretch}
+    .code-editor-gutter{flex:0 0 auto;padding:14px 10px 14px 14px;text-align:right;color:rgba(240,240,240,.25);font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:13.5px;line-height:1.65;user-select:none;border-right:1px solid rgba(255,255,255,.06);white-space:pre;overflow:hidden}
+    .light-mode .code-editor-gutter{color:#c3cad4;border-right-color:rgba(95,143,63,.15)}
+
+    .code-lines{display:table;width:100%;min-height:260px;max-height:420px;overflow:auto;font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:13px;line-height:1.7}
+    .code-line{display:table-row}
+    .code-line .ln{display:table-cell;user-select:none;text-align:right;padding:2px 14px 2px 12px;color:rgba(240,240,240,.25);width:1%;white-space:nowrap;border-right:1px solid rgba(255,255,255,.06)}
+    .light-mode .code-line .ln{color:#c3cad4;border-right-color:rgba(95,143,63,.15)}
+    .code-line .cl{display:table-cell;padding:2px 16px;white-space:pre;color:#c8f5e6}
+    .light-mode .code-line .cl{color:#2f5749}
+
+    .tok-comment{color:#6b7d8f;font-style:italic}
+    .light-mode .tok-comment{color:#8a9aa8}
+    .tok-string{color:#e8c170}
+    .tok-tag{color:#ff6ea8;font-weight:600}
+    .tok-attr{color:#7ad8ff}
+    .tok-keyword{color:#c39bff;font-weight:700}
+    .tok-number{color:#8fd6ff}
+    .exercise-feedback.is-wrong{color:#ff4d6d}
+
+    /* PER-CODE-BLOCK PRACTICE WIDGET (Cinder-regenerated example + shadow typing) */
+    .lesson-code-block{margin:0 0 26px}
+    .lesson-code-block .lesson-code{margin-bottom:14px}
+    .practice-start{margin:0}
+    .practice-loading{margin:0 0 4px;font-size:13.5px;color:rgba(240,240,240,.5)}
+    .light-mode .practice-loading{color:#7a8699}
+    .practice-error-box{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.3);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .practice-error-text{color:#ff4d6d;font-size:13px;margin:0}
+    .practice-panel{padding:16px;background:var(--pt-card-bg);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--pt-typed)}
+    .light-mode .practice-panel{border-color:rgba(95,143,63,.22)}
+    .practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+    @media (max-width:640px){.practice-grid{grid-template-columns:1fr}}
+    .practice-pane{display:flex;flex-direction:column;min-width:0}
+    .practice-pane-head{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pt-label);margin-bottom:6px}
+    .practice-code{background:var(--pt-example-bg);border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--pt-example-text);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;tab-size:4;letter-spacing:0;margin:0;flex:1;min-height:160px;max-height:340px;overflow-y:auto;font-family:"Cascadia Code","Fira Code",Consolas,monospace}
+    .practice-type-wrap{position:relative;display:grid;min-height:160px;max-height:340px;overflow-y:auto;overflow-x:hidden;border:1.5px solid rgba(255,255,255,.2);border-radius:10px;background:var(--pt-input-bg)}
+    .light-mode .practice-type-wrap{border-color:rgba(15,118,110,.28)}
+    .practice-type-wrap:focus-within{outline:2px solid var(--pt-focus);outline-offset:3px}
+    .practice-type-wrap>*{grid-area:1/1;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;letter-spacing:0;tab-size:4;margin:0;box-sizing:border-box;width:100%;min-height:160px;font-family:"Cascadia Code","Fira Code",Consolas,monospace}
+    .practice-shadow{pointer-events:none;color:var(--pt-ghost)}
+    .char-pending{color:var(--pt-ghost)}
+    .char-correct{color:var(--pt-typed)}
+    .char-wrong{color:var(--pt-wrong-text);background:var(--pt-wrong-bg);border-radius:2px;text-decoration:underline wavy currentColor;text-underline-offset:2px}
+    .char-extra{color:var(--pt-wrong-text);background:var(--pt-wrong-bg);text-decoration:underline wavy currentColor;text-underline-offset:2px}
+    .practice-type-input{background:transparent;color:transparent;caret-color:var(--pt-focus);caret-shape:block;border:none;outline:none;resize:none;overflow:hidden;tab-size:4;letter-spacing:0}
+    .practice-type-input::selection{color:var(--pt-typed);background:var(--pt-selection-bg)}
+    @media(max-width:640px){.practice-code,.practice-type-wrap>*{font-size:13px}}
+    .practice-type-instruction{margin:0 0 7px;color:var(--pt-hint);font-size:12px;line-height:1.4}
+    .practice-type-input:disabled{cursor:default}
+    .practice-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+    .practice-msg{font-size:13px;font-weight:700}
+        .practice-hint{margin-top:10px;font-size:12px;line-height:1.5;color:var(--pt-hint);font-family:"Cascadia Code","Fira Code",Consolas,monospace;overflow-wrap:anywhere}
+        .practice-preview{margin-top:14px}
+    .practice-preview-frame{width:100%;min-height:220px;border:1.5px solid rgba(255,255,255,.1);border-radius:10px;background:#fff;display:block}
+    .light-mode .practice-preview-frame{border-color:rgba(95,143,63,.18)}
+    .practice-msg-error{color:#ff4d6d}
+    .practice-msg-success{color:#10b981}
+
+    .lesson-nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+    .light-mode .lesson-nav{border-top-color:rgba(95,143,63,.18)}
+    .lesson-nav-btn{background:none;border:none;color:rgba(240,240,240,.6);font-size:13.5px;cursor:pointer;max-width:48%;text-align:left;text-decoration:none}
+    .lesson-nav-btn{min-height:40px;padding:8px 4px}
+    .lesson-nav-btn:hover{color:var(--secondary)}
+    .lesson-lock-toast.is-shaking{animation:lessonLockShake .28s ease-in-out 2}
+    @keyframes lessonLockShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+    @media(prefers-reduced-motion:reduce){.lesson-lock-toast.is-shaking{animation:none}}
+    .light-mode .lesson-nav-btn{color:#7a8699}
+
+    /* FOOTER */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:50px;padding:30px 0 20px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:14px}
+    .footer-links a{color:rgba(240,240,240,.45);text-decoration:none;font-size:14px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:12px;color:rgba(240,240,240,.25)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* MOBILE */
+    @media(max-width:900px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:20px;gap:10px;border-radius:0 0 20px 20px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:flex}
+      header{position:relative}
+      .hero-stats{gap:22px}
+    }
+
+    /* MINI AI (Cinder) */
+    .cj-robot-face{display:block;width:100%;height:100%;overflow:visible;color:#00d69b}
+    .cj-robot-face .shell{fill:#eafff8}.cj-robot-face .frame{fill:#073b36}.cj-robot-face .screen{fill:#041b20}
+    .cj-robot-face .arc,.cj-robot-face .dot,.cj-robot-face .ring,.cj-robot-face .flat,.cj-robot-face .x-eye,.cj-robot-face .dots,.cj-robot-face .scan,.cj-robot-face .check{visibility:hidden}
+    .cj-robot-face .arc,.cj-robot-face .ring,.cj-robot-face .flat,.cj-robot-face .x-eye,.cj-robot-face .check{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .cj-robot-face .dot,.cj-robot-face .dots{fill:currentColor}
+    .cj-robot-face[data-state="idle"] .arc,.cj-robot-face[data-state="done"] .arc{visibility:visible}
+    .cj-robot-face[data-state="idle"] .eyes{animation:cjRobotBlink 4.2s infinite}
+    .cj-robot-face[data-state="thinking"] .dot,.cj-robot-face[data-state="listening"] .dot{visibility:visible}
+    .cj-robot-face[data-state="thinking"] .dots{visibility:visible}
+    .cj-robot-face .dots circle{animation:cjRobotHop .9s ease-in-out infinite}
+    .cj-robot-face .dots circle:nth-child(2){animation-delay:.15s}.cj-robot-face .dots circle:nth-child(3){animation-delay:.3s}
+    .cj-robot-face[data-state="searching"] .ring{visibility:visible}
+    .cj-robot-face[data-state="searching"] .scan{visibility:visible;fill:currentColor;opacity:.4;animation:cjRobotScan 1s ease-in-out infinite alternate}
+    .cj-robot-face[data-state="done"] .check{visibility:visible;animation:cjRobotCheck .6s ease-out both}
+    .cj-robot-face[data-state="error"] .x-eye{visibility:visible;stroke:#ff596b}
+    .mini-ai-toggle .cj-robot-face{width:44px;height:44px}
+    .mini-ai-title .cj-robot-face{width:24px;height:24px;flex:0 0 24px}
+    @keyframes cjRobotBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+    @keyframes cjRobotHop{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+    @keyframes cjRobotScan{from{transform:translateX(0)}to{transform:translateX(40px)}}
+    @keyframes cjRobotCheck{from{stroke-dasharray:40;stroke-dashoffset:40}to{stroke-dasharray:40;stroke-dashoffset:0}}
+    @media(prefers-reduced-motion:reduce){.cj-robot-face *{animation-duration:2.5s!important}}
+    .mini-ai-toggle{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;z-index:9999;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));color:#0b0f1a;font-size:22px;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 22px rgba(255,42,109,.35);transition:transform .18s}
+    .mini-ai-toggle:hover{transform:scale(1.08)}
+
+    .mini-ai-panel{position:fixed;right:22px;bottom:90px;width:340px;max-height:64vh;z-index:9999;display:flex;flex-direction:column;
+      background:rgba(10,14,26,.97);border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden}
+    .light-mode .mini-ai-panel{background:rgba(255,255,255,.98);border-color:rgba(95,143,63,.2)}
+
+    .mini-ai-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03)}
+    .light-mode .mini-ai-header{border-bottom-color:rgba(95,143,63,.15);background:rgba(95,143,63,.05)}
+    .mini-ai-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:#fff}
+    .light-mode .mini-ai-title{color:#101828}
+    .mini-ai-title i{color:var(--primary)}
+    .mini-ai-sub{font-size:11px;font-weight:600;color:rgba(240,240,240,.4);margin-left:2px}
+    .light-mode .mini-ai-sub{color:#9aa5b1}
+    .mini-ai-close{background:transparent;border:none;color:rgba(240,240,240,.5);font-size:15px;cursor:pointer;padding:4px}
+    .mini-ai-close:hover{color:#fff}
+    .light-mode .mini-ai-close:hover{color:#101828}
+
+    .mini-ai-messages{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+    .mini-ai-msg{max-width:86%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-word}
+    .mini-ai-msg.is-bot{align-self:flex-start;background:rgba(5,217,232,.12);color:rgba(240,240,240,.9);border:1px solid rgba(5,217,232,.18)}
+    .light-mode .mini-ai-msg.is-bot{background:rgba(95,143,63,.08);color:#33404f;border-color:rgba(95,143,63,.18)}
+    .mini-ai-msg.is-user{align-self:flex-end;background:linear-gradient(135deg,rgba(255,42,109,.25),rgba(255,42,109,.14));color:#fff;border:1px solid rgba(255,42,109,.3)}
+    .light-mode .mini-ai-msg.is-user{color:#101828}
+    .mini-ai-msg code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px;font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:12.5px}
+    .mini-ai-msg pre.mini-ai-code{background:rgba(0,0,0,.35);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:6px 0;font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:12px;white-space:pre}
+    .mini-ai-msg.is-typing{display:flex;gap:4px;align-items:center;padding:11px 14px}
+    .mini-ai-msg.is-typing span{width:6px;height:6px;border-radius:50%;background:rgba(240,240,240,.5);animation:miniAiBounce 1.2s infinite ease-in-out}
+    .mini-ai-msg.is-typing span:nth-child(2){animation-delay:.15s}
+    .mini-ai-msg.is-typing span:nth-child(3){animation-delay:.3s}
+    @keyframes miniAiBounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+    .mini-ai-input-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.08)}
+    .light-mode .mini-ai-input-row{border-top-color:rgba(95,143,63,.15)}
+    .mini-ai-input-row input{flex:1;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 12px;
+      color:#fff;font-size:13.5px;outline:none}
+    .mini-ai-input-row input:focus{border-color:var(--secondary)}
+    .light-mode .mini-ai-input-row input{background:rgba(15,23,42,.06);color:#101828;border-color:rgba(95,143,63,.25)}
+    .mini-ai-send{width:38px;height:38px;flex:0 0 auto;border:none;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#0b0f1a;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+    .mini-ai-send:hover{opacity:.9}
+
+    @media(max-width:480px){
+      .mini-ai-panel{right:3vw;left:3vw;width:auto;bottom:84px;max-height:70vh}
+      .mini-ai-toggle{right:16px;bottom:16px}
+    }
+
+    .select-ask-cinder-btn{position:fixed;z-index:10000;display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));color:#0b0f1a;font-size:12.5px;font-weight:700;box-shadow:0 8px 22px rgba(255,42,109,.35)}
+    .select-ask-cinder-btn:hover{transform:translateY(-1px)}
+
+    .mini-ai-msg.is-quote{align-self:stretch;max-width:100%;background:rgba(245,165,36,.1);border:1px dashed rgba(245,165,36,.35)}
+    .mini-ai-quote-label{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#f5a524;margin-bottom:6px}
+    .mini-ai-quote-text{font-size:12.5px;line-height:1.5;font-style:italic;color:rgba(240,240,240,.75)}
+    .light-mode .mini-ai-quote-text{color:#526071}
+
+    .mini-ai-quick-actions{align-self:stretch;display:flex;flex-wrap:wrap;gap:7px;margin-top:-2px}
+    .mini-ai-chip{background:rgba(5,217,232,.12);border:1px solid rgba(5,217,232,.3);color:var(--secondary);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .mini-ai-chip:hover{background:rgba(5,217,232,.22)}
+
+
+
+/* FlameTech responsive device header system */
+header {
+    --ft-header-inline: clamp(14px, 3vw, 34px);
+    --ft-nav-gap: clamp(12px, 1.8vw, 30px);
+    --ft-logo-size: clamp(1.35rem, 1.65vw, 1.75rem);
+    --ft-link-size: clamp(0.88rem, 0.95vw, 1rem);
+}
+
+header .container {
+    width: 100%;
+    max-width: none;
+    padding-left: var(--ft-header-inline);
+    padding-right: var(--ft-header-inline);
+}
+
+header nav,
+header .container > nav {
+    width: 100%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    gap: var(--ft-nav-gap);
+}
+
+header .logo {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: var(--ft-logo-size);
+}
+
+header .nav-links {
+    align-items: center;
+    gap: var(--ft-nav-gap);
+}
+
+header .nav-links li {
+    margin-left: 0;
+}
+
+header .nav-links a,
+header .nav-links .learning-drop-btn {
+    font-size: var(--ft-link-size);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+header .search-box input {
+    width: clamp(150px, 14vw, 240px);
+}
+
+@media (min-width: 1200px) {
+    header {
+        --ft-header-inline: clamp(22px, 3vw, 54px);
+        --ft-nav-gap: 28px;
+        --ft-logo-size: clamp(1.45rem, 1.55vw, 1.78rem);
+        --ft-link-size: 0.95rem;
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+    }
+
+    header nav,
+    header .container > nav {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) auto minmax(180px, 1fr);
+        align-items: center;
+        min-height: 54px;
+        padding-left: var(--ft-header-inline);
+        padding-right: var(--ft-header-inline);
+    }
+
+    header .logo {
+        justify-self: center;
+    }
+
+    header .nav-links {
+        display: flex;
+        justify-self: center;
+        justify-content: center;
+        grid-column: 2;
+    }
+
+    header .search-box {
+        display: none;
+    }
+
+    header .nav-actions,
+    header .theme-toggle {
+        justify-self: end;
+    }
+
+    header .nav-actions {
+        grid-column: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    header > nav > .theme-toggle,
+    header .container > nav > .theme-toggle {
+        grid-column: 3;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    header {
+        --ft-header-inline: clamp(14px, 2.4vw, 26px);
+        --ft-nav-gap: clamp(9px, 1.15vw, 18px);
+        --ft-logo-size: clamp(1.25rem, 1.55vw, 1.5rem);
+        --ft-link-size: clamp(0.82rem, 0.95vw, 0.94rem);
+    }
+
+    header nav,
+    header .container > nav {
+        min-height: 48px;
+    }
+
+    header .search-box {
+        padding: 7px 12px;
+    }
+
+    header .search-box input {
+        width: clamp(120px, 11vw, 180px);
+    }
+}
+
+@media (max-width: 900px) {
+    header .search-box {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        --ft-header-inline: 14px;
+        border-radius: 0 0 22px 22px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    header nav,
+    header .container > nav {
+        position: relative;
+        width: 100%;
+        min-height: 46px;
+        padding-left: 0;
+        padding-right: 0;
+        justify-content: space-between;
+    }
+
+    header .logo {
+        font-size: clamp(1.18rem, 6vw, 1.45rem);
+        min-width: 0;
+    }
+
+    header .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        z-index: 1600;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        border-radius: 0 0 18px 18px;
+        background: var(--bg-secondary, rgba(0, 0, 20, 0.98));
+        border: 1px solid var(--border-primary, rgba(255, 42, 109, 0.28));
+        box-shadow: 0 18px 34px var(--shadow-primary, rgba(0, 0, 0, 0.32));
+    }
+
+    .light-mode header .nav-links {
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    header .nav-links.open,
+    header .nav-links.active {
+        display: flex;
+    }
+
+    header .nav-links li {
+        width: 100%;
+        margin: 0;
+    }
+
+    header .nav-links a,
+    header .nav-links .learning-drop-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 8px;
+        white-space: normal;
+        text-align: left;
+    }
+
+    header .nav-links a:hover,
+    header .nav-links .learning-drop-btn:hover {
+        background: var(--bg-card-hover, rgba(255, 255, 255, 0.1));
+    }
+
+    header .nav-links .learning-dropdown-menu {
+        position: static;
+        min-width: 100%;
+        margin-top: 6px;
+        box-shadow: none;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+    }
+
+    header .theme-toggle {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        --ft-header-inline: 10px;
+    }
+
+    header .logo {
+        max-width: calc(100vw - 128px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    header .nav-links {
+        top: calc(100% + 10px);
+        padding: 12px;
+    }
+
+    header .nav-links a,
+    header .nav-links .learning-drop-btn {
+        font-size: 0.95rem;
+        padding: 11px 10px;
+    }
+
+    header .nav-hamburger,
+    header .mobile-toggle,
+    header .hamburger,
+    header .theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+
+/* FlameTech shared layer system */
+:root {
+    --ft-layer-page: 1;
+    --ft-layer-overlay: 2400;
+    --ft-layer-sidebar: 2600;
+    --ft-layer-header: 3200;
+    --ft-layer-header-menu: 3400;
+    --ft-layer-modal: 5000;
+}
+
+body > header,
+header {
+    z-index: var(--ft-layer-header) !important;
+    isolation: isolate;
+}
+
+header nav,
+header .container,
+header .container > nav {
+    position: relative;
+    z-index: 1;
+}
+
+header .nav-links,
+header .nav-links.active,
+header .nav-links.open,
+header .learning-dropdown,
+header .learning-dropdown-menu,
+header .dropdown-menu {
+    z-index: var(--ft-layer-header-menu) !important;
+}
+
+header .theme-toggle,
+header .nav-actions,
+header .nav-hamburger,
+header .mobile-toggle,
+header .hamburger {
+    position: relative;
+    z-index: calc(var(--ft-layer-header-menu) + 1) !important;
+}
+
+body > .sidebar,
+body > #sidebar,
+.page-layout > .sidebar,
+.sidebar:not(header .sidebar),
+#sidebar:not(header #sidebar) {
+    z-index: var(--ft-layer-sidebar) !important;
+}
+
+body > .sidebar-toggle,
+body > .sidebar-toggle-btn,
+.sidebar-toggle:not(header .sidebar-toggle),
+.sidebar-toggle-btn:not(header .sidebar-toggle-btn) {
+    z-index: calc(var(--ft-layer-sidebar) + 1) !important;
+}
+
+body > .overlay,
+body > .sidebar-overlay,
+.overlay:not(header .overlay),
+.sidebar-overlay:not(header .sidebar-overlay) {
+    z-index: var(--ft-layer-overlay) !important;
+}
+
+.modal,
+#yt-search-modal-overlay {
+    z-index: var(--ft-layer-modal) !important;
+}
+
+</style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+</head>
+<body>
+<script>
+  (function() {
+    var t = document.documentElement.getAttribute('data-theme-init');
+    if (t === 'light') document.body.classList.add('light-mode');
+    document.body.style.visibility = 'visible';
+  })();
+</script>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo">
+      <i class="fas fa-laptop-code"></i>
+      FlameTech
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html" aria-label="Cinder">Cinder</a></li>
+      <li class="learning-dropdown dropdown">
+          <button id="drop-btn" class="learning-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">Learning-Path <i class="fas fa-chevron-down"></i></button>
+          <ul class="learning-dropdown-menu dropdown-menu" id="drop-menu">
+              <li><a href="codejourney.html" class="active">Code-Language</a></li>
+              <li><a href="dev.html">Development</a></li>
+              <li><a href="TT.html">Train-Typing</a></li>
+              <li><a href="reference.html">Reference</a></li>
+              <li><a href="playground.html">Code Playground</a></li>
+              <li><a href="snippets.html">Snippets</a></li>
+          
+                    <li class="learning-menu-heading" style="padding:7px 12px 3px;color:var(--text-secondary);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Tools</li>
+                    <li><a href="Tool.html" title="AI Directory" aria-label="AI Directory"><i class="fas fa-toolbox" aria-hidden="true"></i> AI Directory</a></li>
+                </ul>
+      </li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══════════ MAP VIEW ═══════════ -->
+<div id="mapView">
+  <section class="hero">
+    <div class="hero-badge"><i class="fas fa-route"></i> Trail Map for Developers</div>
+    <h1>Your coding journey <span class="highlight">starts on the trail.</span></h1>
+    <p>Every course below is real lesson content from CodeJourney's own trail map — pick one up where you left off, or break new ground on a language you haven't hiked yet.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">42</span><span class="hero-stat-label">Trails Mapped</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">9,165</span><span class="hero-stat-label">Lessons on the Map</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Trail Regions</span></div>
+    </div>
+    <div class="progress-pill" id="progressPill"><i class="fas fa-fire"></i> <span id="progressPillText"></span></div>
+    <div class="search-wrap">
+      <i class="fas fa-search si"></i>
+      <input type="text" id="searchInput" placeholder="Search trails… e.g. Python, React, Git" autocomplete="off" spellcheck="false">
+    </div>
+    <a href="/codejourney-app/" target="_blank" rel="noopener" id="launchAppLink" class="hero-badge" style="text-decoration:none; margin-top:10px; cursor:pointer;">
+      <i class="fas fa-arrow-up-right-from-square"></i> Open the full CodeJourney app
+    </a>
+  </section>
+
+  <div class="filter-section">
+    <div class="filter-scroll" id="filterTabs">
+      <button class="filter-btn active" data-region="all">All Regions</button>
+    <button class="filter-btn" data-region="foothills">The Foothills</button>
+    <button class="filter-btn" data-region="summit-languages">Summit Languages</button>
+    <button class="filter-btn" data-region="ranger-tools">Ranger Tools</button>
+    <button class="filter-btn" data-region="basecamp-data">Basecamp Data</button>
+    <button class="filter-btn" data-region="field-notes">Field Notes &amp; References</button>
+    </div>
+  </div>
+
+  <div class="cj-tools-header" id="cjToolsHeader" role="region" aria-label="Trail filters" aria-hidden="true" inert>
+    <div class="cj-tools-inner">
+      <div class="cj-tools-brand" aria-hidden="true"><i class="fas fa-route"></i><span>CodeJourney</span></div>
+      <div class="cj-tools-search" id="cjToolsSearch" role="search">
+        <i class="fas fa-search cj-tools-search-icon" aria-hidden="true"></i>
+        <input type="text" id="cjToolsSearchInput" placeholder="Search trails… e.g. Python, React, Git" autocomplete="off" spellcheck="false" aria-label="Search trails">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="cj-tools-search-toggle" id="cjToolsSearchToggle" aria-label="Open trail search" title="Search trails"><i class="fas fa-search" aria-hidden="true"></i></button>
+        <button type="button" class="cj-tools-search-close" id="cjToolsSearchClose" aria-label="Close trail search" title="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+      <div class="cj-tools-region-wrap">
+        <div class="cj-tools-region-tabs" id="cjToolsRegionTabs" role="group" aria-label="Filter by region"></div>
+      </div>
+      <span class="cj-tools-count" id="cjToolsCount" aria-live="polite">42 trails</span>
+      <a class="cj-tools-app-link" href="/codejourney-app/" target="_blank" rel="noopener" aria-label="Open the full CodeJourney app" title="Open the full CodeJourney app"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+  <main class="main-content" id="mainContent">
+  <section class="trail-region" data-region-section="foothills">
+    <div class="region-head">
+      <h2 class="region-name">The Foothills</h2>
+      <p class="region-tagline">Where every hike begins — the core languages of the web.</p>
+    </div>
+    <div class="trail-grid">
+      <a class="trail-card" href="#/trail/html" style="--card-accent:#cc5534" data-name="html">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">75 lessons</span></div>
+        <h3 class="trail-name">HTML</h3>
+        <p class="trail-tagline">The trailhead. Structure for every page.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/CSS" style="--card-accent:#3473b5" data-name="css">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">261 lessons</span></div>
+        <h3 class="trail-name">CSS</h3>
+        <p class="trail-tagline">Paint the landscape.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/js" style="--card-accent:#ebd94e" data-name="javascript">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">165 lessons</span></div>
+        <h3 class="trail-name">JavaScript</h3>
+        <p class="trail-tagline">Bring the trail to life.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/xml" style="--card-accent:#77aeeb" data-name="xml">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">353 lessons</span></div>
+        <h3 class="trail-name">XML</h3>
+        <p class="trail-tagline">Old maps, still readable.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trail-region" data-region-section="summit-languages">
+    <div class="region-head">
+      <h2 class="region-name">Summit Languages</h2>
+      <p class="region-tagline">General-purpose peaks worth the climb.</p>
+    </div>
+    <div class="trail-grid">
+      <a class="trail-card" href="#/trail/Python" style="--card-accent:#436b97" data-name="python">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">1746 lessons</span></div>
+        <h3 class="trail-name">Python</h3>
+        <p class="trail-tagline">A gentle, well-marked path.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/Java" style="--card-accent:#d33731" data-name="java">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">282 lessons</span></div>
+        <h3 class="trail-name">Java</h3>
+        <p class="trail-tagline">A long, well-built trail.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/c" style="--card-accent:#2a338a" data-name="c">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">34 lessons</span></div>
+        <h3 class="trail-name">C</h3>
+        <p class="trail-tagline">Bedrock of the whole range.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/cpp" style="--card-accent:#6d94c7" data-name="c++">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">76 lessons</span></div>
+        <h3 class="trail-name">C++</h3>
+        <p class="trail-tagline">The bedrock, extended.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/cs" style="--card-accent:#8c4c8a" data-name="c#">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">60 lessons</span></div>
+        <h3 class="trail-name">C#</h3>
+        <p class="trail-tagline">A groomed, modern route.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/php" style="--card-accent:#7477a9" data-name="php">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">894 lessons</span></div>
+        <h3 class="trail-name">PHP</h3>
+        <p class="trail-tagline">The old server road.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/r" style="--card-accent:#358d8d" data-name="r">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">37 lessons</span></div>
+        <h3 class="trail-name">R</h3>
+        <p class="trail-tagline">Statistics switchbacks.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/kotlin" style="--card-accent:#7954f6" data-name="kotlin">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">25 lessons</span></div>
+        <h3 class="trail-name">Kotlin</h3>
+        <p class="trail-tagline">A newer ridge trail.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/go" style="--card-accent:#4ba4cc" data-name="go">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">42 lessons</span></div>
+        <h3 class="trail-name">Go</h3>
+        <p class="trail-tagline">Short, fast, and direct.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trail-region" data-region-section="ranger-tools">
+    <div class="region-head">
+      <h2 class="region-name">Ranger Tools</h2>
+      <p class="region-tagline">Frameworks and libraries that make the climb faster.</p>
+    </div>
+    <div class="trail-grid">
+      <a class="trail-card" href="#/trail/jQuery" style="--card-accent:#2c63a2" data-name="jquery">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">543 lessons</span></div>
+        <h3 class="trail-name">jQuery</h3>
+        <p class="trail-tagline">A shortcut everyone used to take.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/react" style="--card-accent:#1289D8" data-name="react">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">37 lessons</span></div>
+        <h3 class="trail-name">React</h3>
+        <p class="trail-tagline">Modular boardwalks.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/angular" style="--card-accent:#b0233e" data-name="angular">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">92 lessons</span></div>
+        <h3 class="trail-name">Angular</h3>
+        <p class="trail-tagline">A fully engineered route.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/bootstrap5" style="--card-accent:#712cf9" data-name="bootstrap 5">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">48 lessons</span></div>
+        <h3 class="trail-name">Bootstrap 5</h3>
+        <p class="trail-tagline">Pre-fab trail markers.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/bootstrap4" style="--card-accent:#563d7c" data-name="bootstrap 4">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">57 lessons</span></div>
+        <h3 class="trail-name">Bootstrap 4</h3>
+        <p class="trail-tagline">An earlier trail system.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/bootstrap" style="--card-accent:#563d7c" data-name="bootstrap 3">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">65 lessons</span></div>
+        <h3 class="trail-name">Bootstrap 3</h3>
+        <p class="trail-tagline">The original waymarking.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/sass" style="--card-accent:#ba6993" data-name="sass">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">17 lessons</span></div>
+        <h3 class="trail-name">Sass</h3>
+        <p class="trail-tagline">CSS with switchbacks.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/nodejs" style="--card-accent:#3c873a" data-name="node.js">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">116 lessons</span></div>
+        <h3 class="trail-name">Node.js</h3>
+        <p class="trail-tagline">JavaScript off the beaten path.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/django" style="--card-accent:#214a35" data-name="django">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">143 lessons</span></div>
+        <h3 class="trail-name">Django</h3>
+        <p class="trail-tagline">A well-provisioned basecamp.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/typescript" style="--card-accent:#4476c0" data-name="typescript">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">18 lessons</span></div>
+        <h3 class="trail-name">TypeScript</h3>
+        <p class="trail-tagline">A trail with guardrails.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trail-region" data-region-section="basecamp-data">
+    <div class="region-head">
+      <h2 class="region-name">Basecamp Data</h2>
+      <p class="region-tagline">Where the data lives — databases and analysis.</p>
+    </div>
+    <div class="trail-grid">
+      <a class="trail-card" href="#/trail/sql" style="--card-accent:#e08e45" data-name="sql">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">427 lessons</span></div>
+        <h3 class="trail-name">SQL</h3>
+        <p class="trail-tagline">Where the data streams meet.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/mysql" style="--card-accent:#2a6387" data-name="mysql">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">192 lessons</span></div>
+        <h3 class="trail-name">MySQL</h3>
+        <p class="trail-tagline">A well-worn database trail.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/mongodb" style="--card-accent:#3fa037" data-name="mongodb">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">26 lessons</span></div>
+        <h3 class="trail-name">MongoDB</h3>
+        <p class="trail-tagline">Off-trail, document by document.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/datascience" style="--card-accent:#c2410c" data-name="data science">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">24 lessons</span></div>
+        <h3 class="trail-name">Data Science</h3>
+        <p class="trail-tagline">Reading the whole valley at once.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/statistics" style="--card-accent:#0e7490" data-name="statistics">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">42 lessons</span></div>
+        <h3 class="trail-name">Statistics</h3>
+        <p class="trail-tagline">Measuring the terrain.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/ai" style="--card-accent:#7c3aed" data-name="ai">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">59 lessons</span></div>
+        <h3 class="trail-name">AI</h3>
+        <p class="trail-tagline">The newest ridge on the map.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/cybersecurity" style="--card-accent:#b91c1c" data-name="cyber security">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">17 lessons</span></div>
+        <h3 class="trail-name">Cyber Security</h3>
+        <p class="trail-tagline">Watching the perimeter.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trail-region" data-region-section="field-notes">
+    <div class="region-head">
+      <h2 class="region-name">Field Notes &amp; References</h2>
+      <p class="region-tagline">Quick lookups for the trail-hardened.</p>
+    </div>
+    <div class="trail-grid">
+      <a class="trail-card" href="#/trail/jsref" style="--card-accent:#a16207" data-name="javascript reference">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">1757 lessons</span></div>
+        <h3 class="trail-name">JavaScript Reference</h3>
+        <p class="trail-tagline">Every landmark, indexed.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/cssref" style="--card-accent:#1d4ed8" data-name="css reference">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">403 lessons</span></div>
+        <h3 class="trail-name">CSS Reference</h3>
+        <p class="trail-tagline">Every property, indexed.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/colors" style="--card-accent:#db2777" data-name="colors">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">42 lessons</span></div>
+        <h3 class="trail-name">Colors</h3>
+        <p class="trail-tagline">The full palette of the range.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/charsets" style="--card-accent:#4d7c0f" data-name="character sets">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">53 lessons</span></div>
+        <h3 class="trail-name">Character Sets</h3>
+        <p class="trail-tagline">Symbols carved along the way.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/browsers" style="--card-accent:#475569" data-name="browser stats">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">9 lessons</span></div>
+        <h3 class="trail-name">Browser Stats</h3>
+        <p class="trail-tagline">Who else is on the trail.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/excel" style="--card-accent:#15803d" data-name="excel">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">107 lessons</span></div>
+        <h3 class="trail-name">Excel</h3>
+        <p class="trail-tagline">Grids and ledgers.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/googlesheets" style="--card-accent:#16a34a" data-name="google sheets">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">62 lessons</span></div>
+        <h3 class="trail-name">Google Sheets</h3>
+        <p class="trail-tagline">Grids in the cloud.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/graphics" style="--card-accent:#c026d3" data-name="graphics">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">48 lessons</span></div>
+        <h3 class="trail-name">Graphics</h3>
+        <p class="trail-tagline">Canvas, SVG, and drawn trails.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/appml" style="--card-accent:#6b7280" data-name="appml">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">32 lessons</span></div>
+        <h3 class="trail-name">AppML</h3>
+        <p class="trail-tagline">A forgotten spur trail.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/aws" style="--card-accent:#d97706" data-name="aws">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">166 lessons</span></div>
+        <h3 class="trail-name">AWS</h3>
+        <p class="trail-tagline">The route through the clouds.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/asp" style="--card-accent:#57534e" data-name="asp">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">477 lessons</span></div>
+        <h3 class="trail-name">ASP</h3>
+        <p class="trail-tagline">An older ranger station.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="trail-card" href="#/trail/git" style="--card-accent:#d7593e" data-name="git">
+        <div class="trail-card-top"><span class="trail-badge" data-lang-icon></span><span class="trail-count">36 lessons</span></div>
+        <h3 class="trail-name">Git</h3>
+        <p class="trail-tagline">Marking every step you take.</p>
+        <span class="trail-cta">Start trail <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+    <div id="noResults" style="display:none;text-align:center;padding:60px 20px;color:rgba(240,240,240,.4)">
+      <i class="fas fa-magnifying-glass" style="font-size:48px;margin-bottom:16px;display:block"></i>
+      <p>No trails found. Try a different keyword.</p>
+    </div>
+    <p class="lang-logo-credit">Language logos by Devicon (MIT) and Simple Icons (CC0). Logos belong to their respective owners.</p>
+  </main>
+</div>
+
+<!-- ═══════════ TRAIL VIEW (lesson list for one topic) ═══════════ -->
+<div id="trailSplitLayout" class="cj-split-layout" style="display:none">
+<div id="trailView" class="main-content trail-detail" role="complementary" aria-label="Lesson trail" style="display:none">
+  <a href="#/" class="back-link"><i class="fas fa-arrow-left"></i> Trail map</a>
+  <div class="trail-detail-head">
+    <span class="trail-detail-badge" id="trailBadge"></span>
+    <div>
+      <h1 class="trail-detail-title" id="trailTitle"></h1>
+      <p class="trail-detail-sub" id="trailSub"></p>
+    </div>
+  </div>
+  <div class="trail-progress-row">
+    <div class="trail-progress-track"><div class="trail-progress-fill" id="trailProgressFill" style="width:0%"></div></div>
+    <span class="trail-progress-label" id="trailProgressLabel">0/0 lessons</span>
+  </div>
+  <div class="unit-chips" id="unitChips"></div>
+  <div id="lessonLockToast" class="lesson-lock-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="roadmap-legend">
+    <span><i class="fas fa-circle" style="font-size:6px"></i> Upcoming</span>
+    <span class="lg-next"><i class="fas fa-circle"></i> Up next</span>
+    <span class="lg-check"><i class="fas fa-flag"></i> Checkpoint</span>
+    <span class="lg-done"><i class="fas fa-check"></i> Completed</span>
+  </div>
+  <div id="trailLoading" class="loading-text">Loading trail…</div>
+  <div class="roadmap-wrap">
+    <svg class="roadmap-path" id="roadmapPath"></svg>
+    <div class="lesson-node-list" id="lessonNodeList"></div>
+  </div>
+</div>
+
+<!-- ═══════════ LESSON VIEW (single lesson content) ═══════════ -->
+<div id="lessonView" class="main-content lesson-detail" role="region" aria-label="Lesson" style="display:none">
+  <div class="lesson-panel-header">
+    <a href="#" id="lessonCrumb" class="back-link"></a>
+    <div class="lesson-panel-controls">
+      <a class="lesson-panel-nav" id="lessonPanelPrev" href="#" aria-label="Previous lesson" title="Previous lesson"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+      <button type="button" class="lesson-panel-nav" id="lessonPanelNext" aria-label="Next lesson" title="Next lesson"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+      <button type="button" class="lesson-panel-close" id="lessonPanelClose" aria-label="Close lesson" title="Close lesson"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="lesson-lock-toast" id="lessonPanelLockToast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="lesson-placeholder" id="lessonPlaceholder">
+    <i class="fas fa-compass" aria-hidden="true"></i>
+    <p>Pick a lesson to start</p>
+  </div>
+  <a class="btn btn-ghost lesson-back-trail" id="lessonBackTrail" href="#">← Back to trail</a>
+  <div id="lessonLoading" class="loading-text">Loading lesson…</div>
+  <article id="lessonArticle" style="display:none">
+    <h1 class="lesson-title" id="lessonTitle" tabindex="-1"></h1>
+    <div class="lesson-content" id="lessonContent"></div>
+    <div class="exercise-wrap" id="lessonExercise" style="display:none"></div>
+    <div class="lesson-actions" id="lessonActions"></div>
+    <div class="lesson-nav" id="lessonNav"></div>
+  </article>
+</div>
+</div>
+
+<!-- ═══════════ MINI AI (Cinder) ═══════════ -->
+<button type="button" id="selectAskCinderBtn" class="select-ask-cinder-btn" style="display:none">
+  <i class="fas fa-robot"></i> Add to Cinder
+</button>
+<button id="miniAiToggle" class="mini-ai-toggle" title="Ask Cinder" aria-label="Open Cinder AI helper">
+  <svg class="cj-robot-face" data-state="idle" viewBox="0 0 96 96" role="img" aria-label="Cinder robot"><rect class="shell" x="5" y="4" width="86" height="88" rx="22"/><rect class="frame" x="12" y="16" width="72" height="59" rx="17"/><rect class="screen" x="20" y="25" width="56" height="40" rx="13"/><g class="eyes"><path class="arc" d="M29 43q7-10 14 0M53 43q7-10 14 0"/><circle class="dot" cx="36" cy="41" r="4"/><circle class="dot" cx="60" cy="41" r="4"/><circle class="ring" cx="36" cy="41" r="6"/><circle class="ring" cx="60" cy="41" r="6"/><path class="x-eye" d="m32 37 8 8m0-8-8 8m20-8 8 8m0-8-8 8"/></g><g class="dots"><circle cx="38" cy="57" r="2"/><circle cx="48" cy="57" r="2"/><circle cx="58" cy="57" r="2"/></g><path class="check" d="m40 82 6 6 12-13"/><rect class="scan" x="22" y="28" width="10" height="34" rx="5"/></svg>
+</button>
+<div id="miniAiPanel" class="mini-ai-panel" style="display:none">
+  <div class="mini-ai-header">
+    <div class="mini-ai-title"><svg class="cj-robot-face" data-state="idle" viewBox="0 0 96 96" role="img" aria-label="Cinder robot"><rect class="shell" x="5" y="4" width="86" height="88" rx="22"/><rect class="frame" x="12" y="16" width="72" height="59" rx="17"/><rect class="screen" x="20" y="25" width="56" height="40" rx="13"/><g class="eyes"><path class="arc" d="M29 43q7-10 14 0M53 43q7-10 14 0"/><circle class="dot" cx="36" cy="41" r="4"/><circle class="dot" cx="60" cy="41" r="4"/><circle class="ring" cx="36" cy="41" r="6"/><circle class="ring" cx="60" cy="41" r="6"/><path class="x-eye" d="m32 37 8 8m0-8-8 8m20-8 8 8m0-8-8 8"/></g><g class="dots"><circle cx="38" cy="57" r="2"/><circle cx="48" cy="57" r="2"/><circle cx="58" cy="57" r="2"/></g><path class="check" d="m40 82 6 6 12-13"/><rect class="scan" x="22" y="28" width="10" height="34" rx="5"/></svg> Cinder <span class="mini-ai-sub">AI helper</span></div>
+    <button type="button" class="mini-ai-close" id="miniAiClose"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="mini-ai-messages" id="miniAiMessages">
+    <div class="mini-ai-msg is-bot">Hey, I'm Cinder <i class="fas fa-hand" aria-hidden="true"></i> Ask me about the lesson you're on, get a different explanation, or ask for a tip on the exercise.</div>
+  </div>
+  <form class="mini-ai-input-row" id="miniAiForm">
+    <input type="text" id="miniAiInput" placeholder="Ask Cinder about this lesson…" autocomplete="off" />
+    <button type="submit" class="mini-ai-send"><i class="fas fa-paper-plane"></i></button>
+  </form>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="reference.html"><i class="fas fa-book"></i> Reference</a>
+    <a href="TT.html"><i class="fas fa-keyboard"></i> Typing</a>
+  </div>
+  <div class="footer-copy">© 2025 FlameTech · CodeJourney trail map — lessons run locally from your own lesson archive, no account needed.</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+if (savedTheme === 'light') {
+    body.classList.add('light-mode');
+    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+}
+
+themeToggle.addEventListener('click', function() {
+    body.classList.toggle('light-mode');
+    if (body.classList.contains('light-mode')) {
+        localStorage.setItem('flametech-theme', 'light');
+        document.documentElement.setAttribute('data-theme-init', 'light');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+        localStorage.setItem('flametech-theme', 'dark');
+        document.documentElement.setAttribute('data-theme-init', 'dark');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+});
+
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ─── Live app link (proxied through this same server to codejourney's dev
+// server on port 5175 — see vite.config.ts). Works as long as `npm run dev`
+// started all three processes (web, cinder, codejourney). ───
+(function checkLiveApp() {
+  const link = document.getElementById('launchAppLink');
+  if (!link) return;
+  fetch('/codejourney-app/', { mode: 'no-cors' })
+    .then(() => link.classList.add('is-live'))
+    .catch(() => { link.style.opacity = '0.5'; link.title = 'Dev server not running — start it with "npm run dev"'; });
+})();
+
+// ─── CodeJourney data ───
+const TOPIC_META = {"html":{"name":"HTML","short":"The trailhead. Structure for every page."},"CSS":{"name":"CSS","short":"Paint the landscape."},"js":{"name":"JavaScript","short":"Bring the trail to life."},"xml":{"name":"XML","short":"Old maps, still readable."},"Python":{"name":"Python","short":"A gentle, well-marked path."},"Java":{"name":"Java","short":"A long, well-built trail."},"c":{"name":"C","short":"Bedrock of the whole range."},"cpp":{"name":"C++","short":"The bedrock, extended."},"cs":{"name":"C#","short":"A groomed, modern route."},"php":{"name":"PHP","short":"The old server road."},"r":{"name":"R","short":"Statistics switchbacks."},"kotlin":{"name":"Kotlin","short":"A newer ridge trail."},"go":{"name":"Go","short":"Short, fast, and direct."},"jQuery":{"name":"jQuery","short":"A shortcut everyone used to take."},"react":{"name":"React","short":"Modular boardwalks."},"angular":{"name":"Angular","short":"A fully engineered route."},"bootstrap5":{"name":"Bootstrap 5","short":"Pre-fab trail markers."},"bootstrap4":{"name":"Bootstrap 4","short":"An earlier trail system."},"bootstrap":{"name":"Bootstrap 3","short":"The original waymarking."},"sass":{"name":"Sass","short":"CSS with switchbacks."},"nodejs":{"name":"Node.js","short":"JavaScript off the beaten path."},"django":{"name":"Django","short":"A well-provisioned basecamp."},"typescript":{"name":"TypeScript","short":"A trail with guardrails."},"sql":{"name":"SQL","short":"Where the data streams meet."},"mysql":{"name":"MySQL","short":"A well-worn database trail."},"mongodb":{"name":"MongoDB","short":"Off-trail, document by document."},"datascience":{"name":"Data Science","short":"Reading the whole valley at once."},"statistics":{"name":"Statistics","short":"Measuring the terrain."},"ai":{"name":"AI","short":"The newest ridge on the map."},"cybersecurity":{"name":"Cyber Security","short":"Watching the perimeter."},"jsref":{"name":"JavaScript Reference","short":"Every landmark, indexed."},"cssref":{"name":"CSS Reference","short":"Every property, indexed."},"colors":{"name":"Colors","short":"The full palette of the range."},"charsets":{"name":"Character Sets","short":"Symbols carved along the way."},"browsers":{"name":"Browser Stats","short":"Who else is on the trail."},"excel":{"name":"Excel","short":"Grids and ledgers."},"googlesheets":{"name":"Google Sheets","short":"Grids in the cloud."},"graphics":{"name":"Graphics","short":"Canvas, SVG, and drawn trails."},"appml":{"name":"AppML","short":"A forgotten spur trail."},"aws":{"name":"AWS","short":"The route through the clouds."},"asp":{"name":"ASP","short":"An older ranger station."},"git":{"name":"Git","short":"Marking every step you take."}};
+const MANIFEST = {"CSS":261,"Java":282,"Python":1746,"ai":59,"angular":92,"appml":32,"asp":477,"aws":166,"bootstrap":65,"bootstrap4":57,"bootstrap5":48,"browsers":9,"c":34,"charsets":53,"colors":42,"cpp":76,"cs":60,"cssref":403,"cybersecurity":17,"datascience":24,"django":143,"excel":107,"git":36,"go":42,"googlesheets":62,"graphics":48,"html":75,"jQuery":543,"js":165,"jsref":1757,"kotlin":25,"mongodb":26,"mysql":192,"nodejs":116,"php":894,"r":37,"react":37,"sass":17,"sql":427,"statistics":42,"typescript":18,"xml":353};
+
+const LANG_ICONS = {
+  "html": { src: "html5-original", badge: "HTML" }, "css": { src: "css3-original", badge: "CSS" },
+  "javascript": { src: "javascript-original", badge: "JS" }, "xml": { badge: "</>" },
+  "python": { src: "python-original", badge: "PY" }, "java": { src: "java-original", badge: "JV" },
+  "c": { src: "c-original", badge: "C" }, "c++": { src: "cplusplus-original", badge: "C++" },
+  "c#": { src: "csharp-original", badge: "C#" }, "php": { src: "php-original", badge: "PHP" },
+  "r": { src: "r-original", badge: "R" }, "kotlin": { src: "kotlin-original", badge: "KT" },
+  "go": { src: "go-original", badge: "GO" }, "jquery": { src: "jquery-original", badge: "JQ" },
+  "react": { src: "react-original", badge: "RE" }, "angular": { src: "angular-original", badge: "NG" },
+  "bootstrap 5": { src: "bootstrap-original", badge: "B5" }, "bootstrap 4": { src: "bootstrap-original", badge: "B4" },
+  "bootstrap 3": { src: "bootstrap-original", badge: "B3" }, "sass": { src: "sass-original", badge: "SA" },
+  "node.js": { src: "nodejs-original", badge: "NJ" }, "django": { src: "django", badge: "DJ" },
+  "typescript": { src: "typescript-original", badge: "TS" }, "sql": { badge: "SQL" },
+  "mysql": { src: "mysql-original", badge: "MY" }, "mongodb": { src: "mongodb-original", badge: "MG" },
+  "data science": { badge: "DS" }, "statistics": { badge: "ST" }, "ai": { badge: "AI" },
+  "cyber security": { badge: "CY" }, "javascript reference": { src: "javascript-original", badge: "JS" },
+  "css reference": { src: "css3-original", badge: "CSS" }, "colors": { badge: "CO" },
+  "character sets": { badge: "CH" }, "browser stats": { badge: "BR" }, "excel": { badge: "EX" },
+  "google sheets": { src: "googlesheets", badge: "GS" }, "graphics": { badge: "GR" },
+  "appml": { badge: "AM" }, "aws": { src: "amazonwebservices-original", badge: "AWS" },
+  "asp": { badge: "ASP" }, "git": { src: "git-original", badge: "GI" }
+};
+const DARK_LOGOS = new Set(["django", "aws"]);
+const LIGHT_LOGOS = new Set();
+function normalizeLangName(name) { return String(name || '').trim().toLowerCase(); }
+function iconBadge(name, size) {
+  const mapping = LANG_ICONS[normalizeLangName(name)];
+  const label = mapping && mapping.badge || '</>';
+  const safeLabel = label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<span class="lang-icon" style="width:${size}px;height:${size}px"><span class="lang-icon-fallback" style="width:${size}px;height:${size}px;font-size:${Math.max(9, Math.round(size * .27))}px" aria-hidden="true">${safeLabel}</span></span>`;
+}
+function handleLangIconError(image) {
+  const wrapper = image && image.parentElement;
+  if (!wrapper || wrapper.dataset.fallbackApplied === 'true') return;
+  wrapper.dataset.fallbackApplied = 'true';
+  const badge = document.createElement('span');
+  const size = Number(wrapper.dataset.iconSize) || 36;
+  badge.className = 'lang-icon-fallback';
+  badge.style.width = `${size}px`;
+  badge.style.height = `${size}px`;
+  badge.style.fontSize = `${Math.max(9, Math.round(size * .27))}px`;
+  badge.textContent = image.dataset.badge || '</>';
+  wrapper.replaceChildren(badge);
+}
+function renderLangIcon(name, size) {
+  size = size || 36;
+  const key = normalizeLangName(name), mapping = LANG_ICONS[key];
+  if (!mapping) console.warn('[CodeJourney] Missing language icon mapping:', name);
+  if (!mapping || !mapping.src) return iconBadge(name, size);
+  const contrastClass = DARK_LOGOS.has(key) ? ' needs-light-tile' : LIGHT_LOGOS.has(key) ? ' needs-dark-tile' : '';
+  const safeLabel = String(mapping.badge || '</>').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return `<span class="lang-icon" style="width:${size}px;height:${size}px" data-icon-size="${size}"><img class="lang-logo${contrastClass}" src="icons/lang/${mapping.src}.svg" width="${size}" height="${size}" data-badge="${safeLabel}" loading="eager" decoding="async" alt="" aria-hidden="true" onerror="handleLangIconError(this)"></span>`;
+}
+try {
+  const parentUrl = new URL(window.parent.location.href);
+  const pageDirectory = parentUrl.pathname.endsWith('/') ? parentUrl.pathname : `${parentUrl.pathname.slice(0, parentUrl.pathname.lastIndexOf('/') + 1)}`;
+  const relativeBase = document.querySelector('base');
+  if (relativeBase) relativeBase.href = new URL(pageDirectory, parentUrl.origin).href;
+} catch (error) {
+  console.warn('[CodeJourney] Could not resolve relative icon asset base.', error);
+}
+document.querySelectorAll('.trail-card').forEach(card => {
+  const slot = card.querySelector('[data-lang-icon]');
+  if (slot) slot.innerHTML = renderLangIcon(card.dataset.name, 36);
+});
+if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.devtunnels.ms')) {
+  const iconAudit = [...document.querySelectorAll('.trail-card')].map(card => {
+    const icon = card.querySelector('[data-lang-icon] .lang-icon');
+    return { card: card.querySelector('.trail-name')?.textContent.trim() || card.dataset.name, iconCount: icon?.children.length || 0 };
+  });
+  console.table(iconAudit);
+  iconAudit.filter(row => row.iconCount !== 1).forEach(row => console.error(`FAIL: ${row.card}: ${row.iconCount} icons`));
+}
+// Change only these switches to adjust lesson access rules.
+const LOCK_WITHIN_WAYPOINT = true;
+const LOCK_BETWEEN_WAYPOINTS = false;
+const UNIT_SIZE = 10;
+const lessonCache = new Map();
+const topicDataCache = new Map();
+const lessonSlugCountCache = new WeakMap();
+const waypointTodoCache = new WeakMap();
+
+function loadTopic(topicId) {
+  if (lessonCache.has(topicId)) return lessonCache.get(topicId);
+  const p = fetch(`codejourney/src/data/lessons/${topicId}.json`)
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(data => { const lessons = Array.isArray(data) ? data : []; topicDataCache.set(topicId, lessons); return lessons; })
+    .catch(() => { topicDataCache.set(topicId, []); return []; });
+  lessonCache.set(topicId, p);
+  return p;
+}
+
+// ─── Progress tracking (localStorage, same shape as the CodeJourney app) ───
+const PROGRESS_KEY = 'codejourney.progress.v1';
+const PROGRESS_EVENT = 'codejourney:progress';
+const PROGRESS_TAB_ID = `${Date.now()}-${Math.random()}`;
+let lastStoredProgress = localStorage.getItem(PROGRESS_KEY);
+let externalProgressRefreshScheduled = false;
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function emptyProgress() { return { completed: {}, practice: {}, xp: 0, streak: 0, lastVisit: null }; }
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return emptyProgress();
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return emptyProgress();
+    return { ...emptyProgress(), ...parsed, completed: parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {}, practice: parsed.practice && typeof parsed.practice === 'object' ? parsed.practice : {} };
+  } catch { return emptyProgress(); }
+}
+function bumpStreak(state) {
+  const today = todayStr();
+  if (state.lastVisit === today) return state;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const streak = state.lastVisit === yesterday ? state.streak + 1 : 1;
+  return { ...state, streak, lastVisit: today };
+}
+let progressState = bumpStreak(loadProgress());
+function saveProgress(announce = true) {
+  try { lastStoredProgress = JSON.stringify(progressState); localStorage.setItem(PROGRESS_KEY, lastStoredProgress); } catch { /* Keep the in-memory progress usable if storage is unavailable. */ }
+  if (announce) window.dispatchEvent(new CustomEvent(PROGRESS_EVENT, { detail: { state: progressState, source: PROGRESS_TAB_ID } }));
+}
+// LOCK HELPERS SOURCE START (used by the DEV-only checker)
+function lessonProgressKey(lessons, index, state = progressState, topic = null) {
+  let counts = lessonSlugCountCache.get(lessons);
+  if (!counts) {
+    counts = new Map();
+    lessons.forEach(item => { if (typeof item?.slug === 'string' && item.slug) counts.set(item.slug, (counts.get(item.slug) || 0) + 1); });
+    lessonSlugCountCache.set(lessons, counts);
+  }
+  const slug = lessons[index]?.slug;
+  const count = typeof slug === 'string' && slug ? (counts.get(slug) || 0) : 0;
+  if (count !== 1) return `__codejourney_lesson_index_${index}`;
+  const map = topic ? state.completed?.[topic] : null;
+  const indexedKey = `__codejourney_lesson_index_${index}`;
+  return map && Object.prototype.hasOwnProperty.call(map, indexedKey) ? indexedKey : slug;
+}
+function isLessonDone(topic, lessons, index, state = progressState) {
+  if (!Array.isArray(lessons) || index < 0 || index >= lessons.length) return false;
+  const map = state.completed[topic] || {};
+  const slug = lessons[index]?.slug;
+  // Preserve legacy marks if an old data release contained duplicate slugs.
+  const key = lessonProgressKey(lessons, index, state, topic);
+  return !!((Object.prototype.hasOwnProperty.call(map, key) && map[key]) || (typeof slug === 'string' && slug && Object.prototype.hasOwnProperty.call(map, slug) && map[slug]));
+}
+function completedCount(topic, lessons, state = progressState) {
+  if (!Array.isArray(lessons)) return 0;
+  let count = 0;
+  for (let i = 0; i < lessons.length; i++) if (isLessonDone(topic, lessons, i, state)) count++;
+  return count;
+}
+function completedRangeCount(topic, lessons, start, end, state = progressState) {
+  let count = 0;
+  for (let i = start; i < end; i++) if (isLessonDone(topic, lessons, i, state)) count++;
+  return count;
+}
+function waypointRange(lessons, waypoint) {
+  const start = waypoint * UNIT_SIZE;
+  return { start, end: Math.min(lessons.length, start + UNIT_SIZE) };
+}
+function firstTodoInWaypoint(topic, lessons, waypoint, state = progressState) {
+  let topicCache = waypointTodoCache.get(lessons);
+  if (!topicCache) { topicCache = new Map(); waypointTodoCache.set(lessons, topicCache); }
+  let stateCache = topicCache.get(topic);
+  if (!stateCache) { stateCache = new WeakMap(); topicCache.set(topic, stateCache); }
+  let waypointResults = stateCache.get(state);
+  if (!waypointResults) { waypointResults = new Map(); stateCache.set(state, waypointResults); }
+  if (waypointResults.has(waypoint)) return waypointResults.get(waypoint);
+  const { start, end } = waypointRange(lessons, waypoint);
+  let first = -1;
+  for (let i = start; i < end; i++) if (!isLessonDone(topic, lessons, i, state)) { first = i; break; }
+  waypointResults.set(waypoint, first);
+  return first;
+}
+function getLessonLockState(topic, lessons, index, state = progressState) {
+  if (!Array.isArray(lessons) || index < 0 || index >= lessons.length) return { done: false, current: false, locked: false, blockingIndex: -1 };
+  const waypoint = Math.floor(index / UNIT_SIZE);
+  const { start } = waypointRange(lessons, waypoint);
+  const done = isLessonDone(topic, lessons, index, state);
+  if (done) return { done: true, current: false, locked: false, blockingIndex: -1 };
+  let blockingIndex = -1;
+  if (LOCK_WITHIN_WAYPOINT) {
+    const firstTodo = firstTodoInWaypoint(topic, lessons, waypoint, state);
+    if (firstTodo >= 0 && index > firstTodo) blockingIndex = firstTodo;
+  }
+  if (blockingIndex < 0 && LOCK_BETWEEN_WAYPOINTS && waypoint > 0 && index === start) {
+    blockingIndex = firstTodoInWaypoint(topic, lessons, waypoint - 1, state);
+  }
+  const locked = blockingIndex >= 0;
+  return { done: false, current: !locked && firstTodoInWaypoint(topic, lessons, waypoint, state) === index, locked, blockingIndex };
+}
+function canOpenLesson(topic, lessons, index, state = progressState) {
+  const lockState = getLessonLockState(topic, lessons, index, state);
+  return lockState.done || !lockState.locked;
+}
+function completeLessonInState(state, topic, lessons, index) {
+  if (!Array.isArray(lessons) || index < 0 || index >= lessons.length) return { accepted: false, state };
+  if (!canOpenLesson(topic, lessons, index, state)) return { accepted: false, state };
+  if (isLessonDone(topic, lessons, index, state)) return { accepted: true, state };
+  const key = lessonProgressKey(lessons, index, state, topic);
+  return { accepted: true, state: { ...state, xp: (Number(state.xp) || 0) + 10, completed: { ...state.completed, [topic]: { ...(state.completed[topic] || {}), [key]: true } } } };
+}
+function completeLesson(topic, lessons, index, expectedState = progressState) {
+  const result = completeLessonInState(expectedState, topic, lessons, index);
+  if (!result.accepted) return false;
+  if (result.state === expectedState) return expectedState === progressState;
+  if (expectedState !== progressState) return false;
+  progressState = result.state;
+  saveProgress();
+  return true;
+}
+// LOCK HELPERS SOURCE END
+// DEV ONLY, remove before release: run with ?locktest=1 to validate every page language and waypoint.
+async function runLessonLockDevCheck() {
+  let failed = 0;
+  let seed = 0x4a17c9;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; };
+  for (const topic of Object.keys(TOPIC_META)) {
+    await new Promise(resolve => setTimeout(resolve, 0));
+    try {
+      const lessons = await loadTopic(topic);
+      const randomA = [], randomB = [];
+      lessons.forEach((_, i) => { if (random() < .23) randomA.push(i); if (random() < .31) randomB.push(i); });
+      const scenarios = [[], lessons.length >= 6 ? [0, 1, 2, 5] : randomA, randomA, randomB];
+      const errors = [];
+      scenarios.forEach((indices, scenarioIndex) => {
+        const completed = {};
+        indices.forEach(i => { if (i >= 0 && i < lessons.length) completed[lessonProgressKey(lessons, i)] = true; });
+        const fixture = { completed: { [topic]: completed }, practice: {}, xp: 0, streak: 0, lastVisit: null };
+        const waypointCount = Math.ceil(lessons.length / UNIT_SIZE);
+        for (let waypoint = 0; waypoint < waypointCount; waypoint++) {
+          const start = waypoint * UNIT_SIZE, end = Math.min(lessons.length, start + UNIT_SIZE);
+          let doneCount = 0, currentCount = 0, currentIndex = -1;
+          for (let i = start; i < end; i++) {
+            const state = getLessonLockState(topic, lessons, i, fixture);
+            if (state.done) doneCount++;
+            if (state.current) { currentCount++; currentIndex = i; }
+            if (scenarioIndex === 0 && canOpenLesson(topic, lessons, i, fixture) !== (i === start)) errors.push(`fresh open state at lesson ${i + 1}`);
+            if (state.locked) {
+              const attempt = completeLessonInState(fixture, topic, lessons, i);
+              if (canOpenLesson(topic, lessons, i, fixture) || attempt.accepted || attempt.state !== fixture) errors.push(`locked lesson ${i + 1} bypassed`);
+            }
+            if (state.done && !canOpenLesson(topic, lessons, i, fixture)) errors.push(`done lesson ${i + 1} not reviewable`);
+          }
+          if (currentCount !== (doneCount < end - start ? 1 : 0)) errors.push(`waypoint ${waypoint + 1} current count ${currentCount}`);
+          if (completedRangeCount(topic, lessons, start, end, fixture) !== doneCount) errors.push(`waypoint ${waypoint + 1} count mismatch`);
+          if (currentIndex >= 0) {
+            const once = completeLessonInState(fixture, topic, lessons, currentIndex);
+            const twice = completeLessonInState(once.state, topic, lessons, currentIndex);
+            if (!once.accepted || !twice.accepted || twice.state.xp !== fixture.xp + 10) errors.push(`waypoint ${waypoint + 1} completion was not idempotent`);
+          }
+        }
+        const expected = indices.filter(i => i >= 0 && i < lessons.length).length;
+        if (completedCount(topic, lessons, fixture) !== expected) errors.push('total count mismatch');
+      });
+      if (errors.length) { failed++; console.error(`FAIL ${topic}: ${errors.slice(0, 5).join('; ')}`); }
+      else console.info(`PASS ${topic}`);
+    } catch (error) { failed++; console.error(`FAIL ${topic}: ${error.message}`); }
+  }
+  console.info(`RESULT ${Object.keys(TOPIC_META).length - failed}/${Object.keys(TOPIC_META).length} languages OK; ${failed} failures`);
+}
+if (new URLSearchParams(location.search).get('locktest') === '1') runLessonLockDevCheck();
+// Practice-code XP is tracked separately from "mark complete" so each regenerated
+// code block (per waypoint > lesson > point) can award its own +10 XP, once, the
+// first time the user types Cinder's regenerated example correctly.
+function isPracticeDone(topic, practiceId) { return !!(progressState.practice[topic] && progressState.practice[topic][practiceId]); }
+function completePractice(topic, practiceId) {
+  if (isPracticeDone(topic, practiceId)) return;
+  progressState.xp += 10;
+  progressState.practice[topic] = { ...(progressState.practice[topic] || {}), [practiceId]: true };
+  saveProgress(false);
+}
+function renderProgressPill() {
+  const pill = document.getElementById('progressPill');
+  const text = document.getElementById('progressPillText');
+  const totalDone = Object.keys(progressState.completed).reduce((sum, topic) => {
+    const marks = progressState.completed[topic] || {};
+    const lessons = topicDataCache.get(topic);
+    return sum + (lessons ? completedCount(topic, lessons) : Object.keys(marks).filter(key => marks[key]).length);
+  }, 0);
+  if (totalDone > 0) {
+    text.textContent = `${progressState.xp} XP · ${progressState.streak} day streak · ${totalDone} lessons completed`;
+    pill.classList.add('is-visible');
+  } else {
+    pill.classList.remove('is-visible');
+  }
+}
+renderProgressPill();
+
+// ─── Region filter + search (map view) ───
+const filterTabs = document.getElementById('filterTabs');
+const regionSections = Array.from(document.querySelectorAll('.trail-region'));
+const noResults = document.getElementById('noResults');
+const searchInput = document.getElementById('searchInput');
+const toolsHeader = document.getElementById('cjToolsHeader');
+const toolsSearchInput = document.getElementById('cjToolsSearchInput');
+const toolsSearchToggle = document.getElementById('cjToolsSearchToggle');
+const toolsSearchClose = document.getElementById('cjToolsSearchClose');
+const toolsRegionTabs = document.getElementById('cjToolsRegionTabs');
+const toolsCount = document.getElementById('cjToolsCount');
+let filterDebounceTimer = 0;
+toolsSearchInput.placeholder = searchInput.placeholder;
+
+filterTabs.querySelectorAll('.filter-btn').forEach(sourceButton => {
+  const chip = sourceButton.cloneNode(true);
+  chip.removeAttribute('aria-pressed');
+  toolsRegionTabs.appendChild(chip);
+});
+
+function syncRegionChips(scrollActive = false) {
+  const active = filterTabs.querySelector('.filter-btn.active')?.dataset.region || 'all';
+  filterTabs.querySelectorAll('.filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.region === active)));
+  toolsRegionTabs.querySelectorAll('.filter-btn').forEach(button => {
+    const selected = button.dataset.region === active;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    if (selected && scrollActive && toolsHeader.classList.contains('is-visible') && window.matchMedia('(max-width: 700px)').matches) {
+      button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  });
+}
+
+function syncSearchValue(source) {
+  if (source !== searchInput) searchInput.value = source.value;
+  if (source !== toolsSearchInput) toolsSearchInput.value = source.value;
+  clearTimeout(filterDebounceTimer);
+  filterDebounceTimer = setTimeout(applyFilters, 150);
+}
+
+function setMobileSearchExpanded(expanded, focusInput = false) {
+  toolsHeader.classList.toggle('is-search-expanded', expanded);
+  toolsSearchToggle.setAttribute('aria-expanded', String(expanded));
+  toolsSearchInput.setAttribute('aria-hidden', String(!expanded && window.matchMedia('(max-width: 700px)').matches));
+  if (focusInput && expanded) toolsSearchInput.focus();
+}
+
+function setToolsHeaderVisible(visible) {
+  toolsHeader.classList.toggle('is-visible', visible);
+  toolsHeader.inert = !visible;
+  toolsHeader.setAttribute('aria-hidden', String(!visible));
+  if (!visible) setMobileSearchExpanded(false);
+}
+
+function syncToolsHeaderOffset() {
+  const pageHeader = document.querySelector('body > header');
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
+  const offset = window.matchMedia('(min-width: 901px)').matches && pageHeader
+    ? `${pageHeader.getBoundingClientRect().height}px`
+    : '0px';
+  document.documentElement.style.setProperty('--cj-page-nav-h', offset);
+  if (!isMobile && toolsHeader.classList.contains('is-search-expanded')) {
+    setMobileSearchExpanded(false);
+  } else {
+    toolsSearchInput.setAttribute('aria-hidden', String(isMobile && !toolsHeader.classList.contains('is-search-expanded')));
+  }
+}
+
+const syncHeroHeaderInput = () => syncSearchValue(searchInput);
+const syncToolsHeaderInput = () => syncSearchValue(toolsSearchInput);
+searchInput.addEventListener('input', syncHeroHeaderInput);
+toolsSearchInput.addEventListener('input', syncToolsHeaderInput);
+toolsSearchToggle.addEventListener('click', () => setMobileSearchExpanded(true, true));
+toolsSearchClose.addEventListener('click', () => {
+  setMobileSearchExpanded(false);
+  toolsSearchToggle.focus();
+});
+toolsRegionTabs.addEventListener('click', event => {
+  const chip = event.target.closest('.filter-btn');
+  if (!chip) return;
+  const source = filterTabs.querySelector(`.filter-btn[data-region="${chip.dataset.region}"]`);
+  if (source) source.click();
+});
+
+function onToolsKeydown(event) {
+  const target = event.target;
+  const editing = target instanceof HTMLElement && (target.matches('input,textarea,select') || target.isContentEditable);
+  if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    const headerVisible = toolsHeader.classList.contains('is-visible');
+    if (headerVisible && window.matchMedia('(max-width: 700px)').matches) {
+      setMobileSearchExpanded(true, true);
+    } else {
+      (headerVisible ? toolsSearchInput : searchInput).focus();
+    }
+  } else if (event.key === 'Escape') {
+    if (searchInput.value || toolsSearchInput.value) {
+      searchInput.value = '';
+      toolsSearchInput.value = '';
+      clearTimeout(filterDebounceTimer);
+      filterDebounceTimer = setTimeout(applyFilters, 150);
+    }
+    if (toolsHeader.classList.contains('is-search-expanded')) setMobileSearchExpanded(false);
+  }
+}
+document.addEventListener('keydown', onToolsKeydown);
+
+syncRegionChips();
+syncToolsHeaderOffset();
+window.addEventListener('resize', syncToolsHeaderOffset);
+const pageHeaderElement = document.querySelector('body > header');
+const pageHeaderResizeObserver = pageHeaderElement && 'ResizeObserver' in window
+  ? new ResizeObserver(syncToolsHeaderOffset)
+  : null;
+if (pageHeaderElement && pageHeaderResizeObserver) pageHeaderResizeObserver.observe(pageHeaderElement);
+
+const toolsHeaderObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      const entry = entries[0];
+      const chipsPassedAbove = !!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      setToolsHeaderVisible(chipsPassedAbove);
+    }, { threshold: 0 })
+  : null;
+if (toolsHeaderObserver) toolsHeaderObserver.observe(filterTabs);
+else setToolsHeaderVisible(false);
+
+window.addEventListener('pagehide', () => {
+  toolsHeaderObserver?.disconnect();
+  pageHeaderResizeObserver?.disconnect();
+  window.removeEventListener('resize', syncToolsHeaderOffset);
+  document.removeEventListener('keydown', onToolsKeydown);
+  searchInput.removeEventListener('input', syncHeroHeaderInput);
+  toolsSearchInput.removeEventListener('input', syncToolsHeaderInput);
+  clearTimeout(filterDebounceTimer);
+}, { once: true });
+
+function applyFilters() {
+  const activeBtn = filterTabs.querySelector('.filter-btn.active');
+  const region = activeBtn ? activeBtn.dataset.region : 'all';
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  let visibleCardCount = 0;
+  regionSections.forEach(section => {
+    const matchesRegion = region === 'all' || section.dataset.regionSection === region;
+    let sectionHasVisible = false;
+    section.querySelectorAll('.trail-card').forEach(card => {
+      const matchesQuery = !query || card.dataset.name.includes(query);
+      const show = matchesRegion && matchesQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) {
+        sectionHasVisible = true;
+        visibleCardCount++;
+      }
+    });
+    section.style.display = sectionHasVisible ? '' : 'none';
+    if (sectionHasVisible) visibleCount++;
+  });
+  noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  toolsCount.textContent = `${visibleCardCount} ${visibleCardCount === 1 ? 'trail' : 'trails'}`;
+}
+filterTabs.addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  filterTabs.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  syncRegionChips(true);
+  applyFilters();
+});
+applyFilters();
+
+// ─── Lesson content renderer (mirrors CodeJourney's LessonContent.jsx) ───
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+// Some lessons carry leftover "rendered result" text from the original live demo — e.g. a
+// heading block that just says "Hello World" sitting right next to a code block containing
+// <h1 style="color:Tomato;">Hello World</h1>. Rendered as a page heading that looks like a
+// broken duplicate section title. We detect that pattern and show it as a small styled
+// "Result" preview (using the real tag + style from the code) instead.
+function extractDemoTags(codeText) {
+  const re = /<([a-zA-Z][\w-]*)\s*([^>]*)>([\s\S]*?)<\/\1>/g;
+  const out = [];
+  let m;
+  while ((m = re.exec(codeText))) {
+    const attrs = m[2] || '';
+    const styleMatch = attrs.match(/style\s*=\s*"([^"]*)"/i) || attrs.match(/style\s*=\s*'([^']*)'/i);
+    out.push({
+      tag: m[1].toLowerCase(),
+      style: styleMatch ? styleMatch[1] : '',
+      text: m[3].replace(/\s+/g, ' ').trim()
+    });
+  }
+  return out;
+}
+
+function renderDemoPreview(tagInfo) {
+  const safeTag = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div'].includes(tagInfo.tag) ? tagInfo.tag : 'div';
+  const styleAttr = tagInfo.style ? ` style="${escapeHtml(tagInfo.style)}"` : '';
+  return `<div class="lesson-demo"><span class="lesson-demo-label">Result</span><${safeTag} class="lesson-demo-el"${styleAttr}>${escapeHtml(tagInfo.text)}</${safeTag}></div>`;
+}
+
+function renderLessonBlocks(blocks, ctx) {
+  // Pre-extract every code block's inner tags so nearby headings can be matched against them.
+  const demoTagsByIndex = {};
+  blocks.forEach((b, i) => { if (b.type === 'code') demoTagsByIndex[i] = extractDemoTags(b.text); });
+  const consumedCounts = {};
+  let lastHeading = ctx.lessonTitle || '';
+  let codeIndex = 0;
+
+  function findDemoMatch(i, text) {
+    const norm = (text || '').trim();
+    if (!norm || norm.length > 60) return null;
+    const candidates = [];
+    for (let d = 1; d <= 4; d++) {
+      if (demoTagsByIndex[i + d]) candidates.push(i + d);
+      if (demoTagsByIndex[i - d]) candidates.push(i - d);
+    }
+    for (const ci of candidates) {
+      const tags = demoTagsByIndex[ci];
+      const consumed = consumedCounts[ci] || 0;
+      for (let t = consumed; t < tags.length; t++) {
+        if (tags[t].text === norm) {
+          consumedCounts[ci] = t + 1;
+          return tags[t];
+        }
+      }
+    }
+    return null;
+  }
+
+  const groups = [];
+  let currentList = null;
+  blocks.forEach((block, i) => {
+    if (block.type === 'listitem') {
+      if (!currentList) { currentList = { type: 'list', items: [] }; groups.push(currentList); }
+      currentList.items.push(block.text);
+    } else {
+      currentList = null;
+      if (block.type === 'heading' || block.type === 'subheading') {
+        lastHeading = block.text;
+        const match = findDemoMatch(i, block.text);
+        if (match) { groups.push({ type: 'demo', match }); return; }
+      }
+      if (block.type === 'code') {
+        groups.push({ ...block, point: lastHeading, codeIndex });
+        codeIndex += 1;
+        return;
+      }
+      groups.push(block);
+    }
+  });
+  return groups.map(g => {
+    if (g.type === 'list') {
+      return `<ul class="lesson-list">${g.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+    }
+    if (g.type === 'demo') return renderDemoPreview(g.match);
+    if (g.type === 'heading') return `<h2 class="lesson-h2">${escapeHtml(g.text)}</h2>`;
+    if (g.type === 'subheading') return `<h3 class="lesson-h3">${escapeHtml(g.text)}</h3>`;
+    if (g.type === 'code') {
+      const practiceId = `${ctx.slug}::code${g.codeIndex}`;
+      const mountId = `practice-${ctx.slug}-${g.codeIndex}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+      return `<div class="lesson-code-block">
+        <pre class="lesson-code"><code>${escapeHtml(g.text)}</code></pre>
+        <div class="practice-mount" id="${mountId}" data-practice-id="${escapeHtml(practiceId)}" data-point="${escapeHtml(g.point || ctx.lessonTitle || '')}" data-original="${escapeHtml(encodeURIComponent(g.text))}"></div>
+      </div>`;
+    }
+    if (g.type === 'table') {
+      const rows = g.text.split('\n').map(r => r.split(' | '));
+      return `<div class="lesson-table-wrap"><table class="lesson-table"><tbody>${rows.map(cells => `<tr>${cells.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    return `<p class="lesson-p">${escapeHtml(g.text)}</p>`;
+  }).join('');
+}
+
+// ─── Views ───
+const mapView = document.getElementById('mapView');
+const trailView = document.getElementById('trailView');
+const lessonView = document.getElementById('lessonView');
+const trailSplitLayout = document.getElementById('trailSplitLayout');
+const desktopSplitQuery = window.matchMedia('(min-width: 1024px)');
+let currentViewName = 'map';
+let currentTopicId = null;
+let renderedTrailTopic = null;
+let activeLessonTopic = null;
+let activeLessonIndex = -1;
+let lessonOpenerIndex = -1;
+
+function showView(name, topicId = currentTopicId, preserveScroll = false) {
+  currentViewName = name;
+  currentTopicId = topicId;
+  const isDesktop = desktopSplitQuery.matches;
+  document.body.classList.toggle('cj-split-active', isDesktop && name !== 'map');
+  document.documentElement.classList.toggle('cj-single-view', !isDesktop && name !== 'map');
+  mapView.style.display = name === 'map' ? '' : 'none';
+  trailSplitLayout.style.display = name === 'map' ? 'none' : '';
+  trailView.style.display = isDesktop || name === 'trail' ? '' : 'none';
+  lessonView.style.display = isDesktop || name === 'lesson' ? '' : 'none';
+  const placeholder = document.getElementById('lessonPlaceholder');
+  placeholder.hidden = !(isDesktop && name === 'trail');
+  lessonView.classList.toggle('is-placeholder', isDesktop && name === 'trail');
+  if (isDesktop && name === 'trail') {
+    document.getElementById('lessonLoading').style.display = 'none';
+    document.getElementById('lessonArticle').style.display = 'none';
+    document.getElementById('lessonTitle').textContent = '';
+  }
+  if (name === 'map' || (!isDesktop && !preserveScroll)) window.scrollTo(0, 0);
+}
+
+let activeUnit = 0;
+let activeRouteSequence = 0;
+
+function updateActiveLessonNode(index) {
+  document.querySelectorAll('#lessonNodeList .lesson-node').forEach(node => {
+    const active = Number(node.dataset.lessonIndex) === index;
+    node.classList.toggle('is-active', active);
+    if (active) node.setAttribute('aria-current', 'page');
+    else node.removeAttribute('aria-current');
+  });
+}
+
+function scrollTrailNodeIntoView(node) {
+  if (!node) return;
+  const trailBounds = trailView.getBoundingClientRect();
+  const nodeBounds = node.getBoundingClientRect();
+  const visibleTop = trailBounds.top + trailView.clientTop;
+  const visibleBottom = trailBounds.bottom - trailView.clientBottom;
+  if (nodeBounds.top < visibleTop) trailView.scrollTop -= visibleTop - nodeBounds.top;
+  else if (nodeBounds.bottom > visibleBottom) trailView.scrollTop += nodeBounds.bottom - visibleBottom;
+}
+
+function ensureTrailLessonVisible(topicId, lessons, index) {
+  const waypoint = Math.floor(index / UNIT_SIZE);
+  if (waypoint !== activeUnit) {
+    activeUnit = waypoint;
+    const units = [];
+    for (let i = 0; i < lessons.length; i += UNIT_SIZE) units.push(lessons.slice(i, i + UNIT_SIZE));
+    renderUnit(topicId, units, lessons);
+  }
+  updateActiveLessonNode(index);
+  requestAnimationFrame(() => {
+    const node = document.querySelector(`#lessonNodeList [data-lesson-index="${index}"]`);
+    scrollTrailNodeIntoView(node);
+  });
+}
+
+function firstIncompleteIndex(topicId, lessons, waypoint = null) {
+  const first = waypoint === null ? 0 : waypoint * UNIT_SIZE;
+  const last = waypoint === null ? lessons.length : Math.min(lessons.length, first + UNIT_SIZE);
+  for (let i = first; i < last; i++) if (!isLessonDone(topicId, lessons, i)) return i;
+  return -1;
+}
+function lessonHash(topicId, lessons, index) {
+  const slug = lessons[index]?.slug;
+  if (typeof slug !== 'string' || !slug) return `#/trail/${topicId}/lesson-${index + 1}?lessonIndex=${index}`;
+  const matches = lessons.filter(item => item?.slug === slug).length;
+  return `#/trail/${topicId}/${encodeURIComponent(slug)}${matches === 1 ? '' : `?lessonIndex=${index}`}`;
+}
+let lockToastTimer = 0;
+function showLessonLockNotice(missingIndex) {
+  const message = `Finish lesson ${(missingIndex % UNIT_SIZE) + 1} first.`;
+  const toasts = [...document.querySelectorAll('.lesson-lock-toast')];
+  const visibleToast = document.getElementById(desktopSplitQuery.matches ? 'lessonPanelLockToast' : 'lessonLockToast');
+  toasts.forEach(toast => {
+    toast.textContent = toast === visibleToast ? message : '';
+    toast.classList.remove('is-shaking');
+    if (toast === visibleToast) { void toast.offsetWidth; toast.classList.add('is-shaking'); }
+  });
+  clearTimeout(lockToastTimer);
+  lockToastTimer = setTimeout(() => toasts.forEach(toast => { toast.textContent = ''; toast.classList.remove('is-shaking'); }), 3200);
+}
+function focusLessonNode(index) {
+  requestAnimationFrame(() => {
+    const node = document.querySelector(`#lessonNodeList [data-lesson-index="${index}"]`);
+    node?.focus({ preventScroll: true });
+    scrollTrailNodeIntoView(node);
+  });
+}
+function blockLessonOpen(topicId, lessons, index, state) {
+  showLessonLockNotice(state.blockingIndex);
+  const waypoint = Math.floor(state.blockingIndex / UNIT_SIZE);
+  if (waypoint !== activeUnit) {
+    activeUnit = waypoint;
+    const units = [];
+    for (let i = 0; i < lessons.length; i += UNIT_SIZE) units.push(lessons.slice(i, i + UNIT_SIZE));
+    renderUnit(topicId, units, lessons);
+  }
+  focusLessonNode(state.blockingIndex);
+}
+
+function renderTrail(topicId, preserveUnit = false, expectedRouteSequence = activeRouteSequence, options = {}) {
+  const meta = TOPIC_META[topicId];
+  if (!meta) { location.hash = '#/'; return; }
+  renderedTrailTopic = topicId;
+  activeLessonTopic = null;
+  activeLessonIndex = -1;
+  document.getElementById('trailBadge').innerHTML = renderLangIcon(meta.name, 44);
+  document.getElementById('trailTitle').textContent = meta.name;
+  document.getElementById('trailSub').textContent = meta.short;
+  document.getElementById('trailLoading').style.display = 'block';
+  document.getElementById('lessonNodeList').innerHTML = '';
+  document.getElementById('unitChips').innerHTML = '';
+  const requestedUnit = options.waypoint ?? (preserveUnit ? activeUnit : 0);
+  const requestedHash = location.hash;
+  activeUnit = 0;
+
+  loadTopic(topicId).then(lessons => {
+    if (expectedRouteSequence !== activeRouteSequence || location.hash !== requestedHash) return;
+    document.getElementById('trailLoading').style.display = 'none';
+    const total = lessons.length;
+    const done = completedCount(topicId, lessons);
+    document.getElementById('trailProgressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
+    document.getElementById('trailProgressLabel').textContent = `${done}/${total} lessons`;
+
+    const units = [];
+    for (let i = 0; i < lessons.length; i += UNIT_SIZE) units.push(lessons.slice(i, i + UNIT_SIZE));
+
+    const firstIncomplete = firstIncompleteIndex(topicId, lessons);
+    activeUnit = options.waypoint !== undefined
+      ? Math.min(requestedUnit, Math.max(0, units.length - 1))
+      : (preserveUnit ? Math.min(requestedUnit, Math.max(0, units.length - 1)) : (firstIncomplete === -1 ? 0 : Math.floor(firstIncomplete / UNIT_SIZE)));
+
+    const chipsWrap = document.getElementById('unitChips');
+    if (units.length > 0) {
+      units.forEach((_, i) => {
+        const chip = document.createElement('button');
+        chip.className = 'unit-chip' + (i === activeUnit ? ' is-active' : '');
+        const progress = completedRangeCount(topicId, lessons, i * UNIT_SIZE, i * UNIT_SIZE + units[i].length);
+        chip.innerHTML = `<span>Waypoint ${i + 1}</span><span class="unit-chip-detail">${progress} of ${units[i].length} lessons done</span>`;
+        chip.setAttribute('aria-label', `Waypoint ${i + 1}, ${progress} of ${units[i].length} lessons done`);
+        chip.setAttribute('aria-pressed', String(i === activeUnit));
+        chip.addEventListener('click', () => { activeUnit = i; renderUnit(topicId, units, lessons); });
+        chipsWrap.appendChild(chip);
+      });
+    }
+    renderUnit(topicId, units, lessons);
+    const focusIndex = firstIncompleteIndex(topicId, lessons, activeUnit);
+    if (options.noticeIndex >= 0) showLessonLockNotice(options.noticeIndex);
+    if (!options.suppressInitialFocus && focusIndex >= 0) {
+      requestAnimationFrame(() => scrollTrailNodeIntoView(document.querySelector(`#lessonNodeList [data-lesson-index="${focusIndex}"]`)));
+    }
+  });
+}
+
+function renderUnit(topicId, units, lessons) {
+  const stateSnapshot = progressState;
+  document.querySelectorAll('#unitChips .unit-chip').forEach((chip, i) => chip.classList.toggle('is-active', i === activeUnit));
+  document.querySelectorAll('#unitChips .unit-chip').forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === activeUnit)));
+  const list = document.getElementById('lessonNodeList');
+  list.innerHTML = '';
+  const unitLessons = units[activeUnit] || [];
+  unitLessons.forEach((lesson, i) => {
+    const globalIndex = activeUnit * UNIT_SIZE + i;
+    const state = getLessonLockState(topicId, lessons, globalIndex, stateSnapshot);
+    const status = state.done ? 'done' : state.current ? 'current' : 'locked';
+    const a = document.createElement('button');
+    a.type = 'button';
+    a.dataset.lessonIndex = String(globalIndex);
+    a.className = 'lesson-node' + (state.done ? ' is-done' : '') + (state.current ? ' is-next' : '') + (state.locked ? ' is-locked' : '');
+    if (activeLessonTopic === topicId && activeLessonIndex === globalIndex) {
+      a.classList.add('is-active');
+      a.setAttribute('aria-current', 'page');
+    }
+    a.setAttribute('aria-label', `Lesson ${i + 1}, ${status}: ${lesson.title || 'Untitled lesson'}`);
+    if (state.locked) {
+      const missingNumber = (state.blockingIndex % UNIT_SIZE) + 1;
+      a.setAttribute('aria-disabled', 'true');
+      a.title = `Finish lesson ${missingNumber} first`;
+    } else {
+      a.title = lesson.title || 'Open lesson';
+    }
+    // gentle left/right meander so the trail snakes down the page like a hiking map
+    const wave = Math.round(30 + Math.sin(i * 0.85) * 30);
+    a.style.transform = `translateX(${wave}px)`;
+    const iconInner = state.done
+      ? '<i class="fas fa-check"></i>'
+      : state.locked ? '<i class="fas fa-lock"></i>' : '<span class="node-dot"></span>';
+    const stateLabel = state.done ? 'Done' : state.current ? 'Next up' : 'Locked';
+    a.innerHTML = `<span class="lesson-node-icon" aria-hidden="true">${iconInner}</span><span class="lesson-node-title">${escapeHtml(lesson.title || 'Untitled lesson')}<span class="lesson-node-state">${stateLabel}</span></span>${state.current ? '<span class="lesson-node-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>' : ''}`;
+    a.addEventListener('click', () => {
+      const currentState = getLessonLockState(topicId, lessons, globalIndex);
+      if (currentState.locked) { blockLessonOpen(topicId, lessons, globalIndex, currentState); return; }
+      lessonOpenerIndex = globalIndex;
+      location.hash = lessonHash(topicId, lessons, globalIndex);
+    });
+    list.appendChild(a);
+  });
+  requestAnimationFrame(drawRoadmapPath);
+}
+
+function drawRoadmapPath() {
+  const wrap = document.querySelector('.roadmap-wrap');
+  const svg = document.getElementById('roadmapPath');
+  const list = document.getElementById('lessonNodeList');
+  if (!wrap || !svg || !list) return;
+  const nodes = Array.from(list.querySelectorAll('.lesson-node'));
+  if (!nodes.length) { svg.innerHTML = ''; return; }
+
+  const wrapRect = wrap.getBoundingClientRect();
+  const points = nodes.map(n => {
+    const iconRect = n.querySelector('.lesson-node-icon').getBoundingClientRect();
+    return {
+      x: iconRect.left + iconRect.width / 2 - wrapRect.left,
+      y: iconRect.top + iconRect.height / 2 - wrapRect.top
+    };
+  });
+
+  svg.setAttribute('viewBox', `0 0 ${wrapRect.width} ${wrapRect.height}`);
+
+  // smooth curve through each node center so the dotted trail meanders naturally
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length; i++) {
+    const p0 = points[i - 1], p1 = points[i];
+    const midY = (p0.y + p1.y) / 2;
+    d += ` Q ${p0.x} ${midY}, ${(p0.x + p1.x) / 2} ${midY} Q ${p1.x} ${midY}, ${p1.x} ${p1.y}`;
+  }
+  svg.innerHTML = `<path d="${d}"></path>`;
+}
+
+window.addEventListener('resize', () => {
+  if (trailView.style.display !== 'none') drawRoadmapPath();
+});
+
+// ─── Code-typing practice exercise ───
+function normalizeCode(s) {
+  return (s || '')
+    .replace(/\r\n/g, '\n')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+}
+
+const CODE_KEYWORDS = ['function','const','let','var','return','if','else','elif','for','foreach','while','do','switch','case','break','continue',
+  'class','def','import','from','as','export','default','public','private','protected','static','final','void','int','long','float','double',
+  'char','bool','boolean','string','String','True','False','None','true','false','null','nil','new','this','self','super','try','catch','finally',
+  'throw','throws','async','await','yield','print','println','using','namespace','include','package','interface','extends','implements','abstract',
+  'enum','struct','typedef','SELECT','FROM','WHERE','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','DROP','ALTER','JOIN','ON',
+  'ORDER','BY','GROUP','HAVING','DISTINCT','LIMIT','AND','OR','NOT','NULL','LIKE','IN','BETWEEN','UNION'];
+
+// Single combined regex so every token type is found in ONE left-to-right pass over the
+// pristine escaped text — this avoids re-scanning markup we've already injected (which
+// previously caused bugs like "class" being re-matched inside our own class="tok-tag" spans).
+const CODE_TOKEN_REGEX = new RegExp(
+  '(&lt;!--[\\s\\S]*?--&gt;)' +           // 1: html comment
+  '|(\\/\\*.*?\\*\\/)' +                  // 2: block comment (single line)
+  '|(^\\s*#.*$)' +                        // 3: full-line # comment
+  '|((?:^|\\s)\\/\\/.*$)' +               // 4: // comment to end of line
+  '|(&quot;.*?&quot;|&#39;.*?&#39;)' +     // 5: string
+  '|(&lt;\\/?)([a-zA-Z][\\w-]*)' +        // 6,7: tag open + tag name
+  '|([\\w-]+)(=)(?=&quot;|&#39;)' +       // 8,9: attribute name + equals
+  '|\\b(' + CODE_KEYWORDS.join('|') + ')\\b' + // 10: keyword
+  '|\\b(\\d+(?:\\.\\d+)?)\\b',            // 11: number
+  'gm'
+);
+
+function highlightLine(line) {
+  const escaped = escapeHtml(line);
+  if (!escaped.trim()) return '&nbsp;';
+  return escaped.replace(CODE_TOKEN_REGEX, (match, htmlComment, blockComment, hashComment, slashComment, str, tagOpen, tagName, attrName, attrEq, keyword, number) => {
+    if (htmlComment) return `<span class="tok-comment">${htmlComment}</span>`;
+    if (blockComment) return `<span class="tok-comment">${blockComment}</span>`;
+    if (hashComment) return `<span class="tok-comment">${hashComment}</span>`;
+    if (slashComment) return `<span class="tok-comment">${slashComment}</span>`;
+    if (str) return `<span class="tok-string">${str}</span>`;
+    if (tagOpen) return `${tagOpen}<span class="tok-tag">${tagName}</span>`;
+    if (attrName) return `<span class="tok-attr">${attrName}</span>${attrEq}`;
+    if (keyword) return `<span class="tok-keyword">${keyword}</span>`;
+    if (number) return `<span class="tok-number">${number}</span>`;
+    return match;
+  });
+}
+
+function buildCodeWindowHtml(code, filename) {
+  const lines = code.split('\n').map((line, i) =>
+    `<div class="code-line"><span class="ln">${i + 1}</span><span class="cl">${highlightLine(line)}</span></div>`
+  ).join('');
+  return `
+    <div class="code-window">
+      <div class="code-window-bar">
+        <span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span>
+        <span class="code-window-title">${escapeHtml(filename || 'example')}</span>
+        <button type="button" class="code-copy-btn" id="exerciseCopyBtn"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="code-lines">${lines}</div>
+    </div>
+  `;
+}
+
+// ─── AI-regenerated practice widget (one per code block / "point" in a lesson) ───
+// Talks to the same cinder-proxy backend as the mini AI chat below.
+const PRACTICE_ENDPOINT = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:3001/api/chat'
+  : '/api/chat';
+
+// Ask Cinder to write a brand-new practice example that teaches the exact same
+// syntax point as `originalCode` (scoped to just that point, not the whole lesson),
+// without being a straight copy of it.
+async function regenerateLessonCode({ language, point, originalCode }) {
+  const system =
+    "You are Cinder, FlameTech's coding tutor for the CodeJourney app. " +
+    'You write short, original practice snippets. Reply with ONLY the raw code — ' +
+    'no explanations, no markdown code fences, no commentary before or after it.';
+
+  const prompt = [
+    `Language/topic: ${language}`,
+    `Lesson point: "${point}"`,
+    '',
+    'Here is the original example code from this exact point in the lesson:',
+    '---',
+    originalCode,
+    '---',
+    '',
+    `Write ONE new ${language} code example that teaches the exact same syntax point / ` +
+      'concept as the example above, but is not a copy of it — change the variable names, ' +
+      'strings, numbers, or context. Keep it about the same length and difficulty. ' +
+      'Reply with ONLY the raw code, nothing else.',
+  ].join('\n');
+
+  const res = await fetch(PRACTICE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'cinder-proxy',
+      max_tokens: 600,
+      task: 'codejourney',
+      system,
+      messages: [{ role: 'user', content: prompt }],
+    }),
+  });
+
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const detail = data?.error?.message || (typeof data?.error === 'string' ? data.error : `HTTP ${res.status}`);
+    throw new Error(detail);
+  }
+  let text = (data?.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  text = text.replace(/^```[^\n]*\n?/, '').replace(/```\s*$/, '').trim();
+  if (!text) throw new Error('Cinder returned an empty response.');
+  return text;
+}
+
+// Char-by-char shadow overlay so the user can see, live, which characters they've
+// typed match the AI-regenerated example on the left.
+
+// ─── Tab shortcuts (loaded from snippets.json) ───
+let snippetsPromise = null;
+function loadSnippets() {
+  if (!snippetsPromise) {
+    snippetsPromise = fetch('codejourney/src/data/snippets.json')
+      .then(r => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+  }
+  return snippetsPromise;
+}
+function snippetsForTopic(all, topicId) {
+  const parent = all._extends && all._extends[topicId];
+  return { ...(all._global || {}), ...(parent ? all[parent] || {} : {}), ...(all[topicId] || {}) };
+}
+function attachSnippetExpander(textarea, snippets) {
+  textarea.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+    const pos = textarea.selectionStart;
+    const trigger = (textarea.value.slice(0, pos).match(/(\S+)$/) || [])[1];
+    if (!trigger || !Object.prototype.hasOwnProperty.call(snippets, trigger)) return;
+    e.preventDefault();
+    const raw = snippets[trigger];
+    const cursorAt = raw.indexOf('$0');
+    const text = raw.replace('$0', '');
+    const start = pos - trigger.length;
+    textarea.setRangeText(text, start, pos, 'end');
+    const caret = cursorAt === -1 ? start + text.length : start + cursorAt;
+    textarea.setSelectionRange(caret, caret);
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+function buildPreviewDoc(topicId, code){
+  if(topicId === 'CSS'){
+    return `<!DOCTYPE html><html><head><style>${code}</style></head><body>
+      <h1>Heading</h1><p>A paragraph with <a href="#">a link</a>.</p><div class="box">Box</div>
+    </body></html>`;
+  }
+  return code;
+}
+
+// DEV ONLY, remove before release: run with ?practicecolortest=1 to inspect computed WCAG contrast.
+function runPracticeContrastCheck() {
+  const probe = document.createElement('div');
+  probe.className = 'practice-panel';
+  probe.style.cssText = 'position:fixed;left:-10000px;top:0;width:700px;visibility:hidden;';
+  probe.innerHTML = '<div class="practice-pane-head">Panel label</div><pre class="practice-code">example</pre><div class="practice-type-wrap"><pre class="practice-shadow"><span class="char-pending">g</span><span class="char-correct">t</span><span class="char-wrong">x</span></pre><textarea class="practice-type-input"></textarea></div><p class="practice-type-instruction">Type the code from the left.</p><div class="practice-hint">Tab shortcuts</div>';
+  document.body.appendChild(probe);
+  const rgb = value => {
+    const parts = value.match(/[\d.]+/g).map(Number);
+    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+  };
+  const blend = (front, back) => {
+    const f = rgb(front), b = rgb(back), a = f.a;
+    return `rgb(${Math.round(f.r * a + b.r * (1 - a))}, ${Math.round(f.g * a + b.g * (1 - a))}, ${Math.round(f.b * a + b.b * (1 - a))})`;
+  };
+  const luminance = color => {
+    const c = rgb(color);
+    const linear = [c.r, c.g, c.b].map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+    return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+  };
+  const ratio = (foreground, background) => {
+    const a = luminance(foreground), b = luminance(background);
+    return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  };
+  const style = selector => getComputedStyle(probe.querySelector(selector));
+  const results = [];
+  const originalLight = document.body.classList.contains('light-mode');
+  for (const theme of ['dark', 'light']) {
+    document.body.classList.toggle('light-mode', theme === 'light');
+    const cardBg = style('.practice-panel').backgroundColor;
+    const example = style('.practice-code');
+    const inputBg = style('.practice-type-wrap').backgroundColor;
+    const ghost = style('.char-pending');
+    const typed = style('.char-correct');
+    const wrong = style('.char-wrong');
+    const hint = style('.practice-hint');
+    const label = style('.practice-pane-head');
+    const wrongBg = blend(wrong.backgroundColor, inputBg);
+    const items = [
+      ['example text vs panel', ratio(example.color, example.backgroundColor), 7],
+      ['ghost vs input', ratio(ghost.color, inputBg), 4.5],
+      ['typed vs input', ratio(typed.color, inputBg), 7],
+      ['wrong text vs highlight', ratio(wrong.color, wrongBg), 4.5],
+      ['hint vs card', ratio(hint.color, cardBg), 4.5],
+      ['label vs card', ratio(label.color, cardBg), 4.5],
+    ];
+    items.forEach(([name, value, minimum]) => results.push({ theme, name, ratio: value.toFixed(2), minimum, result: value >= minimum ? 'PASS' : 'FAIL' }));
+  }
+  document.body.classList.toggle('light-mode', originalLight);
+  probe.remove();
+  console.table(results);
+}
+if (new URLSearchParams(location.search).get('practicecolortest') === '1') requestAnimationFrame(runPracticeContrastCheck);
+
+function buildShadowHtml(target, typed) {
+  const maxLen = Math.max(target.length, typed.length);
+  let out = '';
+  for (let i = 0; i < maxLen; i++) {
+    if (i < target.length) {
+      const ch = escapeHtml(target[i]);
+      let cls = 'char-pending';
+      if (i < typed.length) cls = typed[i] === target[i] ? 'char-correct' : 'char-wrong';
+      out += `<span class="${cls}">${ch === '' ? '&nbsp;' : ch}</span>`;
+    } else {
+      out += `<span class="char-extra">${escapeHtml(typed[i])}</span>`;
+    }
+  }
+  return out;
+}
+
+// Mounts a self-contained practice widget into `mountEl` (one of the
+// `.practice-mount` placeholders `renderLessonBlocks` drops after every code
+// block). `ctx` = { topicId, slug, language, lessonTitle }.
+function initPracticeWidget(mountEl, ctx) {
+  const practiceId = mountEl.dataset.practiceId;
+  const point = mountEl.dataset.point || ctx.lessonTitle;
+  const originalCode = decodeURIComponent(mountEl.dataset.original || '');
+  let regenCode = '';
+  let typed = '';
+  let result = null; // null | 'correct' | 'incorrect'
+
+  function renderIdle() {
+    mountEl.innerHTML = `<div class="practice-start">
+      <button type="button" class="btn btn-ghost practice-start-btn"><i class="fas fa-play"></i> Start practice code</button>
+    </div>`;
+    mountEl.querySelector('.practice-start-btn').addEventListener('click', fetchNewExample);
+  }
+
+  function renderLoading() {
+    mountEl.innerHTML = `<p class="practice-loading">Cinder is writing you a new example…</p>`;
+  }
+
+  function renderErrorState(message) {
+    mountEl.innerHTML = `<div class="practice-error-box">
+      <p class="practice-error-text">Couldn&rsquo;t reach Cinder: ${escapeHtml(message)}</p>
+      <button type="button" class="btn btn-ghost practice-retry-btn">Try again</button>
+    </div>`;
+    mountEl.querySelector('.practice-retry-btn').addEventListener('click', fetchNewExample);
+  }
+
+  function renderReady() {
+    const awarded = isPracticeDone(ctx.topicId, practiceId);
+    mountEl.innerHTML = `
+      <div class="practice-panel">
+        <div class="practice-grid">
+          <div class="practice-pane">
+            <div class="practice-pane-head"><i class="fas fa-robot" aria-hidden="true"></i> Cinder&rsquo;s new example</div>
+            <pre class="practice-code" id="${mountEl.id}-code"><code></code></pre>
+          </div>
+          <div class="practice-pane">
+            <div class="practice-pane-head"><i class="fas fa-keyboard" aria-hidden="true"></i> Type it out</div>
+            <p class="practice-type-instruction">Type the code from the left.</p>
+            <div class="practice-type-wrap">
+              <pre class="practice-shadow" id="${mountEl.id}-shadow" aria-hidden="true"></pre>
+              <textarea class="practice-type-input" id="${mountEl.id}-input" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Type the code from the left"></textarea>
+            </div>
+             <div class="practice-preview" id="${mountEl.id}-preview" style="display:none">
+          <div class="practice-pane-head"><i class="fas fa-globe" aria-hidden="true"></i> Live preview</div>
+          <iframe class="practice-preview-frame" sandbox="allow-scripts" title="Live preview"></iframe>
+          </div>
+        </div>
+        <div class="practice-actions">
+          <button type="button" class="btn btn-accent practice-submit-btn">Submit</button>
+          <button type="button" class="btn btn-ghost practice-new-btn"><i class="fas fa-rotate"></i> New example</button>
+          <span class="practice-msg" id="${mountEl.id}-msg"></span>
+        </div>
+        <div class="practice-hint" id="${mountEl.id}-hint"></div>
+      </div>`;
+
+    mountEl.querySelector(`#${CSS.escape(mountEl.id)}-code code`).textContent = regenCode;
+    const shadowEl = mountEl.querySelector(`#${CSS.escape(mountEl.id)}-shadow`);
+    const inputEl = mountEl.querySelector(`#${CSS.escape(mountEl.id)}-input`);
+    const msgEl = mountEl.querySelector(`#${CSS.escape(mountEl.id)}-msg`);
+    const submitBtn = mountEl.querySelector('.practice-submit-btn');
+    
+
+        const previewWrap = mountEl.querySelector(`#${CSS.escape(mountEl.id)}-preview`);
+    const previewFrame = previewWrap.querySelector('iframe');
+    const canPreview = ctx.topicId === 'html' || ctx.topicId === 'CSS';
+    let previewTimer;
+    function updatePreview() {
+      if (!canPreview) return;
+      previewWrap.style.display = '';
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(() => {
+        previewFrame.srcdoc = buildPreviewDoc(ctx.topicId, typed);
+      }, 250);
+    }
+    inputEl.value = typed;
+    shadowEl.innerHTML = buildShadowHtml(regenCode, typed);
+    if (result === 'correct') inputEl.disabled = true;
+
+    function paintResult() {
+      if (result === 'correct') {
+        submitBtn.style.display = 'none';
+        msgEl.className = 'practice-msg practice-msg-success';
+        msgEl.textContent = awarded ? '✓ Correct! Already completed.' : '✓ Correct! +10 XP earned.';
+      } else if (result === 'incorrect') {
+        submitBtn.style.display = '';
+        msgEl.className = 'practice-msg practice-msg-error';
+        msgEl.textContent = '✗ Not quite — check against the example and try again.';
+      } else {
+        submitBtn.style.display = '';
+        msgEl.textContent = '';
+      }
+    }
+    paintResult();
+
+    inputEl.addEventListener('input', () => {
+      typed = inputEl.value;
+      result = null;
+      shadowEl.innerHTML = buildShadowHtml(regenCode, typed);
+      updatePreview();
+      paintResult();
+    });
+
+    submitBtn.addEventListener('click', () => {
+      if (!typed.trim()) return;
+      if (normalizeCode(typed) === normalizeCode(regenCode)) {
+        result = 'correct';
+        inputEl.disabled = true;
+        if (!isPracticeDone(ctx.topicId, practiceId)) {
+          completePractice(ctx.topicId, practiceId);
+          renderProgressPill();
+        }
+      } else {
+        result = 'incorrect';
+      }
+      paintResult();
+    });
+
+    mountEl.querySelector('.practice-new-btn').addEventListener('click', fetchNewExample);
+
+    
+    loadSnippets().then((all) => {
+      const snippets = snippetsForTopic(all, ctx.topicId);
+      const triggers = Object.keys(snippets);
+      if (!triggers.length || !inputEl.isConnected) return;
+      attachSnippetExpander(inputEl, snippets);
+      const hintEl = mountEl.querySelector(`#${CSS.escape(mountEl.id)}-hint`);
+      if (hintEl) hintEl.textContent = 'Tab shortcuts: ' + triggers.slice(0, 8).join('  ·  ') + (triggers.length > 8 ? '  …' : '');
+    });
+  }
+
+  async function fetchNewExample() {
+    renderLoading();
+    typed = '';
+    result = null;
+    try {
+      regenCode = await regenerateLessonCode({ language: ctx.language, point, originalCode });
+      renderReady();
+    } catch (err) {
+      renderErrorState(err.message || 'Cinder could not generate a practice example.');
+    }
+  }
+
+  renderIdle();
+}
+
+function renderLesson(topicId, slug, requestedIndex = null, redirectedFromLock = false, redirectNoticeIndex = -1) {
+  const meta = TOPIC_META[topicId];
+  if (!meta) { location.hash = '#/'; return; }
+  const routeSequence = activeRouteSequence;
+  document.getElementById('lessonCrumb').innerHTML = `${renderLangIcon(meta.name, 18)} ${escapeHtml(meta.name)} trail`;
+  document.getElementById('lessonCrumb').href = `#/trail/${topicId}`;
+  document.getElementById('lessonBackTrail').href = `#/trail/${topicId}`;
+  document.getElementById('lessonPlaceholder').hidden = true;
+  lessonView.scrollTop = 0;
+  document.getElementById('lessonLoading').style.display = 'block';
+  document.getElementById('lessonArticle').style.display = 'none';
+
+  loadTopic(topicId).then(lessons => {
+    if (routeSequence !== activeRouteSequence) return;
+    const fromQuery = requestedIndex === null ? -1 : Number(requestedIndex);
+    const index = Number.isInteger(fromQuery) && fromQuery >= 0 && fromQuery < lessons.length && (lessons[fromQuery]?.slug === slug || `lesson-${fromQuery + 1}` === slug)
+      ? fromQuery
+      : lessons.findIndex(l => l.slug === slug);
+    const lesson = index >= 0 ? lessons[index] : null;
+    document.getElementById('lessonLoading').style.display = 'none';
+    if (!lesson) return;
+    const lockState = getLessonLockState(topicId, lessons, index);
+    if (lockState.locked) {
+      const waypoint = Math.floor(index / UNIT_SIZE);
+      history.replaceState(null, '', `${location.pathname}${location.search}#/trail/${encodeURIComponent(topicId)}`);
+      if (desktopSplitQuery.matches && renderedTrailTopic === topicId) {
+        const blockingWaypoint = Math.floor(lockState.blockingIndex / UNIT_SIZE);
+        if (blockingWaypoint !== activeUnit) {
+          activeUnit = blockingWaypoint;
+          const units = [];
+          for (let i = 0; i < lessons.length; i += UNIT_SIZE) units.push(lessons.slice(i, i + UNIT_SIZE));
+          renderUnit(topicId, units, lessons);
+        }
+        showView('trail', topicId);
+        showLessonLockNotice(lockState.blockingIndex);
+        focusLessonNode(lockState.blockingIndex);
+      } else {
+        showView('trail', topicId);
+        renderTrail(topicId, false, routeSequence, { waypoint, noticeIndex: lockState.blockingIndex });
+      }
+      return;
+    }
+    activeLessonTopic = topicId;
+    activeLessonIndex = index;
+    ensureTrailLessonVisible(topicId, lessons, index);
+    document.getElementById('lessonPanelPrev').style.display = index > 0 ? '' : 'none';
+    document.getElementById('lessonPanelPrev').href = index > 0 ? lessonHash(topicId, lessons, index - 1) : '#';
+    const panelNext = document.getElementById('lessonPanelNext');
+    const panelNextLock = index < lessons.length - 1 ? getLessonLockState(topicId, lessons, index + 1) : null;
+    panelNext.style.display = panelNextLock ? '' : 'none';
+    panelNext.disabled = !!panelNextLock?.locked;
+    panelNext.title = panelNextLock?.locked
+      ? `Finish lesson ${(panelNextLock.blockingIndex % UNIT_SIZE) + 1} first`
+      : 'Next lesson';
+    panelNext.setAttribute('aria-label', panelNextLock?.locked
+      ? `Next lesson locked. Finish lesson ${(panelNextLock.blockingIndex % UNIT_SIZE) + 1} first.`
+      : 'Next lesson');
+    panelNext.onclick = panelNextLock && !panelNextLock.locked
+      ? () => { location.hash = lessonHash(topicId, lessons, index + 1); }
+      : null;
+    document.getElementById('lessonArticle').style.display = 'block';
+    document.getElementById('lessonTitle').textContent = lesson.title;
+    if (redirectedFromLock) {
+      showLessonLockNotice(redirectNoticeIndex);
+      const title = document.getElementById('lessonTitle');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+    const ctx = { topicId, slug: lesson.slug, language: meta.name, lessonTitle: lesson.title };
+    document.getElementById('lessonContent').innerHTML = renderLessonBlocks(lesson.blocks, ctx);
+    // Every code block got a `.practice-mount` placeholder — turn each into its
+    // own "Start practice code" → Cinder-regenerated → shadow-type → +10 XP widget.
+    document.querySelectorAll('#lessonContent .practice-mount').forEach(el => initPracticeWidget(el, ctx));
+
+    const prev = index > 0 ? lessons[index - 1] : null;
+    const next = index < lessons.length - 1 ? lessons[index + 1] : null;
+    const stateSnapshot = progressState;
+    const complete = isLessonDone(topicId, lessons, index, stateSnapshot);
+    const exerciseWrap = document.getElementById('lessonExercise');
+    exerciseWrap.style.display = 'none';
+    exerciseWrap.innerHTML = '';
+
+    const actions = document.getElementById('lessonActions');
+    actions.innerHTML = '';
+    if (complete) {
+      const banner = document.createElement('div');
+      banner.className = 'lesson-done-banner';
+      banner.innerHTML = '<i class="fas fa-check-circle"></i> Already completed.';
+      actions.appendChild(banner);
+    } else {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-accent';
+      btn.innerHTML = '<i class="fas fa-check"></i> Mark complete · +10 XP';
+      btn.addEventListener('click', () => {
+        if (!completeLesson(topicId, lessons, index, stateSnapshot)) {
+          const state = getLessonLockState(topicId, lessons, index);
+          if (state.locked) showLessonLockNotice(state.blockingIndex);
+          return;
+        }
+        refreshAfterProgressChange(progressState);
+      });
+      actions.appendChild(btn);
+    }
+    const contBtn = document.createElement('a');
+    contBtn.className = 'btn btn-ghost';
+    const nextIndex = index + 1;
+    const nextState = next ? getLessonLockState(topicId, lessons, nextIndex, stateSnapshot) : null;
+    const currentWaypointTodo = firstTodoInWaypoint(topicId, lessons, Math.floor(index / UNIT_SIZE), stateSnapshot);
+    const continueIndex = next && !nextState.locked ? nextIndex : (!complete ? index : currentWaypointTodo);
+    contBtn.href = continueIndex >= 0 ? lessonHash(topicId, lessons, continueIndex) : `#/trail/${topicId}`;
+    contBtn.textContent = continueIndex >= 0 ? (continueIndex === index ? 'Continue lesson →' : 'Continue trail →') : 'Back to trail →';
+    actions.appendChild(contBtn);
+
+    const navWrap = document.getElementById('lessonNav');
+    navWrap.innerHTML = '';
+    if (prev) {
+      const a = document.createElement('a');
+      a.className = 'lesson-nav-btn';
+      a.href = lessonHash(topicId, lessons, index - 1);
+      a.textContent = `← ${prev.title}`;
+      navWrap.appendChild(a);
+    } else { navWrap.appendChild(document.createElement('span')); }
+    if (next) {
+      const nextButton = document.createElement('button');
+      nextButton.type = 'button';
+      const nextLock = getLessonLockState(topicId, lessons, index + 1, stateSnapshot);
+      nextButton.className = 'lesson-nav-btn';
+      nextButton.textContent = `${next.title} →`;
+      if (nextLock.locked) {
+        nextButton.disabled = true;
+        nextButton.title = `Finish lesson ${(nextLock.blockingIndex % UNIT_SIZE) + 1} first`;
+        nextButton.setAttribute('aria-label', `Next lesson locked. Finish lesson ${(nextLock.blockingIndex % UNIT_SIZE) + 1} first.`);
+      } else {
+        nextButton.addEventListener('click', () => { location.hash = lessonHash(topicId, lessons, index + 1); });
+      }
+      navWrap.appendChild(nextButton);
+    } else { navWrap.appendChild(document.createElement('span')); }
+    requestAnimationFrame(() => document.getElementById('lessonTitle')?.focus({ preventScroll: true }));
+  });
+}
+
+// ─── Hash router ───
+function route() {
+  const query = new URLSearchParams(location.search);
+  const queryTopic = query.get('topic') || query.get('topicId') || query.get('language');
+  const queryLesson = query.get('lesson') || query.get('slug');
+  if (queryTopic && queryLesson && (!location.hash || location.hash === '#')) {
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = `#/trail/${encodeURIComponent(queryTopic)}/${encodeURIComponent(queryLesson)}${query.has('lessonIndex') ? `?lessonIndex=${encodeURIComponent(query.get('lessonIndex'))}` : ''}`;
+    history.replaceState(null, '', url);
+  }
+  const currentHash = location.hash.startsWith('#/') ? location.hash : (location.hash.startsWith('#?') ? `#/${location.hash.slice(2)}` : location.hash);
+  const hash = currentHash.replace(/^#\/?/, '');
+  const parts = hash.split('/').filter(Boolean);
+  const lessonPart = parts[2] || '';
+  const inlineQueryAt = lessonPart.indexOf('?');
+  const slugPart = inlineQueryAt >= 0 ? lessonPart.slice(0, inlineQueryAt) : lessonPart;
+  const hashQuery = new URLSearchParams(inlineQueryAt >= 0 ? lessonPart.slice(inlineQueryAt + 1) : (parts[3] || '').replace(/^\?/, ''));
+  const requestedIndex = hashQuery.has('lessonIndex') ? Number(hashQuery.get('lessonIndex')) : null;
+  const routeSequence = ++activeRouteSequence;
+  if (parts[0] === 'trail' && parts[1] && parts[2]) {
+    const topicId = parts[1];
+    showView('lesson', topicId);
+    if (renderedTrailTopic !== topicId) renderTrail(topicId, false, routeSequence, { suppressInitialFocus: true });
+    let slug = slugPart;
+    try { slug = decodeURIComponent(slug); } catch { /* Keep malformed legacy hashes readable. */ }
+    renderLesson(topicId, slug, requestedIndex);
+  } else if (parts[0] === 'trail' && parts[1]) {
+    const topicId = parts[1];
+    showView('trail', topicId);
+    if (renderedTrailTopic !== topicId) renderTrail(topicId);
+    if (lessonOpenerIndex >= 0) {
+      const focusIndex = lessonOpenerIndex;
+      lessonOpenerIndex = -1;
+      requestAnimationFrame(() => document.querySelector(`#lessonNodeList [data-lesson-index="${focusIndex}"]`)?.focus());
+    }
+  } else {
+    showView('map', null);
+    renderedTrailTopic = null;
+    activeLessonTopic = null;
+    activeLessonIndex = -1;
+    lessonOpenerIndex = -1;
+    renderProgressPill();
+  }
+}
+window.addEventListener('hashchange', route);
+desktopSplitQuery.addEventListener('change', () => showView(currentViewName, currentTopicId, true));
+document.getElementById('lessonPanelClose').addEventListener('click', () => {
+  if (currentTopicId) location.hash = `#/trail/${encodeURIComponent(currentTopicId)}`;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && desktopSplitQuery.matches && currentViewName === 'lesson' && currentTopicId) {
+    location.hash = `#/trail/${encodeURIComponent(currentTopicId)}`;
+  }
+});
+route();
+
+function refreshTrailProgress(topicId, lessons) {
+  if (renderedTrailTopic !== topicId || !lessons.length) return;
+  const trailScrollTop = trailView.scrollTop;
+  const done = completedCount(topicId, lessons);
+  document.getElementById('trailProgressFill').style.width = `${(done / lessons.length) * 100}%`;
+  document.getElementById('trailProgressLabel').textContent = `${done}/${lessons.length} lessons`;
+  document.querySelectorAll('#unitChips .unit-chip').forEach((chip, waypoint) => {
+    const start = waypoint * UNIT_SIZE;
+    const end = Math.min(lessons.length, start + UNIT_SIZE);
+    const completed = completedRangeCount(topicId, lessons, start, end);
+    chip.querySelector('.unit-chip-detail').textContent = `${completed} of ${end - start} lessons done`;
+    chip.setAttribute('aria-label', `Waypoint ${waypoint + 1}, ${completed} of ${end - start} lessons done`);
+  });
+  const units = [];
+  for (let i = 0; i < lessons.length; i += UNIT_SIZE) units.push(lessons.slice(i, i + UNIT_SIZE));
+  renderUnit(topicId, units, lessons);
+  trailView.scrollTop = trailScrollTop;
+  requestAnimationFrame(() => { trailView.scrollTop = trailScrollTop; });
+}
+
+function refreshAfterProgressChange(nextState = null) {
+  progressState = nextState && typeof nextState === 'object' ? nextState : bumpStreak(loadProgress());
+  renderProgressPill();
+  const hash = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (hash[0] === 'trail' && hash[1] && hash[2]) {
+    const topicId = hash[1];
+    if (desktopSplitQuery.matches && renderedTrailTopic === topicId) {
+      loadTopic(topicId).then(lessons => refreshTrailProgress(topicId, lessons));
+    }
+    route();
+  }
+  else if (hash[0] === 'trail' && hash[1]) {
+    const topicId = hash[1];
+    if (renderedTrailTopic === topicId) {
+      loadTopic(topicId).then(lessons => refreshTrailProgress(topicId, lessons));
+    } else {
+      const routeSequence = ++activeRouteSequence;
+      showView('trail', topicId);
+      renderTrail(topicId, true, routeSequence);
+    }
+  }
+}
+function scheduleExternalProgressRefresh(nextState = null) {
+  if (externalProgressRefreshScheduled) return;
+  externalProgressRefreshScheduled = true;
+  requestAnimationFrame(() => {
+    externalProgressRefreshScheduled = false;
+    refreshAfterProgressChange(nextState);
+  });
+}
+window.addEventListener(PROGRESS_EVENT, event => {
+  if (event.detail?.source === PROGRESS_TAB_ID) return;
+  scheduleExternalProgressRefresh(event.detail?.state || null);
+});
+window.addEventListener('storage', event => {
+  if (event.key !== PROGRESS_KEY && event.key !== null) return;
+  if (event.newValue === lastStoredProgress) return;
+  lastStoredProgress = event.newValue;
+  scheduleExternalProgressRefresh();
+});
+
+// ─── Mini AI (Cinder) — talks to your existing cinder-proxy ───
+// Same contract as AI.html: POST { system, messages } -> { content:[{type:'text',text}] }
+const CINDER_ENDPOINT = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:3001/api/chat'
+  : '/api/chat';
+
+let miniAiHistory = [];
+let miniAiBusy = false;
+
+function getMiniAiLessonContext() {
+  try {
+    const titleEl = document.getElementById('lessonTitle');
+    const trailMatch = window.location.hash.match(/#\/trail\/([^/]+)/);
+    if (titleEl && titleEl.textContent.trim()) {
+      const topic = trailMatch ? trailMatch[1].toUpperCase() : '';
+      return `The student is currently on the lesson "${titleEl.textContent.trim()}"${topic ? ' in the ' + topic + ' trail' : ''} inside FlameTech's CodeJourney.`;
+    }
+    if (trailMatch) return `The student is browsing the ${trailMatch[1].toUpperCase()} trail's lesson list in FlameTech's CodeJourney.`;
+  } catch (e) { /* no-op */ }
+  return `The student is browsing the CodeJourney trail map in FlameTech.`;
+}
+
+function renderMarkdownLite(raw) {
+  let text = escapeHtml(raw);
+  text = text.replace(/```([\s\S]*?)```/g, (m, code) => `<pre class="mini-ai-code">${code.trim()}</pre>`);
+  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\n/g, '<br>');
+  return text;
+}
+
+function renderMiniAiMessage(role, text) {
+  const list = document.getElementById('miniAiMessages');
+  const div = document.createElement('div');
+  div.className = 'mini-ai-msg ' + (role === 'user' ? 'is-user' : 'is-bot');
+  if (role === 'user') {
+    div.textContent = text;
+  } else {
+    div.innerHTML = renderMarkdownLite(text);
+  }
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
+  return div;
+}
+
+function renderMiniAiTyping() {
+  const list = document.getElementById('miniAiMessages');
+  const div = document.createElement('div');
+  div.className = 'mini-ai-msg is-bot is-typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
+  return div;
+}
+
+function setMiniAiRobotState(state) {
+  document.querySelectorAll('#miniAiToggle .cj-robot-face, .mini-ai-title .cj-robot-face')
+    .forEach((robot) => robot.setAttribute('data-state', state));
+}
+
+async function sendToCinder(userText, displayText) {
+  if (miniAiBusy) return;
+  miniAiBusy = true;
+  setMiniAiRobotState('searching');
+  miniAiHistory.push({ role: 'user', content: userText });
+  renderMiniAiMessage('user', displayText || userText);
+  const typingEl = renderMiniAiTyping();
+
+  try {
+    const res = await fetch(CINDER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: `You are Cinder, FlameTech's AI coding tutor helping inside CodeJourney. ${getMiniAiLessonContext()} Keep answers short, clear, and encouraging — a few sentences, with a small code snippet only if it truly helps.`,
+        messages: miniAiHistory.slice(-10),
+      }),
+    });
+    const data = await res.json();
+    typingEl.remove();
+    if (!res.ok) {
+      const detail = data?.error?.message || (typeof data?.error === 'string' ? data.error : 'Something went wrong talking to Cinder.');
+      renderMiniAiMessage('bot', `Warning: ${detail}`);
+      return;
+    }
+    const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n') || "Sorry, I didn't get a response — try again?";
+    miniAiHistory.push({ role: 'assistant', content: text });
+    renderMiniAiMessage('bot', text);
+    setMiniAiRobotState('done');
+  } catch (err) {
+    typingEl.remove();
+    renderMiniAiMessage('bot', "Couldn't reach Cinder. Make sure cinder-proxy is running (locally: `node server.js` on port 3001).");
+  } finally {
+    miniAiBusy = false;
+    window.setTimeout(() => setMiniAiRobotState('idle'), 1400);
+  }
+}
+
+document.getElementById('miniAiToggle').addEventListener('click', () => {
+  const panel = document.getElementById('miniAiPanel');
+  const isOpen = panel.style.display === 'flex';
+  panel.style.display = isOpen ? 'none' : 'flex';
+  if (!isOpen) document.getElementById('miniAiInput').focus();
+});
+document.getElementById('miniAiClose').addEventListener('click', () => {
+  document.getElementById('miniAiPanel').style.display = 'none';
+});
+document.getElementById('miniAiForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('miniAiInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  sendToCinder(text);
+});
+
+// ─── Select-to-Cinder: select text anywhere in the lesson, add it to the chat, then ask Cinder to act on it ───
+const CINDER_QUICK_ACTIONS = [
+  { label: 'Explain this', prompt: 'Explain this in simple terms for a beginner' },
+  { label: 'Give an example', prompt: 'Give a short, simple example of this' },
+  { label: 'Simplify it', prompt: 'Simplify this explanation even further' },
+  { label: 'Quiz me', prompt: 'Ask me one short question to check I understood this' },
+];
+let pendingCinderSelection = null;
+
+function truncateText(t, n) { return t.length > n ? t.slice(0, n).trim() + '…' : t; }
+
+function removeMiniAiQuickActions() {
+  const existing = document.getElementById('miniAiQuickActions');
+  if (existing) existing.remove();
+}
+
+function renderMiniAiQuote(text) {
+  const list = document.getElementById('miniAiMessages');
+  const div = document.createElement('div');
+  div.className = 'mini-ai-msg is-quote';
+  div.innerHTML = `<span class="mini-ai-quote-label"><i class="fas fa-quote-left"></i> Added from the lesson</span><div class="mini-ai-quote-text">${escapeHtml(truncateText(text, 220))}</div>`;
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
+}
+
+function renderMiniAiQuickActions() {
+  removeMiniAiQuickActions();
+  const list = document.getElementById('miniAiMessages');
+  const row = document.createElement('div');
+  row.className = 'mini-ai-quick-actions';
+  row.id = 'miniAiQuickActions';
+  row.innerHTML = CINDER_QUICK_ACTIONS.map((a, i) => `<button type="button" class="mini-ai-chip" data-idx="${i}">${escapeHtml(a.label)}</button>`).join('');
+  list.appendChild(row);
+  list.scrollTop = list.scrollHeight;
+  row.querySelectorAll('.mini-ai-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const action = CINDER_QUICK_ACTIONS[+btn.dataset.idx];
+      const selection = pendingCinderSelection;
+      removeMiniAiQuickActions();
+      if (!selection) return;
+      const fullPrompt = `${action.prompt}:\n\n"""${selection}"""`;
+      const displayText = `${action.label}: "${truncateText(selection, 70)}"`;
+      sendToCinder(fullPrompt, displayText);
+      pendingCinderSelection = null;
+    });
+  });
+}
+
+function addSelectionToCinder(text) {
+  document.getElementById('miniAiPanel').style.display = 'flex';
+  pendingCinderSelection = text;
+  renderMiniAiQuote(text);
+  renderMiniAiQuickActions();
+}
+
+const selectAskBtn = document.getElementById('selectAskCinderBtn');
+
+function updateSelectAskBtn() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim() || sel.toString().trim().length < 3) {
+    selectAskBtn.style.display = 'none';
+    return;
+  }
+  const anchorNode = sel.anchorNode;
+  const container = anchorNode && (anchorNode.nodeType === 3 ? anchorNode.parentElement : anchorNode);
+  // Don't offer this inside the chat panel itself or the code-typing exercise input
+  if (container && (container.closest('#miniAiPanel') || container.closest('.exercise-input'))) {
+    selectAskBtn.style.display = 'none';
+    return;
+  }
+  const rect = sel.getRangeAt(0).getBoundingClientRect();
+  if (!rect || (rect.width === 0 && rect.height === 0)) {
+    selectAskBtn.style.display = 'none';
+    return;
+  }
+  selectAskBtn.dataset.text = sel.toString().trim();
+  selectAskBtn.style.display = 'flex';
+  selectAskBtn.style.top = Math.max(8, rect.top - 42) + 'px';
+  selectAskBtn.style.left = Math.min(window.innerWidth - 170, Math.max(8, rect.left)) + 'px';
+}
+
+document.addEventListener('selectionchange', () => {
+  clearTimeout(window.__selectAskDebounce);
+  window.__selectAskDebounce = setTimeout(updateSelectAskBtn, 80);
+});
+document.addEventListener('mousedown', (e) => {
+  if (!e.target.closest('#selectAskCinderBtn')) selectAskBtn.style.display = 'none';
+});
+window.addEventListener('scroll', () => { selectAskBtn.style.display = 'none'; }, { passive: true, capture: true });
+
+selectAskBtn.addEventListener('click', () => {
+  const text = selectAskBtn.dataset.text || '';
+  selectAskBtn.style.display = 'none';
+  window.getSelection().removeAllRanges();
+  if (text) addSelectionToCinder(text);
+});
+</script>
+<script>
+(function() {
+    function closeLearningDropdowns(except) {
+        document.querySelectorAll('.learning-dropdown').forEach(function(dropdown) {
+            if (dropdown === except) return;
+            var menu = dropdown.querySelector('.learning-dropdown-menu');
+            var button = dropdown.querySelector('.learning-drop-btn');
+            if (menu) menu.classList.remove('active');
+            if (button) button.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.learning-dropdown').forEach(function(dropdown) {
+            var button = dropdown.querySelector('.learning-drop-btn');
+            var menu = dropdown.querySelector('.learning-dropdown-menu');
+            if (!button || !menu) return;
+
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var shouldOpen = !menu.classList.contains('active');
+                closeLearningDropdowns(dropdown);
+                menu.classList.toggle('active', shouldOpen);
+                button.setAttribute('aria-expanded', String(shouldOpen));
+            });
+
+            menu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+
+        document.addEventListener('click', function() {
+            closeLearningDropdowns();
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closeLearningDropdowns();
+        });
+    });
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

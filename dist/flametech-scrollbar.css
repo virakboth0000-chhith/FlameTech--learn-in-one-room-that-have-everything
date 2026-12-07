@@ -1,0 +1,31 @@
+/* Hide page/layout scrollbars while keeping their scrolling behavior. */
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* Independent layout columns, rather than inner tools and editors. */
+.mu-scroll,
+.mu-rail-pl,
+.toc-sidebar,
+.sidebar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.mu-scroll::-webkit-scrollbar,
+.mu-rail-pl::-webkit-scrollbar,
+.toc-sidebar::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}

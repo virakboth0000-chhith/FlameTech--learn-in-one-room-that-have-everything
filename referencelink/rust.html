@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en" class="scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>Rust Cheat Sheet — FlameTech</title>
+  <meta name="description" content="The Rust quick reference cheat sheet that aims at providing help on writing basic syntax and methods.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/flametech-light-mode.css">
+  <link rel="stylesheet" href="/flametech-dark-mode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff;--accent-color:#111}
+
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* ── HEADER ── */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:12px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:92%;max-width:1300px;margin:0 auto;padding:0 10px}
+    .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:10px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:600;font-size:13px;transition:color .3s;padding:4px 0;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:20px;cursor:pointer}
+    .light-mode .hamburger{color:#101828}
+
+    /* ── POST HEADER ── */
+    .post-hero{padding:40px 0 30px;text-align:center;position:relative}
+    .post-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(17,17,17,.1),transparent 70%);pointer-events:none}
+    .breadcrumb{font-size:13px;color:rgba(240,240,240,.45);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .breadcrumb a{color:rgba(240,240,240,.45);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--secondary)}
+    .light-mode .breadcrumb,.light-mode .breadcrumb a{color:#888}
+    .post-icon{width:64px;height:64px;border-radius:16px;background:var(--accent-color);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:700;color:#fff;font-family:'Segoe UI',sans-serif}
+    .post-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+    .post-hero h1 span{opacity:.4;font-weight:300;font-size:.65em}
+    .post-intro{max-width:640px;margin:0 auto 20px;font-size:1rem;color:rgba(240,240,240,.65);line-height:1.7}
+    .light-mode .post-intro{color:#526071}
+    .post-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .meta-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(240,240,240,.6)}
+    .light-mode .meta-tag{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.2);color:#526071}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,42,109,.3);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+    .back-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .back-btn{color:#526071;border-color:rgba(95,143,63,.3)}
+
+    /* ── LAYOUT ── */
+    .page-wrap{display:flex;width:92%;max-width:1300px;margin:0 auto;padding:20px 10px 60px;gap:28px}
+    .toc-sidebar{width:220px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+    .toc-sidebar::-webkit-scrollbar{display:none}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(240,240,240,.4);margin-bottom:12px}
+    .light-mode .toc-title{color:#aaa}
+    .toc-list{list-style:none}
+    .toc-list li{margin-bottom:4px}
+    .toc-list a{font-size:13px;color:rgba(240,240,240,.5);text-decoration:none;display:block;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;transition:all .2s;line-height:1.3}
+    .toc-list a:hover{color:var(--secondary);border-left-color:var(--secondary);background:rgba(5,217,232,.05)}
+    .toc-list a.active{color:var(--primary);border-left-color:var(--primary);background:rgba(255,42,109,.07)}
+    .light-mode .toc-list a{color:#888}
+    .light-mode .toc-list a:hover{color:#0f766e}
+    .light-mode .toc-list a.active{color:#5f8f3f}
+    .post-content{flex:1;min-width:0}
+
+    /* ── CHEATSHEET LAYOUT ── */
+    .mdLayout{color:var(--light);display:flex;flex-direction:column;gap:3rem}
+    .light-mode .mdLayout{color:#345}
+    .mdLayout .h2-wrap{border-radius:12px}
+    .mdLayout .h2-wrap > h2{font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(5,217,232,.8);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,42,109,.15)}
+    .light-mode .mdLayout .h2-wrap > h2{color:#0f766e;border-bottom-color:rgba(95,143,63,.2)}
+    .mdLayout .h3-wrap-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .mdLayout .h2-wrap.cols-1 .h3-wrap-list{grid-template-columns:1fr}
+    .mdLayout .h2-wrap.cols-2 .h3-wrap-list{grid-template-columns:repeat(2,1fr)}
+    .mdLayout .h2-wrap.cols-3 .h3-wrap-list{grid-template-columns:repeat(3,1fr)}
+    .mdLayout .h2-wrap.cols-4 .h3-wrap-list{grid-template-columns:repeat(4,1fr)}
+    .mdLayout .h3-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .light-mode .mdLayout .h3-wrap{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mdLayout .h3-wrap > h3{font-size:.85rem;font-weight:700;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);color:rgba(240,240,240,.8);letter-spacing:.03em}
+    .light-mode .mdLayout .h3-wrap > h3{background:#f8f9fa;color:#344;border-bottom-color:rgba(0,0,0,.07)}
+    .mdLayout .section{padding:12px 14px;flex:1}
+    .mdLayout .section p{font-size:.875rem;line-height:1.6;margin-bottom:8px;color:rgba(240,240,240,.75)}
+    .light-mode .mdLayout .section p{color:#456}
+    .mdLayout .section ul,.mdLayout .section ol{margin:4px 0;padding-left:0;list-style:none}
+    .mdLayout .section ul > li{font-size:.85rem;padding:7px 12px 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,240,240,.8)}
+    .mdLayout .section ul > li:last-child{border-bottom:none}
+    .mdLayout .section ul > li::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--secondary);border-radius:50%;opacity:.6}
+    .light-mode .mdLayout .section ul > li{border-bottom-color:rgba(0,0,0,.06);color:#345}
+    .light-mode .mdLayout .section ul > li::before{background:#0f766e}
+    .mdLayout .section table{width:100%;table-layout:fixed;word-wrap:break-word;font-size:.83rem}
+    .mdLayout .section table td,.mdLayout .section table th{padding:7px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mdLayout .section table tr:last-child td{border-bottom:none}
+    .mdLayout .section table thead{display:none}
+    .mdLayout .section table td:first-child{color:var(--secondary);font-family:monospace;font-size:.82rem;white-space:nowrap}
+    .light-mode .mdLayout .section table td{border-bottom-color:rgba(0,0,0,.06)}
+    .light-mode .mdLayout .section table td:first-child{color:#0f766e}
+    .mdLayout .section a{color:var(--secondary);text-decoration:none}
+    .mdLayout .section a:hover{text-decoration:underline}
+    .light-mode .mdLayout .section a{color:#0f766e}
+    kbd{letter-spacing:.05em;padding:2px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:11px;display:inline-block;background:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(0,0,0,.3);color:var(--light);font-family:'Segoe UI',sans-serif;white-space:nowrap}
+    .light-mode kbd{border-color:#ccc;background:#f7f7f7;color:#303835;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+    /* ── CODE BLOCKS ── */
+    .mdLayout pre{background:rgba(0,0,0,.4)!important;border-radius:8px;padding:14px 60px 14px 14px!important;overflow-x:auto;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+    .light-mode .mdLayout pre{background:#f6f8fa!important;border-color:rgba(0,0,0,.1)}
+    .mdLayout pre code{color:#e2e8f0!important;font-size:.82rem!important;line-height:1.55;font-family:'Cascadia Code','Fira Code',monospace;padding:0!important;background:transparent!important}
+    .light-mode .mdLayout pre code{color:#24292e!important}
+    .mdLayout code:not(pre code){color:var(--secondary);background:rgba(5,217,232,.08);padding:1px 6px;border-radius:4px;font-size:.85em;font-family:'Cascadia Code','Fira Code',monospace}
+    .light-mode .mdLayout code:not(pre code){color:#0f766e;background:rgba(15,118,110,.08)}
+    /* copy button */
+    .code-block-wrap{position:relative}
+    .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;transition:all .2s;font-family:inherit}
+    .copy-btn:hover{background:rgba(5,217,232,.2);border-color:var(--secondary);color:var(--secondary)}
+    .copy-btn.copied{color:#4ade80;border-color:#4ade80}
+    .light-mode .copy-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:#666}
+    .light-mode .copy-btn:hover{background:rgba(15,118,110,.1);border-color:#0f766e;color:#0f766e}
+
+    /* ── BLOCKQUOTE ── */
+    .mdLayout blockquote{border-left:3px solid var(--secondary);background:rgba(5,217,232,.05);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0}
+    .mdLayout blockquote p{color:rgba(240,240,240,.7);margin:0}
+    .light-mode .mdLayout blockquote{background:rgba(15,118,110,.06)}
+    .light-mode .mdLayout blockquote p{color:#456}
+
+    /* ── FOOTER ── */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:60px;padding:28px 0 18px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+    .footer-links a{color:rgba(240,240,240,.4);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:11px;color:rgba(240,240,240,.22)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .toc-sidebar{display:none}
+      .mdLayout .h3-wrap-list{grid-template-columns:1fr!important}
+    }
+    @media(max-width:600px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:18px;gap:8px;border-radius:0 0 18px 18px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:block}
+      header{position:relative}
+    }
+  </style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+  <meta name="ft-taskbar" content="{&quot;title&quot;:&quot;Rust&quot;,&quot;badge&quot;:&quot;RU&quot;,&quot;color&quot;:&quot;#111&quot;}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo"><i class="fas fa-laptop-code"></i> FlameTech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html">Cinder</a></li>
+      <li><a href="dev.html">Development</a></li>
+      <li><a href="codejourney.html">CodeJourney</a></li>
+      <li><a href="TT.html">Typing Practice</a></li>
+      <li><a href="/reference.html" class="active">Reference</a></li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="post-hero">
+  <div class="breadcrumb">
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+    <span>›</span>
+    <span>Programming</span>
+    <span>›</span>
+    <span>Rust</span>
+  </div>
+  <div class="post-icon">RU</div>
+  <h1>Rust <span>cheatsheet</span></h1>
+  <div class="post-intro"><p>The Rust quick reference cheat sheet that aims at providing help on writing basic syntax and methods.</p></div>
+  <div class="post-meta">
+    <span class="meta-tag"><i class="fas fa-folder"></i> Programming</span>
+    <span class="meta-tag">Programming</span> <span class="meta-tag">copyCode</span>
+    <a href="/reference.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <aside class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+  <div class="post-content">
+    <div id="mdLayout" class="mdLayout">
+<div class="h2-wrap" id="getting-started">
+<h2 id="getting-started">Getting Started</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="hello_worldrs">Hello_World.rs</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span>
+</code></pre></div>
+
+<h4 id="compiling-and-running">Compiling and Running</h4>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>rustc<span class="w"> </span>Hello_World.rs
+$<span class="w"> </span>./Hello_World
+Hello,<span class="w"> </span>World!
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="primitive-types">Primitive types</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool</code></td>
+<td style="text-align: left;">Boolean (<code>true</code> <em>/</em> <code>false</code>)</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td style="text-align: left;">character</td>
+</tr>
+<tr>
+<td><code>f32</code>, <code>f64</code></td>
+<td style="text-align: left;">32-bits, 64-bits floats</td>
+</tr>
+<tr>
+<td><code>i64</code>, <code>i32</code>, <code>i16</code>, <code>i8</code></td>
+<td style="text-align: left;">signed 16- ... integers</td>
+</tr>
+<tr>
+<td><code>u64</code>, <code>u32</code>, <code>u16</code>, <code>u8</code></td>
+<td style="text-align: left;">unsigned 16-bits, ... integers</td>
+</tr>
+<tr>
+<td><code>isize</code></td>
+<td style="text-align: left;">pointer-sized signed integers</td>
+</tr>
+<tr>
+<td><code>usize</code></td>
+<td style="text-align: left;">pointer-sized unsigned integers</td>
+</tr>
+</tbody>
+</table>
+<p>See: <a href="#rust-types">Rust Types</a></p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="formatting">Formatting</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1">// Single Placeholder</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+
+<span class="c1">// Multiple Placeholder</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot; &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+
+<span class="c1">// Positional Arguments</span>
+<span class="fm">println!</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot; is a  , also  is a  programming language&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;Rust&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cool&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;language&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;safe&quot;</span>
+<span class="p">);</span>
+
+<span class="c1">// Named Arguments</span>
+<span class="fm">println!</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot; is a diverse nation with unity.&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">country</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;India&quot;</span>
+<span class="p">);</span>
+
+<span class="c1">// Placeholder traits :b for binary, :0x is for hex and :o is octal</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;Let us print 76 is binary which is  , and hex equivalent is  and octal equivalent is &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">);</span>
+
+<span class="c1">// Debug Trait</span>
+<span class="fm">println!</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot;Print whatever we want to here using debug trait &quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="mi">76</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">// New Format Strings in 1.58</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;world&quot;</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;Hello !&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="printing-styles">Printing Styles</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1">// Prints the output</span>
+<span class="fm">print!</span><span class="p">(</span><span class="s">&quot;Hello World</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="c1">// Appends a new line after printing</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;Appending a new line&quot;</span><span class="p">);</span>
+
+<span class="c1">// Prints as an error</span>
+<span class="fm">eprint!</span><span class="p">(</span><span class="s">&quot;This is an error</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="c1">// Prints as an error with new line</span>
+<span class="fm">eprintln!</span><span class="p">(</span><span class="s">&quot;This is an error with new line&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="variables">Variables</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1">// Initializing and declaring a variable</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">some_variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;This_is_a_variable&quot;</span><span class="p">;</span>
+
+<span class="c1">// Making a variable mutable</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">mutable_variable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Mutable&quot;</span><span class="p">;</span>
+
+<span class="c1">// Assigning multiple variables</span>
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;ElementalX&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+
+<span class="c1">// (Global) constant</span>
+<span class="k">const</span><span class="w"> </span><span class="n">SCREAMING_SNAKE_CASE</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="comments">Comments</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1">// Line Comments</span>
+<span class="cm">/*.............Block Comments */</span>
+<span class="sd">/// Outer doc comments</span>
+<span class="sd">//! Inner doc comments</span>
+</code></pre></div>
+
+<p>See: <a href="https://doc.rust-lang.org/reference/comments.html">Comment</a></p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="functions">Functions</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">test</span><span class="p">()</span><span class="w"> </span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span>
+</code></pre></div>
+
+<p>See: <a href="#rust-functions">Functions</a></p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="rust-types">
+<h2 id="rust-types">Rust Types</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="integer">Integer</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">877</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8999</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">90</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="floating-point">Floating-Point</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sixty_bit_float</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">89.90</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">thirty_two_bit_float</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.90</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">just_a_float</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">69.69</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="boolean">Boolean</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">true_val</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">false_val</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">just_a_bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">is_true</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="c1">// =&gt; false</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="character">Character</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">first_letter_of_alphabet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">explicit_char</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;F&#39;</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">implicit_char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;8&#39;</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">emoji</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;\u&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// =&gt; 😀</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="string-literal">String Literal</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">community_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;AXIAL&quot;</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">no_of_members</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ten&quot;</span><span class="p">;</span>
+
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;The name of the community is  and it has  members&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>See: <a href="#rust-strings">Strings</a></p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="arrays">Arrays</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="err">┌─────┬─────┬─────┬─────┬─────┬─────┐</span>
+<span class="o">|</span><span class="w"> </span><span class="mi">92</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">97</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">98</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">99</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">98</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">94</span><span class="w">  </span><span class="o">|</span>
+<span class="err">└─────┴─────┴─────┴─────┴─────┴─────┘</span>
+<span class="w">   </span><span class="mi">0</span><span class="w">     </span><span class="mi">1</span><span class="w">     </span><span class="mi">2</span><span class="w">     </span><span class="mi">3</span><span class="w">     </span><span class="mi">4</span><span class="w">     </span><span class="mi">5</span>
+</code></pre></div>
+
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">array</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i64</span><span class="p">;</span><span class="w"> </span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">92</span><span class="p">,</span><span class="w"> </span><span class="mi">97</span><span class="p">,</span><span class="w"> </span><span class="mi">98</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">98</span><span class="p">,</span><span class="w"> </span><span class="mi">94</span><span class="p">];</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="multi-dimensional-array">Multi-Dimensional Array</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="w">     </span><span class="n">j0</span><span class="w">   </span><span class="n">j1</span><span class="w">   </span><span class="n">j2</span><span class="w">   </span><span class="n">j3</span><span class="w">   </span><span class="n">j4</span><span class="w">   </span><span class="n">j5</span>
+<span class="w">   </span><span class="err">┌────┬────┬────┬────┬────┬────┐</span>
+<span class="n">i0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">2</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">4</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="o">|</span>
+<span class="w">   </span><span class="err">├────┼────┼────┼────┼────┼────┤</span>
+<span class="n">i1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">4</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">2</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="o">|</span>
+<span class="w">   </span><span class="err">└────┴────┴────┴────┴────┴────┘</span>
+</code></pre></div>
+
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">array</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="kt">i64</span><span class="p">;</span><span class="w"> </span><span class="mi">6</span><span class="p">];</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">],</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span>
+<span class="p">];</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="mutable-array">Mutable Array</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">array</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">];</span>
+
+<span class="n">array</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="n">array</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Use the <code>mut</code> keyword to make it mutable.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="slices">Slices</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">array</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i64</span><span class="p">;</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">slices</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i64</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">array</span><span class="p">[</span><span class="mi">0</span><span class="o">..</span><span class="mi">3</span><span class="p">];</span><span class="w"> </span><span class="c1">// Lower range is inclusive and upper range is exclusive</span>
+
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;The elements of the slices are : &quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="vectors">Vectors</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">some_vector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">];</span>
+</code></pre></div>
+
+<p>A vector is declared using the <code>vec!</code> macro.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="tuples">Tuples</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">tuple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Cool&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="rust-strings">
+<h2 id="rust-strings">Rust Strings</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="string-literal_1">String Literal</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">cs</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;cheat sheet&quot;</span><span class="p">;</span>
+
+<span class="c1">// =&gt; Share cheat sheet for developers</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;Share  for developers&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="string-object">String Object</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="c1">// Creating an empty string object</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">my_string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+
+<span class="c1">// Converting to a string object</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">S_string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a_string</span><span class="p">.</span><span class="n">to_string</span><span class="p">();</span>
+
+<span class="c1">// Creating an initialized string object</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">lang</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;Rust&quot;</span><span class="p">);</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;First language is &quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="capacity">.capacity()</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">rand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;Random String&quot;</span><span class="p">);</span>
+<span class="n">rand</span><span class="p">.</span><span class="n">capacity</span><span class="p">()</span><span class="w"> </span><span class="c1">// =&gt; 13</span>
+</code></pre></div>
+
+<p>Calculates the capacity of the string in bytes.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="contains">.contains()</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;ElementalX&quot;</span><span class="p">);</span>
+<span class="n">name</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="s">&quot;Element&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">// =&gt; true</span>
+</code></pre></div>
+
+<p>Checks if the substring is contained inside the original string or not.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="pushing-a-single-character">Pushing a single character</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">half_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;Hal&quot;</span><span class="p">);</span>
+<span class="n">half_text</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="sc">&#39;f&#39;</span><span class="p">);</span><span class="w"> </span><span class="c1">// =&gt; Half</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="pushing-an-entire-string">Pushing an entire String</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;Hey there...&quot;</span><span class="p">);</span>
+<span class="n">hi</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">&quot;How are you doing??&quot;</span><span class="p">);</span>
+
+<span class="c1">// =&gt; Hey there...How are you doing??</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="rust-operators">
+<h2 id="rust-operators">Rust Operators</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="comparison-operators">Comparison Operators</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e == f</code></td>
+<td style="text-align: left;"><code>e</code> is equal to <code>f</code></td>
+</tr>
+<tr>
+<td><code>e != f</code></td>
+<td style="text-align: left;"><code>e</code> is NOT equal to <code>f</code></td>
+</tr>
+<tr>
+<td><code>e &lt; f</code></td>
+<td style="text-align: left;"><code>e</code> is less than <code>f</code></td>
+</tr>
+<tr>
+<td><code>e &gt; f</code></td>
+<td style="text-align: left;"><code>e</code> is greater than <code>f</code></td>
+</tr>
+<tr>
+<td><code>e &lt;= f</code></td>
+<td style="text-align: left;"><code>e</code> is less than or equal to <code>f</code></td>
+</tr>
+<tr>
+<td><code>e &gt;= f</code></td>
+<td style="text-align: left;"><code>e</code> is greater or equal to <code>f</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">greater</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w">        </span><span class="c1">// =&gt; true</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">less</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w">           </span><span class="c1">// =&gt; false</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">greater_equal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w"> </span><span class="c1">// =&gt; true</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">less_equal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w">    </span><span class="c1">// =&gt; true</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">equal_to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w">      </span><span class="c1">// =&gt; false</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">not_equal_to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w">  </span><span class="c1">// =&gt; true</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="arithmetic-operators">Arithmetic Operators</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a +  b</code></td>
+<td style="text-align: left;"><code>a</code> is added to <code>b</code></td>
+</tr>
+<tr>
+<td><code>a -  b</code></td>
+<td style="text-align: left;"><code>b</code> is subtracted from <code>a</code></td>
+</tr>
+<tr>
+<td><code>a /  b</code></td>
+<td style="text-align: left;"><code>a</code> is divided by <code>b</code></td>
+</tr>
+<tr>
+<td><code>a % b</code></td>
+<td style="text-align: left;">Gets remainder of <code>a</code> by dividing with <code>b</code></td>
+</tr>
+<tr>
+<td><code>a * b</code></td>
+<td style="text-align: left;"><code>a</code> is multiplied with <code>b</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">sum</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">            </span><span class="c1">// =&gt; 9</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">subtractions</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">// =&gt; -1</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">multiplication</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="c1">// =&gt; 20</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">division</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">       </span><span class="c1">// =&gt; 0</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">modulus</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">        </span><span class="c1">// =&gt; 4</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="bitwise-operators">Bitwise Operators</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g &amp; h</code></td>
+<td>Binary AND</td>
+</tr>
+<tr>
+<td><code>g | h</code></td>
+<td>Binary OR</td>
+</tr>
+<tr>
+<td><code>g ^ h</code></td>
+<td>Binary XOR</td>
+</tr>
+<tr>
+<td><code>!g</code></td>
+<td>Binary one's complement</td>
+</tr>
+<tr>
+<td><code>g &lt;&lt; h</code></td>
+<td>Binary shift left</td>
+</tr>
+<tr>
+<td><code>g &gt;&gt; h</code></td>
+<td>Binary shift right</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">bitwise_and</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">;</span><span class="w">  </span><span class="c1">// =&gt; 0</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bitwise_or</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">h</span><span class="p">;</span><span class="w">   </span><span class="c1">// =&gt; 3</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bitwise_xor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">h</span><span class="p">;</span><span class="w">  </span><span class="c1">// =&gt; 3</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">right_shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// =&gt; 0</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">left_shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">  </span><span class="c1">// =&gt; 32</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="logical-operators">Logical Operators</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c &amp;&amp; d</code></td>
+<td>Both are true <em>(AND)</em></td>
+</tr>
+<tr>
+<td><code>c || d</code></td>
+<td>Either is true <em>(OR)</em></td>
+</tr>
+<tr>
+<td><code>!c</code></td>
+<td><code>c</code> is false <em>(NOT)</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">  </span><span class="c1">// =&gt; false</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">   </span><span class="c1">// =&gt; true</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">not</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">c</span><span class="p">;</span><span class="w">      </span><span class="c1">// =&gt; false</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="compound-assignment-operator">Compound Assignment Operator</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+</code></pre></div>
+
+<hr />
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>k += l</code></td>
+<td>Add a value and assign, then k=18</td>
+</tr>
+<tr>
+<td><code>k -= l</code></td>
+<td>Subtract a value and assign, then k=0</td>
+</tr>
+<tr>
+<td><code>k /= l</code></td>
+<td>Divide a value and assign, then k=1</td>
+</tr>
+<tr>
+<td><code>k *= l</code></td>
+<td>Multiply a value and assign, then k=81</td>
+</tr>
+<tr>
+<td><code>k |= l</code></td>
+<td>Bitwise OR and assign, then k=89</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="rust-flow-control">
+<h2 id="rust-flow-control">Rust Flow Control</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="if-expression">If Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">case1</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">81</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">case2</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">82</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">case1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">case2</span><span class="w"> </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="ifelse-expression">If...Else Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">case3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">case4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">case3</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">case4</span><span class="w">  </span><span class="k">else</span><span class="w"> </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="ifelseifelse-expression">If...Else...if...Else Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">bar</span><span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">bar</span><span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">bar</span><span class="w">  </span><span class="k">else</span><span class="w"> </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="iflet-expression">If...Let Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">arr1</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i64</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arr1</span><span class="w"> </span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">arr2</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">;</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;one&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;two&quot;</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Apple&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arr2</span><span class="w"> </span>
+</code></pre></div>
+
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">tuple_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;India&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mf">90.432</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mf">78.99</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tuple_1</span><span class="w"> </span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">tuple_2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">89</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Okay&quot;</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">89</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">blank</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tuple_2</span><span class="w">  </span><span class="n">mate</span><span class="o">?</span><span class="s">&quot;);</span>
+<span class="s">}</span>
+
+<span class="s">let tuple_3 = (89, 90, &quot;</span><span class="n">Yes</span><span class="s">&quot;);</span>
+<span class="s">if let (9, 89, &quot;</span><span class="n">Yes</span><span class="s">&quot;) = tuple_3  else </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="match-expression">Match Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">day_of_week</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">match</span><span class="w"> </span><span class="n">day_of_week</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">2</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">3</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">4</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">5</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">6</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="mi">7</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="p">};</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="nestedif-expression">Nested...If Expression</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">nested_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">89</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="n">nested_conditions</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">89</span><span class="w"> </span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="for-loop">For Loop</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">15</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="while-loop">While Loop</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">    check += 1;</span>
+<span class="s">    println!(&quot;</span><span class="n">After</span><span class="w"> </span><span class="n">incrementing</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;);</span>
+
+<span class="s">    if check == 10 </span>
+<span class="s">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="loop-keyword">Loop keyword</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">loop</span><span class="w"> </span>
+</code></pre></div>
+
+<p>The infinite loop indicated.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="break-statement">Break Statement</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">loop</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">    if i &gt; 100 </span>
+<span class="s">    i *= 2;</span>
+<span class="s">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="continue-statement">Continue Statement</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span><span class="n">enumerate</span><span class="p">()</span><span class="w">  </span><span class="n">number</span><span class="w"> </span><span class="k">loop</span><span class="s">&quot;);</span>
+<span class="s">    if v == 9 </span>
+<span class="s">    println!(&quot;</span><span class="n">The</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">}</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="rust-functions">
+<h2 id="rust-functions">Rust Functions</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="basic-function">Basic function</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">print_message</span><span class="p">()</span><span class="w"> </span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="pass-by-value">Pass by Value</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="s">&quot;, cal_rect(x, y));</span>
+<span class="s">}</span>
+
+<span class="s">fn cal_rect(x: u32, y: u32) -&gt; u32 </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="pass-by-reference">Pass by Reference</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="s">&quot;); // =&gt; 9</span>
+<span class="s">}</span>
+
+<span class="s">fn power_of_three(by_ref: &amp;mut i32) &quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// =&gt; 9</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="returns">Returns</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w">  </span><span class="o">&amp;</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">}</span>
+
+<span class="s">fn calculate(radius: &amp;mut f64, pi: &amp;mut f64) -&gt; (f64, f64) </span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="arrays-as-arguments">Arrays as Arguments</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="s">&quot;);</span>
+<span class="s">}</span>
+
+<span class="s">fn print_arrays(mut array: [i32; 5]) &quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="returning-arrays">Returning Arrays</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="s">&quot;, multiply(arr));</span>
+<span class="s">}</span>
+
+<span class="s">fn multiply(mut arr: [i32; 5]) -&gt; [i32; 5] </span>
+<span class="s">    return arr;</span>
+<span class="s">}</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="misc">
+<h2 id="misc">Misc</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="type-casting">Type Casting</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a_int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span><span class="p">;</span><span class="w"> </span><span class="c1">// int</span>
+<span class="c1">// int to float</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">type_cast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a_int</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="p">);</span>
+</code></pre></div>
+
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">original</span><span class="p">:</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;I&#39;</span><span class="p">;</span>
+<span class="c1">// char to int =&gt; 73</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">type_casted</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i64</span><span class="p">;</span>
+</code></pre></div>
+
+<p>To perform type-casting in Rust one must use the <code>as</code> keyword.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="borrowing">Borrowing</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">borrowed_foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">foo</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+<hr />
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">mutable_borrowed_bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">bar</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Here borrowed value borrows the value from value one using <code>&amp;</code> operator.</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="de-referencing">De-referencing</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">borrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">deref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">borrow</span><span class="p">;</span>
+
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">deref</span><span class="p">);</span>
+</code></pre></div>
+
+<p>De-referencing in rust can be done using the <code>*</code> operator</p>
+</div></div>
+<div class="h3-wrap">
+<h3 id="variable-scope">Variable Scope</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="fm">println!</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>This will produce error as the scope of the variable <code>a_number</code> ends at the braces</p>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="also-see">
+<h2 id="also-see">Also see</h2>
+<div class="h3-wrap-list">
+<ul>
+<li><a href="https://doc.rust-lang.org/book/ch00-00-introduction.html">The Rust Document</a> <em>(doc.rust-lang.org)</em></li>
+<li><a href="https://doc.rust-lang.org/reference/introduction.html">The Rust Reference</a> <em>(doc.rust-lang.org)</em></li>
+<li><a href="https://phaiax.github.io/rust-cheatsheet/">Rust Cheatsheet</a> <em>(phaiax.github.io)</em></li>
+</ul>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+  </div>
+  <div class="footer-copy">FlameTech · Cheat sheet data from <a href="https://cheatsheets.zip" target="_blank" style="color:inherit">cheatsheets.zip</a> (MIT)</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+ 
+    const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', function() {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('flametech-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('flametech-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        });
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+// ── HIGHLIGHT.JS ──
+document.querySelectorAll('pre code').forEach(el=>{
+  hljs.highlightElement(el);
+  // wrap for copy button
+  const pre=el.parentElement;
+  const wrap=document.createElement('div');
+  wrap.className='code-block-wrap';
+  pre.parentNode.insertBefore(wrap,pre);
+  wrap.appendChild(pre);
+  const btn=document.createElement('button');
+  btn.className='copy-btn';btn.textContent='Copy';
+  btn.onclick=()=>{navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);});};
+  wrap.appendChild(btn);
+});
+
+// ── TOC ──
+(function(){
+  const h2s=document.querySelectorAll('.h2-wrap > h2');
+  const toc=document.getElementById('tocList');
+  if(!h2s.length)return;
+  h2s.forEach(h=>{
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});});
+    li.appendChild(a);toc.appendChild(li);
+  });
+  const links=toc.querySelectorAll('a');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=[...links].find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -85% 0px'});
+  h2s.forEach(h=>obs.observe(h));
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en" class="scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="ft.png" type="image/x-icon">
+  <title>MySQL Cheat Sheet — FlameTech</title>
+  <meta name="description" content="The SQL cheat sheet provides you with the most commonly used SQL statements for your reference.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/flametech-light-mode.css">
+  <link rel="stylesheet" href="/flametech-dark-mode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    :root{--primary:#ff2a6d;--secondary:#05d9e8;--dark:#01012b;--darker:#000015;--light:#f0f0f0;--accent:#d1f7ff;--accent-color:#2a6387}
+
+    body{background:linear-gradient(135deg,var(--darker),var(--dark));color:var(--light);min-height:100vh;overflow-x:hidden}
+
+    /* ── HEADER ── */
+    header{background:rgba(0,0,20,.95);backdrop-filter:blur(10px);position:sticky;top:0;width:100%;z-index:1000;padding:12px 0;border-bottom:2px solid rgba(255,42,109,.3);border-radius:30px}
+    .light-mode header{background:rgba(255,255,255,.95);border-bottom:2px solid rgba(214,215,219,.8)}
+    nav{display:flex;justify-content:space-between;align-items:center;width:92%;max-width:1300px;margin:0 auto;padding:0 10px}
+    .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none}
+    .logo i{color:var(--secondary);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:10px}
+    .nav-links a{text-decoration:none;color:var(--light);font-weight:600;font-size:13px;transition:color .3s;padding:4px 0;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--secondary)}
+    .light-mode .nav-links a{color:#101828}
+    .light-mode .nav-links a:hover,.light-mode .nav-links a.active{color:var(--secondary)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:none;border:1.5px solid rgba(255,42,109,.4);color:var(--light);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .theme-toggle{color:#101828;border-color:rgba(95,143,63,.4)}
+    .hamburger{display:none;background:none;border:none;color:var(--light);font-size:20px;cursor:pointer}
+    .light-mode .hamburger{color:#101828}
+
+    /* ── POST HEADER ── */
+    .post-hero{padding:40px 0 30px;text-align:center;position:relative}
+    .post-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(42,99,135,.1),transparent 70%);pointer-events:none}
+    .breadcrumb{font-size:13px;color:rgba(240,240,240,.45);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .breadcrumb a{color:rgba(240,240,240,.45);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--secondary)}
+    .light-mode .breadcrumb,.light-mode .breadcrumb a{color:#888}
+    .post-icon{width:64px;height:64px;border-radius:16px;background:var(--accent-color);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:700;color:#fff;font-family:'Segoe UI',sans-serif}
+    .post-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+    .post-hero h1 span{opacity:.4;font-weight:300;font-size:.65em}
+    .post-intro{max-width:640px;margin:0 auto 20px;font-size:1rem;color:rgba(240,240,240,.65);line-height:1.7}
+    .light-mode .post-intro{color:#526071}
+    .post-meta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .meta-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(240,240,240,.6)}
+    .light-mode .meta-tag{background:rgba(95,143,63,.08);border-color:rgba(95,143,63,.2);color:#526071}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,42,109,.3);background:transparent;color:rgba(240,240,240,.7);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+    .back-btn:hover{border-color:var(--secondary);color:var(--secondary)}
+    .light-mode .back-btn{color:#526071;border-color:rgba(95,143,63,.3)}
+
+    /* ── LAYOUT ── */
+    .page-wrap{display:flex;width:92%;max-width:1300px;margin:0 auto;padding:20px 10px 60px;gap:28px}
+    .toc-sidebar{width:220px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+    .toc-sidebar::-webkit-scrollbar{display:none}
+    .toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(240,240,240,.4);margin-bottom:12px}
+    .light-mode .toc-title{color:#aaa}
+    .toc-list{list-style:none}
+    .toc-list li{margin-bottom:4px}
+    .toc-list a{font-size:13px;color:rgba(240,240,240,.5);text-decoration:none;display:block;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;transition:all .2s;line-height:1.3}
+    .toc-list a:hover{color:var(--secondary);border-left-color:var(--secondary);background:rgba(5,217,232,.05)}
+    .toc-list a.active{color:var(--primary);border-left-color:var(--primary);background:rgba(255,42,109,.07)}
+    .light-mode .toc-list a{color:#888}
+    .light-mode .toc-list a:hover{color:#0f766e}
+    .light-mode .toc-list a.active{color:#5f8f3f}
+    .post-content{flex:1;min-width:0}
+
+    /* ── CHEATSHEET LAYOUT ── */
+    .mdLayout{color:var(--light);display:flex;flex-direction:column;gap:3rem}
+    .light-mode .mdLayout{color:#345}
+    .mdLayout .h2-wrap{border-radius:12px}
+    .mdLayout .h2-wrap > h2{font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(5,217,232,.8);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,42,109,.15)}
+    .light-mode .mdLayout .h2-wrap > h2{color:#0f766e;border-bottom-color:rgba(95,143,63,.2)}
+    .mdLayout .h3-wrap-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .mdLayout .h2-wrap.cols-1 .h3-wrap-list{grid-template-columns:1fr}
+    .mdLayout .h2-wrap.cols-2 .h3-wrap-list{grid-template-columns:repeat(2,1fr)}
+    .mdLayout .h2-wrap.cols-3 .h3-wrap-list{grid-template-columns:repeat(3,1fr)}
+    .mdLayout .h2-wrap.cols-4 .h3-wrap-list{grid-template-columns:repeat(4,1fr)}
+    .mdLayout .h3-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .light-mode .mdLayout .h3-wrap{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .mdLayout .h3-wrap > h3{font-size:.85rem;font-weight:700;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);color:rgba(240,240,240,.8);letter-spacing:.03em}
+    .light-mode .mdLayout .h3-wrap > h3{background:#f8f9fa;color:#344;border-bottom-color:rgba(0,0,0,.07)}
+    .mdLayout .section{padding:12px 14px;flex:1}
+    .mdLayout .section p{font-size:.875rem;line-height:1.6;margin-bottom:8px;color:rgba(240,240,240,.75)}
+    .light-mode .mdLayout .section p{color:#456}
+    .mdLayout .section ul,.mdLayout .section ol{margin:4px 0;padding-left:0;list-style:none}
+    .mdLayout .section ul > li{font-size:.85rem;padding:7px 12px 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,240,240,.8)}
+    .mdLayout .section ul > li:last-child{border-bottom:none}
+    .mdLayout .section ul > li::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--secondary);border-radius:50%;opacity:.6}
+    .light-mode .mdLayout .section ul > li{border-bottom-color:rgba(0,0,0,.06);color:#345}
+    .light-mode .mdLayout .section ul > li::before{background:#0f766e}
+    .mdLayout .section table{width:100%;table-layout:fixed;word-wrap:break-word;font-size:.83rem}
+    .mdLayout .section table td,.mdLayout .section table th{padding:7px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mdLayout .section table tr:last-child td{border-bottom:none}
+    .mdLayout .section table thead{display:none}
+    .mdLayout .section table td:first-child{color:var(--secondary);font-family:monospace;font-size:.82rem;white-space:nowrap}
+    .light-mode .mdLayout .section table td{border-bottom-color:rgba(0,0,0,.06)}
+    .light-mode .mdLayout .section table td:first-child{color:#0f766e}
+    .mdLayout .section a{color:var(--secondary);text-decoration:none}
+    .mdLayout .section a:hover{text-decoration:underline}
+    .light-mode .mdLayout .section a{color:#0f766e}
+    kbd{letter-spacing:.05em;padding:2px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:11px;display:inline-block;background:rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(0,0,0,.3);color:var(--light);font-family:'Segoe UI',sans-serif;white-space:nowrap}
+    .light-mode kbd{border-color:#ccc;background:#f7f7f7;color:#303835;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+    /* ── CODE BLOCKS ── */
+    .mdLayout pre{background:rgba(0,0,0,.4)!important;border-radius:8px;padding:14px 60px 14px 14px!important;overflow-x:auto;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+    .light-mode .mdLayout pre{background:#f6f8fa!important;border-color:rgba(0,0,0,.1)}
+    .mdLayout pre code{color:#e2e8f0!important;font-size:.82rem!important;line-height:1.55;font-family:'Cascadia Code','Fira Code',monospace;padding:0!important;background:transparent!important}
+    .light-mode .mdLayout pre code{color:#24292e!important}
+    .mdLayout code:not(pre code){color:var(--secondary);background:rgba(5,217,232,.08);padding:1px 6px;border-radius:4px;font-size:.85em;font-family:'Cascadia Code','Fira Code',monospace}
+    .light-mode .mdLayout code:not(pre code){color:#0f766e;background:rgba(15,118,110,.08)}
+    /* copy button */
+    .code-block-wrap{position:relative}
+    .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;transition:all .2s;font-family:inherit}
+    .copy-btn:hover{background:rgba(5,217,232,.2);border-color:var(--secondary);color:var(--secondary)}
+    .copy-btn.copied{color:#4ade80;border-color:#4ade80}
+    .light-mode .copy-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:#666}
+    .light-mode .copy-btn:hover{background:rgba(15,118,110,.1);border-color:#0f766e;color:#0f766e}
+
+    /* ── BLOCKQUOTE ── */
+    .mdLayout blockquote{border-left:3px solid var(--secondary);background:rgba(5,217,232,.05);padding:12px 16px;border-radius:0 8px 8px 0;margin:8px 0}
+    .mdLayout blockquote p{color:rgba(240,240,240,.7);margin:0}
+    .light-mode .mdLayout blockquote{background:rgba(15,118,110,.06)}
+    .light-mode .mdLayout blockquote p{color:#456}
+
+    /* ── FOOTER ── */
+    .footer{border-top:1px solid rgba(255,42,109,.15);margin-top:60px;padding:28px 0 18px;text-align:center}
+    .light-mode .footer{border-top-color:rgba(95,143,63,.2)}
+    .footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+    .footer-links a{color:rgba(240,240,240,.4);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-links a:hover{color:var(--secondary)}
+    .light-mode .footer-links a{color:#888}
+    .footer-copy{font-size:11px;color:rgba(240,240,240,.22)}
+    .light-mode .footer-copy{color:#bbb}
+
+    /* ── MOBILE ── */
+    @media(max-width:900px){
+      .toc-sidebar{display:none}
+      .mdLayout .h3-wrap-list{grid-template-columns:1fr!important}
+    }
+    @media(max-width:600px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(0,0,20,.97);flex-direction:column;padding:18px;gap:8px;border-radius:0 0 18px 18px;border-top:1px solid rgba(255,42,109,.2)}
+      .light-mode .nav-links{background:rgba(255,255,255,.98);border-top-color:rgba(95,143,63,.2)}
+      .nav-links.open{display:flex}
+      .nav-links li{margin:0}
+      .hamburger{display:block}
+      header{position:relative}
+    }
+  </style>
+
+<style id="flametech-global-theme-position">
+  /* FlameTech: keep the light/dark control at the far right of every header. */
+  header > nav, header > .container > nav {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  header .ft-theme-host {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    order: 9999 !important;
+  }
+  header .ft-theme-host .theme-toggle {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 42px !important;
+    cursor: pointer !important;
+    z-index: 1100 !important;
+  }
+  @media (max-width: 768px) {
+    header .ft-theme-host .theme-toggle {
+      width: 38px !important; height: 38px !important;
+      min-width: 38px !important; min-height: 38px !important;
+      flex-basis: 38px !important;
+    }
+  }
+</style>
+  <meta name="ft-taskbar" content="{&quot;title&quot;:&quot;MySQL&quot;,&quot;badge&quot;:&quot;MY&quot;,&quot;color&quot;:&quot;#2a6387&quot;}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="Flametech.html" class="logo"><i class="fas fa-laptop-code"></i> FlameTech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="h.html">Room</a></li>
+      <li><a href="AI.html">Cinder</a></li>
+      <li><a href="dev.html">Development</a></li>
+      <li><a href="codejourney.html">CodeJourney</a></li>
+      <li><a href="TT.html">Typing Practice</a></li>
+      <li><a href="/reference.html" class="active">Reference</a></li>
+      <li><a href="l-r.html">Login | Register</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="post-hero">
+  <div class="breadcrumb">
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+    <span>›</span>
+    <span>Database</span>
+    <span>›</span>
+    <span>MySQL</span>
+  </div>
+  <div class="post-icon">MY</div>
+  <h1>MySQL <span>cheatsheet</span></h1>
+  <div class="post-intro"><p>The SQL cheat sheet provides you with the most commonly used SQL statements for your reference.</p></div>
+  <div class="post-meta">
+    <span class="meta-tag"><i class="fas fa-folder"></i> Database</span>
+    <span class="meta-tag">RDBMS</span> <span class="meta-tag">DB</span> <span class="meta-tag">Database</span> <span class="meta-tag">tooltip</span>
+    <a href="/reference.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <aside class="toc-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+  <div class="post-content">
+    <div id="mdLayout" class="mdLayout">
+<div class="h2-wrap" id="getting-started">
+<h2 id="getting-started">Getting Started</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="connect-mysql">Connect MySQL</h3>
+<div class="section">
+<div class="codehilite"><pre><span></span><code><span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="k">user</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">p</span>
+
+<span class="n">mysql</span><span class="w"> </span><span class="o">[</span><span class="n">db_name</span><span class="o">]</span>
+
+<span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">h</span><span class="w"> </span><span class="o">&lt;</span><span class="k">host</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">P</span><span class="w"> </span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="k">user</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="o">[</span><span class="n">db_name</span><span class="o">]</span>
+
+<span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">h</span><span class="w"> </span><span class="o">&lt;</span><span class="k">host</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">u</span><span class="w"> </span><span class="o">&lt;</span><span class="k">user</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="o">[</span><span class="n">db_name</span><span class="o">]</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="commons">Commons</h3>
+<div class="section">
+<h4 id="database">Database</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE DATABASE</code> db <code>;</code></td>
+<td>Create database</td>
+</tr>
+<tr>
+<td><code>SHOW DATABASES;</code></td>
+<td>List databases</td>
+</tr>
+<tr>
+<td><code>USE</code> db<code>;</code></td>
+<td>Switch to db</td>
+</tr>
+<tr>
+<td><code>CONNECT</code> db <code>;</code></td>
+<td>Switch to db</td>
+</tr>
+<tr>
+<td><code>DROP DATABASE</code> db<code>;</code></td>
+<td>Delete db</td>
+</tr>
+</tbody>
+</table>
+<h4 id="table">Table</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOW TABLES;</code></td>
+<td>List tables for current db</td>
+</tr>
+<tr>
+<td><code>SHOW FIELDS FROM</code> t<code>;</code></td>
+<td>List fields for a table</td>
+</tr>
+<tr>
+<td><code>DESC</code> t<code>;</code></td>
+<td>Show table structure</td>
+</tr>
+<tr>
+<td><code>SHOW CREATE TABLE</code>t<code>;</code></td>
+<td>Show create table sql</td>
+</tr>
+<tr>
+<td><code>TRUNCATE TABLE</code>t<code>;</code></td>
+<td>Remove all data in a table</td>
+</tr>
+<tr>
+<td><code>DROP TABLE</code>t<code>;</code></td>
+<td>Delete table</td>
+</tr>
+</tbody>
+</table>
+<h4 id="process">Process</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show processlist;</code></td>
+<td>List processes</td>
+</tr>
+<tr>
+<td><code>kill</code> pid<code>;</code></td>
+<td>kill process</td>
+</tr>
+</tbody>
+</table>
+<h4 id="other">Other</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exit</code> or <code>\q</code></td>
+<td>Exit MySQL session</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="backups">Backups</h3>
+<div class="section">
+<p>Create a backup</p>
+<div class="codehilite"><pre><span></span><code><span class="n">mysqldump</span><span class="w"> </span><span class="o">-</span><span class="n">u</span><span class="w"> </span><span class="k">user</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="n">db_name</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="k">sql</span>
+</code></pre></div>
+
+<p>Export db without schema</p>
+<div class="codehilite"><pre><span></span><code>mysqldump -u user -p db_name --no-data=true --add-drop-table=false &gt; db.sql
+</code></pre></div>
+
+<p>Restore a backup</p>
+<div class="codehilite"><pre><span></span><code>mysql -u user -p db_name &lt; db.sql
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="mysql-examples">
+<h2 id="mysql-examples">MySQL Examples</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="managing-tables">Managing tables</h3>
+<div class="section">
+<p>Create a new table with three columns</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">(</span>
+<span class="w">     </span><span class="n">id</span><span class="w">    </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">     </span><span class="n">name</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">     </span><span class="n">price</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">     </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Delete the table from the database</p>
+<div class="codehilite"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">;</span>
+</code></pre></div>
+
+<p>Add a new column to the table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">column</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Drop column c from the table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="p">;</span>
+</code></pre></div>
+
+<p>Add a constraint</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">constraint</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Drop a constraint</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">constraint</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Rename a table from t1 to t2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">t2</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Rename column c1 to c2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="p">;</span>
+</code></pre></div>
+
+<p>Remove all data in a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">TRUNCATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="querying-data-from-a-table">Querying data from a table</h3>
+<div class="section">
+<p>Query data in columns c1, c2 from a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+</code></pre></div>
+
+<p>Query all rows and columns from a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+</code></pre></div>
+
+<p>Query data and filter rows with a condition</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Query distinct rows from a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Sort the result set in ascending or descending order</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="k">ASC</span><span class="w"> </span><span class="p">[</span><span class="k">DESC</span><span class="p">]</span>
+</code></pre></div>
+
+<p>Skip offset of rows and return the next n rows</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c1</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">OFFSET</span><span class="w"> </span><span class="k">offset</span>
+</code></pre></div>
+
+<p>Group rows using an aggregate function</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="k">aggregate</span><span class="p">(</span><span class="n">c2</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c1</span>
+</code></pre></div>
+
+<p>Filter groups using HAVING clause</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="k">aggregate</span><span class="p">(</span><span class="n">c2</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c1</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="querying-from-multiple-tables">Querying from multiple tables</h3>
+<div class="section">
+<p>Inner join t1 and t2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Left join t1 and t1</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Right join t1 and t2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">RIGHT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Perform full outer join</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">FULL</span><span class="w"> </span><span class="k">OUTER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Produce a Cartesian product of rows in tables</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t2</span>
+</code></pre></div>
+
+<p>Another way to perform cross join</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="n">t2</span>
+</code></pre></div>
+
+<p>Join t1 to itself using INNER JOIN clause</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="n">A</span>
+<span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">condition</span>
+</code></pre></div>
+
+<p>Using SQL Operators Combine rows from two queries</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">UNION</span><span class="w"> </span><span class="p">[</span><span class="k">ALL</span><span class="p">]</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t2</span>
+</code></pre></div>
+
+<p>Return the intersection of two queries</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t2</span>
+</code></pre></div>
+
+<p>Subtract a result set from another result set</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="n">MINUS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t2</span>
+</code></pre></div>
+
+<p>Query rows using pattern matching %, _</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="p">[</span><span class="k">NOT</span><span class="p">]</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="n">pattern</span>
+</code></pre></div>
+
+<p>Query rows in a list</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="p">[</span><span class="k">NOT</span><span class="p">]</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="n">value_list</span>
+</code></pre></div>
+
+<p>Query rows between two values</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w">  </span><span class="n">c1</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">high</span>
+</code></pre></div>
+
+<p>Check if values in a table is NULL or not</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w">  </span><span class="n">c1</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="p">[</span><span class="k">NOT</span><span class="p">]</span><span class="w"> </span><span class="k">NULL</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="using-sql-constraints">Using SQL constraints</h3>
+<div class="section">
+<p>Set c1 and c2 as a primary key</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="p">(</span>
+<span class="w">    </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w"> </span><span class="n">c3</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Set c2 column as a foreign key</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="p">(</span>
+<span class="w">    </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">c2</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">c2</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">t2</span><span class="p">(</span><span class="n">c2</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Make the values in c1 and c2 unique</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="p">(</span>
+<span class="w">    </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="k">UNIQUE</span><span class="p">(</span><span class="n">c2</span><span class="p">,</span><span class="n">c3</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Ensure c1 &gt; 0 and values in c1 &gt;= c2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="p">(</span>
+<span class="w">  </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="k">CHECK</span><span class="p">(</span><span class="n">c1</span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">c2</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Set values in c2 column not NULL</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="p">(</span>
+<span class="w">     </span><span class="n">c1</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">     </span><span class="n">c2</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="modifying-data">Modifying Data</h3>
+<div class="section">
+<p>Insert one row into a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">column_list</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="p">(</span><span class="n">value_list</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Insert multiple rows into a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">column_list</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">value_list</span><span class="p">),</span>
+<span class="w">       </span><span class="p">(</span><span class="n">value_list</span><span class="p">),</span><span class="w"> </span><span class="err">…</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Insert rows from t2 into t1</p>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="p">(</span><span class="n">column_list</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">column_list</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t2</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Update new value in the column c1 for all rows</p>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">t</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">new_value</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Update values in the column c1, c2 that match the condition</p>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">t</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">new_value</span><span class="p">,</span>
+<span class="w">        </span><span class="n">c2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">new_value</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">condition</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Delete all data in a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Delete subset of rows in a table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">condition</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="managing-views">Managing Views</h3>
+<div class="section">
+<p>Create a new view that consists of c1 and c2</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Create a new view with check option</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">v</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="k">WITH</span><span class="w"> </span><span class="p">[</span><span class="k">CASCADED</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">LOCAL</span><span class="p">]</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="k">OPTION</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Create a recursive view</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">RECURSIVE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">v</span>
+<span class="k">AS</span>
+<span class="k">select</span><span class="o">-</span><span class="k">statement</span><span class="w"> </span><span class="c1">-- anchor part</span>
+<span class="k">UNION</span><span class="w"> </span><span class="p">[</span><span class="k">ALL</span><span class="p">]</span>
+<span class="k">select</span><span class="o">-</span><span class="k">statement</span><span class="p">;</span><span class="w"> </span><span class="c1">-- recursive part</span>
+</code></pre></div>
+
+<p>Create a temporary view</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TEMPORARY</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">v</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Delete a view</p>
+<div class="codehilite"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">view_name</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+<div class="h3-wrap">
+<h3 id="managing-triggers">Managing triggers</h3>
+<div class="section">
+<p>Create or modify a trigger</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">MODIFY</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">trigger_name</span>
+<span class="k">WHEN</span><span class="w"> </span><span class="n">EVENT</span>
+<span class="k">ON</span><span class="w"> </span><span class="k">table_name</span><span class="w"> </span><span class="n">TRIGGER_TYPE</span>
+<span class="k">EXECUTE</span><span class="w"> </span><span class="n">stored_procedure</span><span class="p">;</span>
+</code></pre></div>
+
+<h4 id="when">WHEN</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BEFORE</code></td>
+<td>invoke before the event occurs</td>
+</tr>
+<tr>
+<td><code>AFTER</code></td>
+<td>invoke after the event occurs</td>
+</tr>
+</tbody>
+</table>
+<h4 id="event">EVENT</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSERT</code></td>
+<td>invoke for INSERT</td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td>invoke for UPDATE</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>invoke for DELETE</td>
+</tr>
+</tbody>
+</table>
+<h4 id="trigger_type">TRIGGER_TYPE</h4>
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FOR EACH ROW</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>FOR EACH STATEMENT</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="managing-indexes">Managing indexes</h3>
+<div class="section">
+<p>Create an index on c1 and c2 of the t table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_name</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Create a unique index on c3, c4 of the t table</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_name</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">c3</span><span class="p">,</span><span class="n">c4</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Drop an index</p>
+<div class="codehilite"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_name</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+
+</div></div>
+</div></div>
+<div class="h2-wrap" id="mysql-data-types">
+<h2 id="mysql-data-types">MySQL Data Types</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="strings">Strings</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHAR</code></td>
+<td>String (0 - 255)</td>
+</tr>
+<tr>
+<td><code>VARCHAR</code></td>
+<td>String (0 - 255)</td>
+</tr>
+<tr>
+<td><code>TINYTEXT</code></td>
+<td>String (0 - 255)</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>String (0 - 65535)</td>
+</tr>
+<tr>
+<td><code>BLOB</code></td>
+<td>String (0 - 65535)</td>
+</tr>
+<tr>
+<td><code>MEDIUMTEXT</code></td>
+<td>String (0 - 16777215)</td>
+</tr>
+<tr>
+<td><code>MEDIUMBLOB</code></td>
+<td>String (0 - 16777215)</td>
+</tr>
+<tr>
+<td><code>LONGTEXT</code></td>
+<td>String (0 - 429496­7295)</td>
+</tr>
+<tr>
+<td><code>LONGBLOB</code></td>
+<td>String (0 - 429496­7295)</td>
+</tr>
+<tr>
+<td><code>ENUM</code></td>
+<td>One of preset options</td>
+</tr>
+<tr>
+<td><code>SET</code></td>
+<td>Selection of preset options</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="date-time">Date &amp; time</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>Data Type</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATE</code></td>
+<td>yyyy-MM-dd</td>
+</tr>
+<tr>
+<td><code>TIME</code></td>
+<td>hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>DATETIME</code></td>
+<td>yyyy-MM-dd hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>TIMESTAMP</code></td>
+<td>yyyy-MM-dd hh:mm:ss</td>
+</tr>
+<tr>
+<td><code>YEAR</code></td>
+<td>yyyy</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="h3-wrap">
+<h3 id="numeric">Numeric</h3>
+<div class="section">
+<table>
+<thead>
+<tr>
+<th>-</th>
+<th>-</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TINYINT x</code></td>
+<td>Integer (-128 to 127)</td>
+</tr>
+<tr>
+<td><code>SMALLINT x</code></td>
+<td>Integer (-32768 to 32767)</td>
+</tr>
+<tr>
+<td><code>MEDIUMINT x</code></td>
+<td>Integer (-8388608 to 8388607)</td>
+</tr>
+<tr>
+<td><code>INT x</code></td>
+<td>Integer (-2147­483648 to 214748­3647)</td>
+</tr>
+<tr>
+<td><code>BIGINT x</code></td>
+<td>Integer (-9223­372­036­854­775808 to 922337­203­685­477­5807)</td>
+</tr>
+<tr>
+<td><code>FLOAT</code></td>
+<td>Decimal (precise to 23 digits)</td>
+</tr>
+<tr>
+<td><code>DOUBLE</code></td>
+<td>Decimal (24 to 53 digits)</td>
+</tr>
+<tr>
+<td><code>DECIMAL</code></td>
+<td>"­DOU­BLE­" stored as string</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="mysql-functions-operators">
+<h2 id="mysql-functions-operators">MySQL Functions &amp; Operators</h2>
+<div class="h3-wrap-list">
+<div class="h3-wrap">
+<h3 id="strings_1">Strings</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_ascii">ASCII()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_bin">BIN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_bit-length">BIT_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_char">CHAR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_character-length">CHARACTER_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_char-length">CHAR_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_concat">CONCAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_concat-ws">CONCAT_WS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_elt">ELT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_export-set">EXPORT_SET()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_field">FIELD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_find-in-set">FIND_IN_SET()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_format">FORMAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_from-base64">FROM_BASE64()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_hex">HEX()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_insert">INSERT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_instr">INSTR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_lcase">LCASE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_left">LEFT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_length">LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-comparison-functions.html#operator_like">LIKE</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_load-file">LOAD_FILE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_locate">LOCATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_lower">LOWER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_lpad">LPAD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_ltrim">LTRIM()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_make-set">MAKE_SET()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/fulltext-search.html#function_match">MATCH</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_mid">MID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-comparison-functions.html#operator_not-like">NOT LIKE</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#operator_not-regexp">NOT REGEXP</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_oct">OCT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_octet-length">OCTET_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_ord">ORD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_position">POSITION()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_quote">QUOTE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#operator_regexp">REGEXP</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#function_regexp-instr">REGEXP_INSTR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#function_regexp-like">REGEXP_LIKE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#function_regexp-replace">REGEXP_REPLACE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#function_regexp-substr">REGEXP_SUBSTR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_repeat">REPEAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_replace">REPLACE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_reverse">REVERSE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_right">RIGHT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/regexp.html#operator_regexp">RLIKE</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_rpad">RPAD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_rtrim">RTRIM()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_soundex">SOUNDEX()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#operator_sounds-like">SOUNDS LIKE</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_space">SPACE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-comparison-functions.html#function_strcmp">STRCMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_substr">SUBSTR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_substring">SUBSTRING()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_substring-index">SUBSTRING_INDEX()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_to-base64">TO_BASE64()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_trim">TRIM()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_ucase">UCASE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_unhex">UNHEX()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_upper">UPPER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_weight-string">WEIGHT_STRING()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="date-and-time">Date and Time</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_adddate">ADDDATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_addtime">ADDTIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_convert-tz">CONVERT_TZ()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_curdate">CURDATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_current-date">CURRENT_DATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_current-time">CURRENT_TIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_current-timestamp">CURRENT_TIMESTAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_curtime">CURTIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_date">DATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_date-add">DATE_ADD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_date-format">DATE_FORMAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_date-sub">DATE_SUB()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_datediff">DATEDIFF()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_day">DAY()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_dayname">DAYNAME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_dayofmonth">DAYOFMONTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_dayofweek">DAYOFWEEK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_dayofyear">DAYOFYEAR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_extract">EXTRACT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_from-days">FROM_DAYS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_from-unixtime">FROM_UNIXTIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_get-format">GET_FORMAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_hour">HOUR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_last-day">LAST_DAY</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_localtime">LOCALTIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_localtimestamp">LOCALTIMESTAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_makedate">MAKEDATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_maketime">MAKETIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_microsecond">MICROSECOND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_minute">MINUTE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_month">MONTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_monthname">MONTHNAME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_now">NOW()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_period-add">PERIOD_ADD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_period-diff">PERIOD_DIFF()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_quarter">QUARTER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_sec-to-time">SEC_TO_TIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_second">SECOND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_str-to-date">STR_TO_DATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_subdate">SUBDATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_subtime">SUBTIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_sysdate">SYSDATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_time">TIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_time-format">TIME_FORMAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_time-to-sec">TIME_TO_SEC()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_timediff">TIMEDIFF()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_timestamp">TIMESTAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_timestampadd">TIMESTAMPADD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_timestampdiff">TIMESTAMPDIFF()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_to-days">TO_DAYS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_to-seconds">TO_SECONDS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_unix-timestamp">UNIX_TIMESTAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_utc-date">UTC_DATE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_utc-time">UTC_TIME()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_utc-timestamp">UTC_TIMESTAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_week">WEEK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_weekday">WEEKDAY()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_weekofyear">WEEKOFYEAR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_year">YEAR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_yearweek">YEARWEEK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_get-format">GET_FORMAT()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="numeric_1">Numeric</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_mod">%, MOD</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_times">*</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_plus">+</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_minus">-</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_unary-minus">-</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_divide">/</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_abs">ABS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_acos">ACOS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_asin">ASIN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_atan">ATAN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_atan2">ATAN2(), ATAN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_ceil">CEIL()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_ceiling">CEILING()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_conv">CONV()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_cos">COS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_cot">COT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_crc32">CRC32()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_degrees">DEGREES()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html#operator_div">DIV</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_exp">EXP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_floor">FLOOR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_ln">LN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_log">LOG()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_log10">LOG10()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_log2">LOG2()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_mod">MOD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_pi">PI()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_pow">POW()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_power">POWER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_radians">RADIANS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_rand">RAND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_round">ROUND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_sign">SIGN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_sin">SIN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_sqrt">SQRT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_tan">TAN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/mathematical-functions.html#function_truncate">TRUNCATE()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="aggregate">Aggregate</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_avg">AVG()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_bit-and">BIT_AND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_bit-or">BIT_OR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_bit-xor">BIT_XOR()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_count">COUNT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_count-distinct">COUNT(DISTINCT)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat">GROUP_CONCAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_json-arrayagg">JSON_ARRAYAGG()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_json-objectagg">JSON_OBJECTAGG()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_max">MAX()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_min">MIN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_std">STD()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_stddev">STDDEV()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_stddev-pop">STDDEV_POP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_stddev-samp">STDDEV_SAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_sum">SUM()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_var-pop">VAR_POP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_var-samp">VAR_SAMP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_variance">VARIANCE()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="json">JSON</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#operator_json-column-path">-&gt;</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#operator_json-inline-path">-&gt;&gt;</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-creation-functions.html#function_json-array">JSON_ARRAY()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-array-append">JSON_ARRAY_APPEND()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-array-insert">JSON_ARRAY_INSERT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-contains">JSON_CONTAINS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-contains-path">JSON_CONTAINS_PATH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-attribute-functions.html#function_json-depth">JSON_DEPTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-extract">JSON_EXTRACT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-insert">JSON_INSERT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-keys">JSON_KEYS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-attribute-functions.html#function_json-length">JSON_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-merge">JSON_MERGE() (deprecated)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-merge-patch">JSON_MERGE_PATCH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-merge-preserve">JSON_MERGE_PRESERVE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-creation-functions.html#function_json-object">JSON_OBJECT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-overlaps">JSON_OVERLAPS() (introduced 8.0.17)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-utility-functions.html#function_json-pretty">JSON_PRETTY()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-creation-functions.html#function_json-quote">JSON_QUOTE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-remove">JSON_REMOVE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-replace">JSON_REPLACE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-validation-functions.html#function_json-schema-valid">JSON_SCHEMA_VALID() (introduced 8.0.17)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-validation-functions.html#function_json-schema-validation-report">JSON_SCHEMA_VALIDATION_REPORT() (introduced 8.0.17)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-search">JSON_SEARCH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-set">JSON_SET()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-utility-functions.html#function_json-storage-free">JSON_STORAGE_FREE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-utility-functions.html#function_json-storage-size">JSON_STORAGE_SIZE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-table-functions.html#function_json-table">JSON_TABLE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-attribute-functions.html#function_json-type">JSON_TYPE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-modification-functions.html#function_json-unquote">JSON_UNQUOTE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-attribute-functions.html#function_json-valid">JSON_VALID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#function_json-value">JSON_VALUE() (introduced 8.0.21)</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/json-search-functions.html#operator_member-of">MEMBER OF() (introduced 8.0.17)</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="cast">Cast</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/cast-functions.html#operator_binary">BINARY</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/cast-functions.html#function_cast">CAST()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/cast-functions.html#function_convert">CONVERT()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="flow-control">Flow Control</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html#operator_case">CASE</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html#function_if">IF()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html#function_ifnull">IFNULL()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/flow-control-functions.html#function_nullif">NULLIF()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="information">Information</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_benchmark">BENCHMARK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_charset">CHARSET()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_coercibility">COERCIBILITY()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_collation">COLLATION()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_connection-id">CONNECTION_ID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_current-role">CURRENT_ROLE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_current-user">CURRENT_USER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_database">DATABASE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_found-rows">FOUND_ROWS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_icu-version">ICU_VERSION()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_last-insert-id">LAST_INSERT_ID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_roles-graphml">ROLES_GRAPHML()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_row-count">ROW_COUNT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_schema">SCHEMA()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_session-user">SESSION_USER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_system-user">SYSTEM_USER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_user">USER()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/information-functions.html#function_version">VERSION()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="encryption-and-compression">Encryption and Compression</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_aes-decrypt">AES_DECRYPT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_aes-encrypt">AES_ENCRYPT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_compress">COMPRESS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_md5">MD5()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_random-bytes">RANDOM_BYTES()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_sha1">SHA1(), SHA()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_sha2">SHA2()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_statement-digest">STATEMENT_DIGEST()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_statement-digest-text">STATEMENT_DIGEST_TEXT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_uncompress">UNCOMPRESS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_uncompressed-length">UNCOMPRESSED_LENGTH()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/encryption-functions.html#function_validate-password-strength">VALIDATE_PASSWORD_STRENGTH()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="locking">Locking</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html#function_get-lock">GET_LOCK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html#function_is-free-lock">IS_FREE_LOCK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html#function_is-used-lock">IS_USED_LOCK()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html#function_release-all-locks">RELEASE_ALL_LOCKS()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/locking-functions.html#function_release-lock">RELEASE_LOCK()</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="bit">Bit</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_bitwise-and">&amp;</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_right-shift">&gt;&gt;</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_left-shift">&lt;&lt;</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_bitwise-xor">^</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#function_bit-count">BIT_COUNT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_bitwise-or">|</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/bit-functions.html#operator_bitwise-invert">~</a></li>
+</ul>
+</div></div>
+<div class="h3-wrap">
+<h3 id="miscellaneous">Miscellaneous</h3>
+<div class="section">
+<!-- prettier-ignore -->
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_any-value">ANY_VALUE()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_bin-to-uuid">BIN_TO_UUID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_default">DEFAULT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_grouping">GROUPING()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_inet-aton">INET_ATON()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_inet-ntoa">INET_NTOA()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_inet6-aton">INET6_ATON()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_inet6-ntoa">INET6_NTOA()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_is-ipv4">IS_IPV4()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_is-ipv4-compat">IS_IPV4_COMPAT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_is-ipv4-mapped">IS_IPV4_MAPPED()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_is-ipv6">IS_IPV6()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_is-uuid">IS_UUID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_master-pos-wait">MASTER_POS_WAIT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_name-const">NAME_CONST()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_sleep">SLEEP()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_uuid">UUID()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_uuid-short">UUID_SHORT()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_uuid-to-bin">UUID_TO_BIN()</a></li>
+<li><a href="https://dev.mysql.com/doc/refman/8.0/en/miscellaneous-functions.html#function_values">VALUES()</a></li>
+</ul>
+</div></div>
+</div></div>
+<div class="h2-wrap" id="also-see">
+<h2 id="also-see">Also see</h2>
+<div class="h3-wrap-list">
+<ul>
+<li><a href="regex.html#regex-in-mysql">Regex in MySQL</a> <em>(cheatsheets.zip)</em></li>
+</ul>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="h.html"><i class="fas fa-house"></i> Room</a>
+    <a href="AI.html"><i class="fas fa-robot"></i> Cinder</a>
+    <a href="dev.html"><i class="fas fa-code"></i> Dev</a>
+    <a href="/reference.html"><i class="fas fa-book-open"></i> Reference</a>
+  </div>
+  <div class="footer-copy">FlameTech · Cheat sheet data from <a href="https://cheatsheets.zip" target="_blank" style="color:inherit">cheatsheets.zip</a> (MIT)</div>
+</footer>
+
+<script>
+// ─── Theme Toggle ───
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+ 
+    const savedTheme = localStorage.getItem('flametech-theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    
+    // Toggle theme on button click
+    themeToggle.addEventListener('click', function() {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('flametech-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            localStorage.setItem('flametech-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        });
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open');});
+
+// ── HIGHLIGHT.JS ──
+document.querySelectorAll('pre code').forEach(el=>{
+  hljs.highlightElement(el);
+  // wrap for copy button
+  const pre=el.parentElement;
+  const wrap=document.createElement('div');
+  wrap.className='code-block-wrap';
+  pre.parentNode.insertBefore(wrap,pre);
+  wrap.appendChild(pre);
+  const btn=document.createElement('button');
+  btn.className='copy-btn';btn.textContent='Copy';
+  btn.onclick=()=>{navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='Copied!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},1800);});};
+  wrap.appendChild(btn);
+});
+
+// ── TOC ──
+(function(){
+  const h2s=document.querySelectorAll('.h2-wrap > h2');
+  const toc=document.getElementById('tocList');
+  if(!h2s.length)return;
+  h2s.forEach(h=>{
+    const li=document.createElement('li');
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});});
+    li.appendChild(a);toc.appendChild(li);
+  });
+  const links=toc.querySelectorAll('a');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=[...links].find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -85% 0px'});
+  h2s.forEach(h=>obs.observe(h));
+})();
+</script>
+
+<script id="flametech-global-theme-position-script">
+(function(){
+  function placeFlameTechThemeToggle(){
+    var toggle=document.querySelector('button.theme-toggle#themeToggle, button.theme-toggle');
+    if(!toggle) return;
+    var header=toggle.closest('header')||document.querySelector('header');
+    if(!header) return;
+    var nav=header.querySelector('nav');
+    if(!nav) return;
+    var host=header.querySelector('.ft-theme-host');
+    if(!host){ host=document.createElement('div'); host.className='ft-theme-host'; host.setAttribute('aria-label','Theme controls'); }
+    if(toggle.parentElement!==host) host.appendChild(toggle);
+    if(host.parentElement!==nav) nav.appendChild(host);
+    toggle.classList.add('ft-global-theme-toggle');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',placeFlameTechThemeToggle,{once:true});
+  else placeFlameTechThemeToggle();
+})();
+</script>
+<script src="/ft-taskbar-add.js" defer></script>
+</body>
+</html>

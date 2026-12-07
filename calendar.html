@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="flametech-scrollbar.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>FlameTech | Calendar</title>
+  <link rel="icon" href="ft.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+  <style>
+    :root,
+    body {
+      --bg: #161a33;
+      --card: #1f2447;
+      --card2: #262c56;
+      --ink: #eef0ff;
+      --muted: #a3aad2;
+      --line: rgba(160, 170, 255, .14);
+      --track: rgba(160, 170, 255, .14);
+      --p: #8a79ff;
+      --p2: #b2a6ff;
+      --pd: #6a58f0;
+      --pt: rgba(138, 121, 255, .2);
+      --ptx: #cfc8ff;
+      --g: #52d19c;
+      --gt: rgba(82, 209, 156, .16);
+      --a: #f5bd4f;
+      --at: rgba(245, 189, 79, .16);
+      --r: #f77b9a;
+      --rt: rgba(247, 123, 154, .16);
+      --sh: rgba(5, 8, 30, .5);
+      --hi: rgba(255, 255, 255, .06)
+    }
+
+    body.light-mode {
+      --bg: #eef0fb;
+      --card: #fff;
+      --card2: #f6f7ff;
+      --ink: #232a4a;
+      --muted: #7a82a6;
+      --line: rgba(122, 104, 240, .14);
+      --track: #e7e9f8;
+      --p: #7a68f0;
+      --p2: #a79bff;
+      --pd: #5b49d6;
+      --pt: #ece9ff;
+      --ptx: #5b49d6;
+      --g: #3dbb85;
+      --gt: #e3f6ec;
+      --a: #eba52b;
+      --at: #fff2d6;
+      --r: #ee6a8b;
+      --rt: #ffe6ed;
+      --sh: rgba(104, 112, 176, .24);
+      --hi: #fff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 22px;
+      font-family: Nunito, 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg)
+    }
+
+    button,
+    select,
+    input {
+      font-family: inherit
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: auto
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      background: linear-gradient(145deg, var(--p2), var(--pd));
+      box-shadow: 0 12px 22px -8px var(--p), inset 0 2px 0 rgba(255, 255, 255, .35)
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .85rem
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .back {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem
+    }
+
+    .back:hover {
+      color: var(--ink)
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 18px 38px -14px var(--sh), inset 0 2px 0 var(--hi)
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 18px;
+      align-items: start
+    }
+
+    .cal {
+      padding: 18px
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      min-width: 150px
+    }
+
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .btn,
+    .select {
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      padding: 0 15px;
+      font-weight: 700;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s
+    }
+
+    .btn:hover,
+    .select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px -8px var(--sh)
+    }
+
+    .btn:focus-visible,
+    .select:focus-visible,
+    .day:focus-visible,
+    .month-card:focus-visible {
+      outline: 3px solid var(--p);
+      outline-offset: 2px
+    }
+
+    .btn.primary {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(135deg, var(--p2), var(--pd));
+      box-shadow: 0 12px 22px -10px var(--p)
+    }
+
+    .icon {
+      width: 40px;
+      padding: 0
+    }
+
+    .seg {
+      display: flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--track)
+    }
+
+    .seg .btn {
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--muted)
+    }
+
+    .seg .btn.active {
+      background: var(--card);
+      color: var(--ptx);
+      box-shadow: 0 6px 12px -6px var(--sh)
+    }
+
+    .wk,
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px
+    }
+
+    .wk span {
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      padding: 4px 0 8px
+    }
+
+    .day {
+      min-height: 84px;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      background: var(--card2);
+      color: var(--ink);
+      padding: 9px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform .15s, background .15s, box-shadow .15s
+    }
+
+    .day:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px -10px var(--sh)
+    }
+
+    .day.off {
+      opacity: .38
+    }
+
+    .day b {
+      font-size: .88rem;
+      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%
+    }
+
+    .day.today b {
+      color: #fff;
+      background: linear-gradient(145deg, var(--p2), var(--pd));
+      box-shadow: 0 8px 14px -6px var(--p)
+    }
+
+    .day.sel {
+      background: var(--pt);
+      border-color: var(--p)
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%
+    }
+
+    .dots em {
+      font-size: .65rem;
+      font-style: normal;
+      color: var(--muted);
+      font-weight: 800
+    }
+
+    .c0 {
+      background: var(--p)
+    }
+
+    .c1 {
+      background: var(--g)
+    }
+
+    .c2 {
+      background: var(--a)
+    }
+
+    .c3 {
+      background: var(--r)
+    }
+
+    .chip {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--ptx);
+      background: var(--pt);
+      border-radius: 8px;
+      padding: 2px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px
+    }
+
+    .month-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card2);
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      transition: transform .15s
+    }
+
+    .month-card:hover {
+      transform: translateY(-3px)
+    }
+
+    .month-card.current {
+      border-color: var(--p);
+      background: var(--pt)
+    }
+
+    .month-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 10px
+    }
+
+    .month-head small {
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    .mini {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 700
+    }
+
+    .mini span {
+      text-align: center;
+      padding: 3px 0;
+      border-radius: 7px
+    }
+
+    .mini .tdy {
+      background: var(--pd);
+      color: #fff
+    }
+
+    .side {
+      display: grid;
+      gap: 18px
+    }
+
+    .panel {
+      padding: 18px
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800
+    }
+
+    .panel .hint {
+      margin: 2px 0 12px;
+      color: var(--muted);
+      font-size: .82rem
+    }
+
+    .evs {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 8px
+    }
+
+    .ev {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: .88rem;
+      border-left: 4px solid var(--p);
+      background: var(--pt)
+    }
+
+    .ev.c1 {
+      background: var(--gt);
+      border-color: var(--g)
+    }
+
+    .ev.c2 {
+      background: var(--at);
+      border-color: var(--a)
+    }
+
+    .ev.c3 {
+      background: var(--rt);
+      border-color: var(--r)
+    }
+
+    .ev button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%
+    }
+
+    .ev button:hover {
+      background: var(--card);
+      color: var(--r)
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: .85rem;
+      padding: 6px 2px
+    }
+
+    .panel .btn.primary {
+      width: 100%
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px
+    }
+
+    .stat {
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .stat span {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted)
+    }
+
+    .s0 {
+      background: var(--pt)
+    }
+
+    .s1 {
+      background: var(--gt)
+    }
+
+    .s2 {
+      background: var(--at)
+    }
+
+    .up {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px
+    }
+
+    .up li {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .date {
+      flex: none;
+      width: 46px;
+      padding: 6px 0;
+      border-radius: 14px;
+      text-align: center;
+      background: var(--pt);
+      color: var(--ptx);
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .date small {
+      display: block;
+      font-size: .62rem;
+      font-weight: 700
+    }
+
+    .up b {
+      display: block;
+      font-size: .88rem
+    }
+
+    .up span {
+      font-size: .76rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .foot {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 36, 70, .5);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10
+    }
+
+    .modal-backdrop.open {
+      display: flex
+    }
+
+    .modal {
+      width: min(430px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 30px 70px -20px var(--sh)
+    }
+
+    .modal h3 {
+      margin: 0 0 14px;
+      font-size: 1.1rem
+    }
+
+    .modal input {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      padding: 0 14px;
+      margin-bottom: 14px;
+      font-size: .95rem
+    }
+
+    .modal input:focus-visible {
+      outline: 3px solid var(--p);
+      outline-offset: 1px
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px
+    }
+
+    @media(max-width:860px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .stats {
+        grid-column: 1/-1
+      }
+    }
+
+    @media(max-width:620px) {
+      body {
+        padding: 12px
+      }
+
+      .day {
+        min-height: 56px;
+        padding: 6px
+      }
+
+      .chip {
+        display: none
+      }
+
+      .year-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .side {
+        grid-template-columns: 1fr
+      }
+
+      .title {
+        font-size: 1.15rem;
+        min-width: 0
+      }
+
+      .wk,
+      .grid {
+        gap: 5px
+      }
+    }
+
+    @media(max-width:420px) {
+      .year-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand"><span class="logo"><i class="fa-solid fa-calendar-days"></i></span>
+        <div>
+          <h1>Calendar</h1>
+          <p class="sub" id="subtitle">Plan your study time</p>
+        </div>
+      </div>
+      <div class="top-actions"><a class="back" href="h.html">&larr; Room</a><button class="btn icon theme-toggle"
+          id="themeToggle" aria-label="Toggle theme"></button></div>
+    </header>
+    <main class="layout">
+      <section class="card cal">
+        <div class="toolbar">
+          <div class="nav"><button class="btn icon" id="prev" aria-label="Previous"><i
+                class="fa-solid fa-chevron-left"></i></button>
+            <div class="title" id="title">Calendar</div><button class="btn icon" id="next" aria-label="Next"><i
+                class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="ctrl"><button class="btn" id="today">Today</button><select class="select" id="monthSelect"
+              aria-label="Month"></select><select class="select" id="yearSelect" aria-label="Year"></select>
+            <div class="seg"><button class="btn active" id="monthView">Month</button><button class="btn"
+                id="yearView">Year</button></div>
+          </div>
+        </div>
+        <div id="content"></div>
+        <div class="foot">Events are saved in this browser</div>
+      </section>
+      <aside class="side">
+        <section class="card panel">
+          <h2 id="dayTitle">Pick a day</h2>
+          <p class="hint" id="daySub"></p>
+          <ul class="evs" id="dayEvents"></ul><button class="btn primary" id="addBtn"><i class="fa-solid fa-plus"></i>
+            Add event</button>
+        </section>
+        <section class="card stats">
+          <div class="stat s0"><strong id="stMonth">0</strong><span>This month</span></div>
+          <div class="stat s1"><strong id="stWeek">0</strong><span>Next 7 days</span></div>
+          <div class="stat s2"><strong id="stBusy">0</strong><span>Busy days</span></div>
+        </section>
+        <section class="card panel">
+          <h2>Upcoming</h2>
+          <ul class="up" id="upcoming"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Add event</h3><input id="eventInput" placeholder="e.g. Study JavaScript" maxlength="80">
+      <div class="modal-actions"><button class="btn" id="cancel">Cancel</button><button class="btn primary"
+          id="save">Save event</button></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const tb = $('themeToggle');
+      if ((localStorage.getItem('flametech-theme') || 'light') === 'light') document.body.classList.add('light-mode');
+      const syncTheme = () => { const l = document.body.classList.contains('light-mode'); tb.innerHTML = l ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>'; localStorage.setItem('flametech-theme', l ? 'light' : 'dark') };
+      syncTheme(); tb.onclick = () => { document.body.classList.toggle('light-mode'); syncTheme() };
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      /* Key format is unchanged on purpose: other FlameTech pages read it. */
+      const key = d => d.toISOString().slice(0, 10);
+      const fromKey = k => { const [y, m, d] = k.split('-').map(Number); if (!y || !m || !d) return null; for (const o of [0, 1, -1]) { const c = new Date(y, m - 1, d + o); if (key(c) === k) return c } return null };
+      const tk = key(today);
+      let events = {}; try { events = JSON.parse(localStorage.getItem('flametech-calendar-events') || '{}') || {} } catch (e) { }
+      const label = e => typeof e === 'string' ? e : (e && (e.title || e.text)) || 'Event';
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const save = () => localStorage.setItem('flametech-calendar-events', JSON.stringify(events));
+      let cursor = new Date(now.getFullYear(), now.getMonth(), 1), mode = 'month', selected = today;
+      for (let i = 0; i < 12; i++)$('monthSelect').insertAdjacentHTML('beforeend', `<option value="${i}">${months[i]}</option>`);
+      for (let y = now.getFullYear() - 10; y <= now.getFullYear() + 20; y++)$('yearSelect').insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`);
+      const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+      const countOn = d => (events[key(d)] || []).length;
+
+      function month() {
+        const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1), start = new Date(first); start.setDate(1 - first.getDay());
+        let h = '<div class="wk">' + wd.map(x => `<span>${x}</span>`).join('') + '</div><div class="grid">';
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(start); d.setDate(start.getDate() + i);
+          const k = key(d), ev = events[k] || [];
+          h += `<button class="day${d.getMonth() !== cursor.getMonth() ? ' off' : ''}${k === tk ? ' today' : ''}${k === key(selected) ? ' sel' : ''}" data-t="${d.getTime()}" aria-label="${months[d.getMonth()]} ${d.getDate()}, ${ev.length} events"><b>${d.getDate()}</b>${ev.length ? `<span class="dots">${ev.slice(0, 3).map((_, j) => `<i class="c${j}"></i>`).join('')}${ev.length > 3 ? `<em>+${ev.length - 3}</em>` : ''}</span><span class="chip">${esc(label(ev[0]))}</span>` : ''}</button>`;
+        }
+        $('content').innerHTML = h + '</div>';
+        $('content').querySelectorAll('.day').forEach(b => b.onclick = () => { selected = new Date(+b.dataset.t); render() });
+      }
+      function year() {
+        let h = '<div class="year-grid">';
+        for (let m = 0; m < 12; m++) {
+          const first = new Date(cursor.getFullYear(), m, 1), start = new Date(first); start.setDate(1 - first.getDay());
+          let cells = '', count = 0;
+          for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells += `<span class="${key(d) === tk && d.getMonth() === m ? 'tdy' : ''}">${d.getMonth() === m ? d.getDate() : ''}</span>` }
+          for (let d = 1; d <= dim(cursor.getFullYear(), m); d++)count += countOn(new Date(cursor.getFullYear(), m, d));
+          h += `<button class="month-card${m === now.getMonth() && cursor.getFullYear() === now.getFullYear() ? ' current' : ''}" data-m="${m}"><div class="month-head"><span>${months[m]}</span><small>${count} events</small></div><div class="mini">${wd.map(w => `<span>${w[0]}</span>`).join('')}${cells}</div></button>`;
+        }
+        $('content').innerHTML = h + '</div>';
+        $('content').querySelectorAll('.month-card').forEach(c => c.onclick = () => { cursor = new Date(cursor.getFullYear(), +c.dataset.m, 1); setMode('month'); render() });
+      }
+      function panel() {
+        const k = key(selected), ev = events[k] || [];
+        $('dayTitle').textContent = `${wd[selected.getDay()]}, ${months[selected.getMonth()]} ${selected.getDate()}`;
+        $('daySub').textContent = k === tk ? 'Today' : String(selected.getFullYear());
+        $('dayEvents').innerHTML = ev.length ? ev.map((e, i) => `<li class="ev c${i % 4}"><span>${esc(label(e))}</span><button data-i="${i}" aria-label="Delete event"><i class="fa-solid fa-xmark"></i></button></li>`).join('') : '<li class="empty">Nothing planned yet. Add a study block or a reminder.</li>';
+        $('dayEvents').querySelectorAll('button').forEach(b => b.onclick = () => { ev.splice(+b.dataset.i, 1); if (!ev.length) delete events[k]; save(); render() });
+      }
+      function stats() {
+        const y = cursor.getFullYear(), m = cursor.getMonth(); let tot = 0, busy = 0;
+        for (let d = 1; d <= dim(y, m); d++) { const c = countOn(new Date(y, m, d)); tot += c; if (c) busy++ }
+        let wk = 0; for (let i = 0; i < 7; i++) { const d = new Date(today); d.setDate(today.getDate() + i); wk += countOn(d) }
+        $('stMonth').textContent = tot; $('stWeek').textContent = wk; $('stBusy').textContent = busy;
+      }
+      function upcoming() {
+        const list = [];
+        Object.keys(events).forEach(k => { const d = fromKey(k); if (!d || d < today) return; (events[k] || []).forEach(e => list.push({ d, t: label(e) })) });
+        list.sort((a, b) => a.d - b.d);
+        $('upcoming').innerHTML = list.length ? list.slice(0, 5).map(x => { const n = Math.round((x.d - today) / 864e5); return `<li><div class="date">${x.d.getDate()}<small>${months[x.d.getMonth()].slice(0, 3)}</small></div><div><b>${esc(x.t)}</b><span>${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'}</span></div></li>` }).join('') : '<li class="empty">No upcoming events.</li>';
+      }
+      function setMode(v) { mode = v; $('monthView').classList.toggle('active', v === 'month'); $('yearView').classList.toggle('active', v === 'year') }
+      function render() {
+        $('monthSelect').value = cursor.getMonth(); $('yearSelect').value = cursor.getFullYear();
+        $('title').textContent = mode === 'month' ? `${months[cursor.getMonth()]} ${cursor.getFullYear()}` : String(cursor.getFullYear());
+        $('subtitle').textContent = mode === 'month' ? 'Plan your study time' : 'All 12 months at a glance';
+        mode === 'month' ? month() : year(); panel(); stats(); upcoming();
+      }
+      function openModal() {
+        $('modalTitle').textContent = `Add event · ${months[selected.getMonth()]} ${selected.getDate()}, ${selected.getFullYear()}`;
+        $('eventInput').value = ''; $('modal').classList.add('open'); setTimeout(() => $('eventInput').focus(), 30);
+      }
+      $('addBtn').onclick = openModal;
+      $('prev').onclick = () => { cursor = new Date(cursor.getFullYear(), cursor.getMonth() + (mode === 'month' ? -1 : -12), 1); render() };
+      $('next').onclick = () => { cursor = new Date(cursor.getFullYear(), cursor.getMonth() + (mode === 'month' ? 1 : 12), 1); render() };
+      $('today').onclick = () => { cursor = new Date(now.getFullYear(), now.getMonth(), 1); selected = today; setMode('month'); render() };
+      $('monthSelect').onchange = e => { cursor = new Date(cursor.getFullYear(), +e.target.value, 1); render() };
+      $('yearSelect').onchange = e => { cursor = new Date(+e.target.value, cursor.getMonth(), 1); render() };
+      $('monthView').onclick = () => { setMode('month'); render() };
+      $('yearView').onclick = () => { setMode('year'); render() };
+      $('cancel').onclick = () => $('modal').classList.remove('open');
+      $('save').onclick = () => { const t = $('eventInput').value.trim(); if (!t) return; const k = key(selected); (events[k] = events[k] || []).push(t); save(); $('modal').classList.remove('open'); render() };
+      $('eventInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('save').click(); if (e.key === 'Escape') $('cancel').click() });
+      $('modal').addEventListener('click', e => { if (e.target === $('modal')) $('cancel').click() });
+      render();
+    })();
+  </script>
+  <script src="/ft-taskbar-add.js" defer></script>
+</body>
+
+</html>

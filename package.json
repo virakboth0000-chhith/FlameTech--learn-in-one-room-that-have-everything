@@ -1,0 +1,30 @@
+{
+    "scripts": {
+        "dev": "concurrently -n web,cinder,codejourney -c cyan,magenta,green \"vite --host 127.0.0.1\" \"npm run dev --prefix cinder-proxy\" \"npm run dev --prefix codejourney\"",
+        "dev:web": "vite --host 127.0.0.1",
+        "dev:cinder": "npm run dev --prefix cinder-proxy",
+        "dev:codejourney": "npm run dev --prefix codejourney",
+        "build": "tsc && vite build",
+        "test": "vitest run",
+        "check:site": "node scripts/check-site-knowledge.cjs",
+        "preview": "vite preview --host 127.0.0.1"
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "latest",
+        "jsqr": "^1.4.0",
+        "qrcode": "^1.5.4",
+        "react": "latest",
+        "react-dom": "latest",
+        "three": "^0.187.0",
+        "typescript": "latest",
+        "vite": "^8.0.16"
+    },
+    "devDependencies": {
+        "@types/qrcode": "^1.5.6",
+        "@types/react": "latest",
+        "@types/react-dom": "latest",
+        "@types/three": "^0.187.0",
+        "concurrently": "^9.1.0",
+        "vitest": "^5.1.0"
+    }
+}
